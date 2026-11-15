@@ -1,0 +1,54 @@
+{
+ "torso": {
+  "bare": 63036,
+  "panel": 310512,
+  "coverage": 0.831
+ },
+ "pelvis": {
+  "bare": 17911,
+  "panel": 0,
+  "coverage": 0.0
+ },
+ "hip": {
+  "bare": 31472,
+  "panel": 37575,
+  "coverage": 0.544
+ },
+ "thigh": {
+  "bare": 49695,
+  "panel": 132215,
+  "coverage": 0.727
+ },
+ "shin": {
+  "bare": 15867,
+  "panel": 202814,
+  "coverage": 0.927
+ },
+ "foot": {
+  "bare": 24159,
+  "panel": 44792,
+  "coverage": 0.65
+ },
+ "arm": {
+  "bare": 34796,
+  "panel": 147792,
+  "coverage": 0.809
+ },
+ "hand": {
+  "bare": 31688,
+  "panel": 0,
+  "coverage": 0.0
+ },
+ "neck": {
+  "bare": 13550,
+  "panel": 0,
+  "coverage": 0.0
+ },
+ "head": {
+  "bare": 92145,
+  "panel": 0,
+  "coverage": 0.0
+ },
+ "body_excl_head_hands": 0.778,
+ "whole_robot_head_counts_as_shell": 0.774
+}

@@ -1,0 +1,15 @@
+import sys
+import numpy as np
+sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+from panelgen.kin import Robot
+
+rb = Robot(r"H:\dropbear\dropbear_panels\data\robot")
+pref = sys.argv[1] if len(sys.argv) > 1 else "LL_"
+for jn, j in rb.joints.items():
+    if not jn.startswith(pref) or j["body0"] is None:
+        continue
+    A = rb.T_rest[j["body0"]] @ rb.F0[jn]
+    B = rb.T_rest[j["body1"]] @ rb.F1[jn]
+    ax = A[:3, :3] @ rb.axis[jn]
+    print(f"{jn:24s} {j['type'][:4]} excl={int(j['exclude'])} {j['body0'][3:30]:28s}->{j['body1'][3:30]:28s} "
+          f"pA={np.round(A[:3, 3] * 1000, 1)} pB={np.round(B[:3, 3] * 1000, 1)} ax={np.round(ax, 2)}")

@@ -34,6 +34,7 @@ def mat(name, color, rough, metal, coat=0.0):
 
 
 MATS = {k: mat("PANEL | " + k, *CW[k], coat=(0.25 if k == "A" else 0.0)) for k in ("A", "B", "C", "S")}
+MATS["M"] = mat("MAGNET", (0.62, 0.62, 0.64), 0.22, 1.0)
 
 man = json.load(open(SPEC["manifest"]))
 col = bpy.data.collections.new("PANELS")
@@ -69,10 +70,11 @@ for name, part in man["parts"].items():
         load(f, name, MATS[part.get("tone", "A")], col)
     if SPEC.get("seats", True):
         for s in part.get("seats", []):
-            if s.get("file"):
-                f2 = os.path.join(SPEC["assembly"], s["file"] + ".ply")
-                if os.path.exists(f2):
-                    load(f2, s["file"], MATS["S"], seat_col)
+            for key, mk in (("file", "S"), ("mag_file", "M")):
+                if s.get(key):
+                    f2 = os.path.join(SPEC["assembly"], s[key] + ".ply")
+                    if os.path.exists(f2):
+                        load(f2, s[key], MATS[mk], seat_col)
 
 # ------------------------------------------------------------------ studio
 world = bpy.data.worlds.new("Studio")

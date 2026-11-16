@@ -1,9 +1,11 @@
 """Clearance audit: every panel against all robot hardware and all other panels, at rest and through joint motion.
 
 Distances are point-sampled (panel vertices vs 2 mm hardware surface samples), so they are good to about +-1 mm.
-A panel's own MagSeats are excluded (they touch the hardware by design).
+Printed saddles are not part of the audit (they sit on the hardware by design).
 usage: python tools/check.py [fast]
 """
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json, time
 import numpy as np
 import trimesh
@@ -43,7 +45,22 @@ for name, part in man["parts"].items():
         v = v[rng.choice(len(v), 9000, replace=False)]
     loc = v @ Ti[:3, :3].T + Ti[:3, 3]
     c = loc.mean(0)
-    panels[name] = dict(body=body, pts=loc, tree=cKDTree(loc), c=c, r=float(np.linalg.norm(loc - c, axis=1).max()))
+    # The mount bosses reach down to the frame by design (their tip stops 1 mm above the strut, round the magnet), so
+    # they are left out when a shell is measured against the body it is mounted on.
+    keep = np.ones(len(v), bool)
+    mb = {body}
+    for s in part.get("seats", []):
+        if "q_world" not in s:
+            continue
+        q = np.array(s["q_world"]); n = np.array(s["n_world"])
+        rel = v - q
+        h = rel @ n
+        rad = np.linalg.norm(rel - np.outer(h, n), axis=1)
+        keep &= ~((rad < 0.0115) & (h > -0.002) & (h < s.get("standoff_mm", 10.0) / 1000.0 + 0.001))
+        if s.get("strut_body"):
+            mb.add(s["strut_body"])
+    panels[name] = dict(body=body, pts=loc, tree=cKDTree(loc), c=c, r=float(np.linalg.norm(loc - c, axis=1).max()),
+                        pts_nb=loc[keep], mount_bodies=mb)
 print("panels", len(panels), flush=True)
 
 
@@ -96,7 +113,8 @@ def audit(T, moved=None, skip_same_body_panels=True):
             Trel = inv(Tb) @ TA
             if moved is not None and np.allclose(Trel, rest_rel(b, A), atol=1e-6):
                 continue                                    # this pair moves as one piece in this pose
-            q = p["pts"] @ Trel[:3, :3].T + Trel[:3, 3]
+            src = p["pts_nb"] if (moved is None and b in p["mount_bodies"]) else p["pts"]
+            q = src @ Trel[:3, :3].T + Trel[:3, 3]
             d, _ = tree.query(q, k=1, distance_upper_bound=0.03)
             dm = float(d.min())
             if moved is not None and cross(A, b):

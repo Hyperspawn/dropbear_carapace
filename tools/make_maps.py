@@ -1,5 +1,7 @@
 """Unwrapped diagnostic maps of regions: master radius, hardware apertures (red) and sweep cuts (blue).
 usage: python tools/make_maps.py region [region ...]"""
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os
 import numpy as np
 import matplotlib

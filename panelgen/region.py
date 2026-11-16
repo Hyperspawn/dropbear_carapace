@@ -43,10 +43,20 @@ def periodic_basis(x, ncp, k=3):
 class Region:
     def __init__(self, hw, name, body, p0, p1, ref, theta, r_nom, r_far=0.35, cell=0.001, world=True,
                  expose=None, clearance=0.003, skin=0.0010, sweeps=None, fit=None, extra_core=None, ignore=None,
-                 cap=None, shells=None, window=None, window_margin=0.006, symmetric=False):
+                 cap=None, shells=None, window=None, window_margin=0.006, symmetric=False, form=None, r_min=0.012,
+                 rigid=None):
         """p0,p1: axis end points (world rest coords if world=True); ref: direction of theta=0; theta: (deg0,deg1).
-        cap: dict(R=metres, phi=degrees) closes the p1 end.  shells: sweeps of other regions' finished shells."""
+        cap: dict(R=metres, phi=degrees) closes the p1 end.  shells: sweeps of other regions' finished shells.
+        form: faceted master surface, dict(blocks=[dict(planes=[...], box=..., mirror=bool, both=bool)], k=metres).
+        Planes are (azimuth, tilt) in degrees in the robot's rest frame (azimuth 0 = front, 90 = left; tilt up), each
+        pushed out until it clears the hardware; (azimuth, tilt, d_mm) fixes a plane at n.x = d instead."""
         self.hw, self.name, self.body = hw, name, body
+        self.form = form
+        self.r_min = r_min
+        self.void = None
+        self._normals = None
+        self._strut_sites = None
+        self.rigid = rigid or []              # bodies that move as one with this one: their frame struts can carry mounts
         T = hw.rb.T_rest[body]
         self.T_rest = T
         if world:
@@ -169,9 +179,9 @@ class Region:
         import hashlib, json, os
         key = json.dumps([self.body, self.p0.round(6).tolist(), self.ev.round(6).tolist(), self.e1.round(6).tolist(),
                           self.L, self.th0, self.th1, self.nt, self.nv, self.r_far, self.expose, self.ignore,
-                          self.extra_core, self.cap, self.window, self.symmetric, "v6",
+                          self.extra_core, self.cap, self.window, self.symmetric, "v7",
                           [[s["motions"], s["bodies"], s.get("mode", "cut"), s.get("feasible_only", False),
-                            s.get("spacing", 0.0015), s.get("wide", False)] for s in self.sweeps]],
+                            s.get("spacing", 0.0015), s.get("wide", False), s.get("fill", None)] for s in self.sweeps]],
                          sort_keys=True, default=str)
         h = hashlib.md5(key.encode()).hexdigest()[:10]
         d = os.path.join(os.path.dirname(self.hw.data), "cache")
@@ -206,7 +216,10 @@ class Region:
         np.savez_compressed(fn, **kw)
         return self
 
-    def _mark(self, occ, P, core_in=None, feasible_only=False):
+    def _mark(self, occ, P, core_in=None, feasible_only=False, fill=False):
+        """Mark the cells the points P fall in.  fill=True treats the points as the surface of one solid and marks
+        everything between its innermost and outermost point on each ray, so a thick part crossing the skin cuts it
+        over its whole section and not only along its outline."""
         th, v, r = self.coords(P)
         ok = (v >= 0) & (v < self.L) & (r < self.r_far - 1e-6)
         if not self.periodic:
@@ -221,7 +234,19 @@ class Region:
             if deep.mean() > 0.01 and deep.sum() > 30:
                 return False
         ri = np.minimum((r[ok] / self.dr).astype(np.int32), self.nr - 1)
-        occ[ti, vi, ri] = True
+        if not fill:
+            occ[ti, vi, ri] = True
+            return True
+        col = ti.astype(np.int64) * self.nv + vi
+        order = np.argsort(col, kind="stable")
+        col = col[order]; rs = ri[order]
+        u, start = np.unique(col, return_index=True)
+        lo = np.minimum.reduceat(rs, start); hi = np.maximum.reduceat(rs, start)
+        ar = np.arange(self.nr, dtype=np.int32)
+        flat = occ.reshape(-1, self.nr)
+        for a in range(0, len(u), 20000):
+            s = slice(a, a + 20000)
+            flat[u[s]] |= (ar[None, :] >= lo[s, None]) & (ar[None, :] <= hi[s, None])
         return True
 
     def _probe(self):
@@ -230,13 +255,20 @@ class Region:
         self.rho_core = self._cast(core)                                   # nan where no hardware
         self.rho_expose = None
         self.rho_window = self._cast(hw.mesh(self.body, include=self.window)) if self.window else None
-        for b in self.extra_core:
+        left_out = []                         # parts of attached bodies kept out of the envelope: they cut it instead
+        for item in self.extra_core:
+            b, excl = (item, None) if isinstance(item, str) else item
             Trel = inv(self.T_rest) @ hw.rb.T_rest[b]
-            m = hw.mesh(b)
-            if m is None:
-                continue
-            m2 = m.copy(); m2.apply_transform(Trel)
-            self.rho_core = np.fmax(self.rho_core, self._cast(m2))
+            m = hw.mesh(b, exclude=excl)
+            if m is not None:
+                m2 = m.copy(); m2.apply_transform(Trel)
+                self.rho_core = np.fmax(self.rho_core, self._cast(m2))
+            for part in (hw.parts(b) if excl else []):
+                if any(re.search(x, part) for x in excl):
+                    mx = hw.mesh(b, include=["^" + re.escape(part) + "$"])
+                    if mx is not None:
+                        pts, _ = trimesh.sample.sample_surface(mx, int(max(2000, mx.area / 0.0012 ** 2)), seed=np.random.default_rng(5))
+                        left_out.append(np.asarray(pts) @ Trel[:3, :3].T + Trel[:3, 3])
         # swept neighbours -> occupancy volumes
         self.occ_cut = np.zeros((self.nt, self.nv, self.nr), dtype=bool)
         self.occ_cover = np.zeros((self.nt, self.nv, self.nr), dtype=bool)
@@ -248,12 +280,18 @@ class Region:
                 self.rho_window = np.fmax(self.rho_window, self.rho_window[::-1])
         core_in = np.where(np.isfinite(self.rho_core), self.rho_core, -1.0)
         self.sweep_stats = []
+        for P in left_out:
+            self._mark(self.occ_cut, P, fill=True)
         if self.expose:
             # exposed parts are left out of the envelope; the skin is cut only where they actually pass through it
-            m = hw.mesh(self.body, include=self.expose)
-            if m is not None:
-                pts, _ = trimesh.sample.sample_surface(m, int(max(2000, m.area / 0.0015 ** 2)), seed=np.random.default_rng(5))
-                self._mark(self.occ_cut, np.asarray(pts))
+            for part in hw.parts(self.body):
+                if not any(re.search(x, part) for x in self.expose):
+                    continue
+                m = hw.mesh(self.body, include=["^" + re.escape(part) + "$"])
+                if m is None:
+                    continue
+                pts, _ = trimesh.sample.sample_surface(m, int(max(2000, m.area / 0.0012 ** 2)), seed=np.random.default_rng(5))
+                self._mark(self.occ_cut, np.asarray(pts), fill=True)
         for sw in self.sweeps:
             mode = sw.get("mode", "cut")
             occ = (self.occ_cover if mode == "cover" else self.occ_ceil if mode == "ceiling"
@@ -267,7 +305,8 @@ class Region:
                 used = 0
                 for Trel in Ts:
                     P = pts @ Trel[:3, :3].T + Trel[:3, 3]
-                    used += bool(self._mark(occ, P, core_in, sw.get("feasible_only", False)))
+                    used += bool(self._mark(occ, P, core_in, sw.get("feasible_only", False),
+                                            fill=sw.get("fill", False)))
                 self.sweep_stats.append((b, len(Ts), used))
         if self.symmetric:
             for occ in (self.occ_cut, self.occ_cover, self.occ_wide, self.occ_ceil):
@@ -294,6 +333,8 @@ class Region:
     # ---------------------------------------------------------------- fit
     def fit(self):
         o = self.fit_opts
+        self._normals = None
+        self._strut_sites = None
         c = self.clearance + self.skin
         rad = max(1, int(round(self.clearance / self.cell)))
         fp = ndi.generate_binary_structure(2, 1)
@@ -321,6 +362,157 @@ class Region:
             req_fit = req
         self.req = req
         vfit = np.isfinite(req_fit)
+        if self.form is not None:
+            self._fit_form(req_fit, vfit)
+        else:
+            self._fit_spline(req_fit, vfit)
+        self._finish(req, core_f)
+        return self
+
+    # ------------------------------------------------- faceted master surface
+    def _blocks(self):
+        """Expand the form spec into blocks of planes in body-local coordinates."""
+        from .hw import MIRROR_Y
+        R = self.T_rest[:3, :3]; t = self.T_rest[:3, 3]
+        out = []
+        for spec in self.form["blocks"]:
+            variants = [(spec, False)] + ([(spec, True)] if spec.get("both") else [])
+            for sp, flip in variants:
+                rows = []
+                for pl in sp["planes"]:
+                    if isinstance(pl, dict):
+                        az, tilt, d, pad = pl["az"], pl.get("tilt", 0.0), pl.get("d"), pl.get("pad", 0.0)
+                    else:
+                        az, tilt = pl[0], pl[1]
+                        d = pl[2] if len(pl) > 2 else None
+                        pad = 0.0
+                    cand = [(az, tilt, d, pad)]
+                    if sp.get("mirror") and abs(((az + 180) % 360) - 180) not in (0, 180):
+                        cand.append((-az, tilt, d, pad))
+                    for (a_, t_, d_, p_) in cand:
+                        if flip:
+                            a_ = -a_
+                        a, tt = np.radians(a_), np.radians(t_)
+                        n = np.array([np.cos(tt) * np.cos(a), np.cos(tt) * np.sin(a), np.sin(tt)])
+                        if d_ is not None:
+                            dw = d_ / MM
+                            # an explicit offset is given for the plane as written (left / centre); its mirror image
+                            # about the sagittal plane has d' = d - 2 n_y y0 with the written normal's n_y
+                            if a_ != az:
+                                nw = np.array([n[0], -n[1], n[2]])          # the written normal
+                                dw = dw - 2.0 * nw[1] * MIRROR_Y
+                        else:
+                            dw = None
+                        rows.append((n, dw, p_ / MM))
+                box = sp.get("box")
+                if box is not None and flip:
+                    box = dict(box)
+                    if "y" in box:
+                        box["y"] = (2 * MIRROR_Y - box["y"][1], 2 * MIRROR_Y - box["y"][0])
+                Nw = np.array([r[0] for r in rows])
+                out.append(dict(N=Nw @ R, Nw=Nw, auto=np.array([r[1] is None for r in rows]),
+                                d=np.array([0.0 if r[1] is None else r[1] - r[0] @ t for r in rows]),
+                                pad=np.array([r[2] for r in rows]), box=box))
+        return out
+
+    def _in_box(self, Pw, box):
+        ok = np.ones(len(Pw), bool)
+        if box:
+            for k, ax in (("x", 0), ("y", 1), ("z", 2)):
+                if k in box:
+                    ok &= (Pw[:, ax] >= box[k][0]) & (Pw[:, ax] <= box[k][1])
+        return ok
+
+    def _form_F(self, X, D):
+        """Smooth implicit function of the faceted form at points X (negative inside) and its slope along D."""
+        k = self.form.get("k", 0.0025); k2 = self.form.get("k_union", 0.004)
+        fs, dfs = [], []
+        for b in self.blocks:
+            g = (X @ b["N"].T - b["d"]) / k
+            m = g.max(axis=1, keepdims=True)
+            e = np.exp(g - m)
+            s = e.sum(axis=1)
+            fs.append(k * (m[:, 0] + np.log(s)))
+            dfs.append((e * (D @ b["N"].T)).sum(axis=1) / s)
+        if len(fs) == 1:
+            return fs[0], dfs[0]
+        f = np.stack(fs, axis=1); df = np.stack(dfs, axis=1)
+        g = -f / k2
+        m = g.max(axis=1, keepdims=True)
+        e = np.exp(g - m); s = e.sum(axis=1)
+        return -k2 * (m[:, 0] + np.log(s)), (e * df).sum(axis=1) / s
+
+    def _form_eval(self, O, D):
+        """Outermost radius of the form along rays O + rho D (0 where the ray misses it)."""
+        out = np.zeros(len(O))
+        rmax = self.r_far - 0.004
+        for a in range(0, len(O), 150000):
+            o = O[a:a + 150000]; d = D[a:a + 150000]
+            hard = np.full(len(o), -np.inf)
+            for b in self.blocks:
+                A = d @ b["N"].T
+                B = b["d"] - o @ b["N"].T
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    tt = B / A
+                t_out = np.where(A > 1e-6, tt, np.inf).min(axis=1)
+                t_in = np.where(A < -1e-6, tt, -np.inf).max(axis=1)
+                miss = ((np.abs(A) <= 1e-6) & (B < 0)).any(axis=1)
+                hit = (t_out > np.maximum(t_in, 0.0)) & ~miss
+                hard = np.maximum(hard, np.where(hit, np.minimum(t_out, rmax), -np.inf))
+            ok = np.isfinite(hard)
+            rho = np.where(ok, hard, 0.0)
+            for _ in range(7):
+                F, dF = self._form_F(o + rho[:, None] * d, d)
+                step = np.where(dF > 0.08, -F / np.maximum(dF, 0.08), 0.0)
+                rho = np.where(ok, np.clip(rho + np.clip(step, -0.004, 0.004), 0.0, rmax), 0.0)
+            out[a:a + 150000] = rho
+        return out
+
+    def _fit_form(self, req_fit, vfit):
+        R = self.T_rest[:3, :3]; t = self.T_rest[:3, 3]
+        TH, V = np.meshgrid(self.th, self.v, indexing="ij")
+        o, D = self._od(TH.ravel(), V.ravel())
+        okc = vfit.ravel()
+        rq = np.where(okc, req_fit.ravel(), 0.0)
+        P = o + rq[:, None] * D
+        Pw = P @ R.T + t
+        self.blocks = self._blocks()
+        for b in self.blocks:
+            b["sel"] = okc & self._in_box(Pw, b["box"])
+            if b["auto"].any():
+                if not b["sel"].any():
+                    raise ValueError(f"[{self.name}] a form block has no hardware inside its box")
+                sup = (P[b["sel"]] @ b["N"].T).max(axis=0)
+                b["d"] = np.where(b["auto"], sup + b["pad"], b["d"])
+        rho = None
+        for it in range(16):
+            rho = self._form_eval(o, D)
+            e = np.where(okc, rq - rho, -1.0)
+            viol = e > 3e-4
+            if not viol.any():
+                break
+            moved = False
+            for b in self.blocks:
+                cells = viol & b["sel"]
+                if not cells.any():
+                    continue
+                G = P[cells] @ b["N"].T - b["d"]
+                j = G.argmax(axis=1)
+                need = np.maximum(G.max(axis=1), 0.0) + 0.6 * np.minimum(e[cells], 0.002) + 1e-4
+                for q in np.unique(j):
+                    if b["auto"][q]:
+                        b["d"][q] += float(need[j == q].max())
+                        moved = True
+            if not moved:
+                break
+        self.form_iters = it
+        self.rho_m = rho.reshape(self.nt, self.nv)
+        self.void = self.rho_m < self.r_min
+        self.lift = 0.0
+        self.bump = np.zeros((self.nt, self.nv))
+
+    def _fit_spline(self, req_fit, vfit):
+        o = self.fit_opts
         # fill no-data with a blurred extension so the spline bridges gaps gracefully
         s_fill = max(3.0, 0.012 / self.cell)
         w0 = vfit.astype(float)
@@ -375,6 +567,9 @@ class Region:
             e = np.where(vfit, np.maximum(req_fit - fitg - self.lift - self.bump, 0.0), 0.0)
             self.lift += float(min(e.max(), 0.001))
         self.rho_m = fitg + self.lift + self.bump
+
+    def _finish(self, req, core_f):
+        o = self.fit_opts
         # things that pass outside the shell (a hanging hand swinging past the hip): dip the surface smoothly under them
         if self.occ_ceil.any():
             anyo = self.occ_ceil.any(axis=2)
@@ -393,7 +588,9 @@ class Region:
             self.rho_m = self.rho_m - dip
         # --- cut masks: where things must come through the skin
         cut = np.zeros((self.nt, self.nv), bool)
-        cut |= np.where(np.isfinite(req), req - self.rho_m > 1e-4, False)           # residual pierce / capped bulges
+        cut |= np.where(np.isfinite(req), req - self.rho_m > 4e-4, False)           # residual pierce / capped bulges
+        if self.void is not None:
+            cut |= self.void                                                        # the form ends here
         if self.rho_window is not None:
             cut |= self._grow(np.nan_to_num(self.rho_window, nan=-1.0) > 0.03, self.window_margin)
         self.cut_hw = cut
@@ -460,6 +657,13 @@ class Region:
     # ----------------------------------------------------- evaluation
     def rho(self, th, v):
         """Master radius at arbitrary (theta, v) arrays given as 1-D vectors -> grid (len(th), len(v))."""
+        if self.form is not None:
+            TH, V = np.meshgrid(np.asarray(th, float), np.asarray(v, float), indexing="ij")
+            o, D = self._od(TH.ravel(), V.ravel())
+            out = np.maximum(self._form_eval(o, D).reshape(TH.shape), 0.004)
+            if self.bump.any():
+                out = out + self.sample_grid(self.bump, th, v, order=3)
+            return out
         ut = (np.asarray(th) - self.th0) / (self.th1 - self.th0)
         uv = np.asarray(v) / self.L
         Bt = (periodic_basis if self.periodic else bspline_basis)(ut, self.ncp[0])
@@ -478,6 +682,49 @@ class Region:
             fi = np.mod(fi + 0.5, self.nt) - 0.5 + 2.0
         I, J = np.meshgrid(fi, fj, indexing="ij")
         return ndi.map_coordinates(f, [I, J], order=order, mode="nearest", cval=cval)
+
+    def sample_pts(self, field, th, v, order=1):
+        """Interpolate a coarse-grid field at scattered (th, v) points."""
+        fi = (np.asarray(th) - self.th0) / (self.th1 - self.th0) * self.nt - 0.5
+        fj = np.asarray(v) / self.L * self.nv - 0.5
+        f = field.astype(np.float32)
+        if self.periodic:
+            f = np.concatenate([f[-2:], f, f[:2]], axis=0)
+            fi = np.mod(fi + 0.5, self.nt) - 0.5 + 2.0
+        return ndi.map_coordinates(f, [fi, fj], order=order, mode="nearest")
+
+    def normals(self):
+        """Outward unit normals of the master surface on the coarse grid (body-local)."""
+        if getattr(self, "_normals", None) is None:
+            TH, V = np.meshgrid(self.th, self.v, indexing="ij")
+            S = self.point(TH, V, self.rho_m)
+            if self.periodic:
+                St = np.roll(S, -1, axis=0) - np.roll(S, 1, axis=0)
+            else:
+                St = np.gradient(S, axis=0)
+            N = np.cross(St, np.gradient(S, axis=1))
+            N /= np.linalg.norm(N, axis=2, keepdims=True) + 1e-12
+            D = self.dirs(TH, V)
+            self._normals = N * np.where((N * D).sum(axis=2, keepdims=True) < 0, -1.0, 1.0)
+        return self._normals
+
+    def occupied(self, P):
+        """True for body-local points that lie in the swept volume of any neighbour or of another region's shell."""
+        th, v, r = self.coords(P)
+        ok = (v >= 0) & (v < self.L) & (r < self.r_far - 1e-6)
+        if not self.periodic:
+            ok &= (th >= self.th0) & (th < self.th1)
+        out = np.zeros(len(P), bool)
+        if not ok.any():
+            return out
+        ti = np.clip(((th[ok] - self.th0) / (self.th1 - self.th0) * self.nt).astype(np.int32), 0, self.nt - 1)
+        vi = (v[ok] / self.L * self.nv).astype(np.int32)
+        ri = np.minimum((r[ok] / self.dr).astype(np.int32), self.nr - 1)
+        hit = self.occ_cut[ti, vi, ri] | self.occ_wide[ti, vi, ri] | self.occ_cover[ti, vi, ri] | self.occ_ceil[ti, vi, ri]
+        if self.occ_shell is not None:
+            hit |= self.occ_shell[ti, vi, ri]
+        out[ok] = hit
+        return out
 
     def report(self):
         v = np.isfinite(self.rho_core)

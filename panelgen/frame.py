@@ -7,7 +7,7 @@ directions from these faces and are held by magnet nuts in the slots.
 import re
 import numpy as np
 
-STRUT_RE = re.compile(r"2020|exal")
+STRUT_RE = re.compile(r"2020|exal|girdle_100m")
 HALF = 0.010                      # half width of the section
 
 

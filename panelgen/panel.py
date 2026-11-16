@@ -12,6 +12,7 @@ from shapely.ops import unary_union
 from scipy import ndimage as ndi
 from skimage import measure
 import trimesh
+from .mounts import strut_sites, seat_probe, BOSS_R, CUP_R, TIP, SEAT, SADDLE_STACK
 
 MM = 1000.0
 BIG = 1e3
@@ -118,10 +119,10 @@ DEFAULTS = dict(
     flange_w=2.0, flange_h=5.0,
     hex_pitch=14.0, hex_web=1.0, rib_h=2.0, hex_angle=0.0,
     hole_margin=7.0, hole_min=1.2,
-    boss_r=6.8, boss_depth=9.0, magnet_d=8.0, magnet_h=3.0, magnet_fit=0.15, cone=1.5,
+    site_margin=13.0, site_spacing=45.0,
     race_w=9.0, race_wall=1.4, race_h=6.0, tie_pitch=42.0,
     groove_w=0.9, groove_d=0.55,
-    inner_clear=2.0, gap=2.0, cut_gap=1.0, corner_r=6.0,
+    inner_clear=2.0, gap=1.2, cut_gap=1.0, corner_r=5.0,
 )
 
 
@@ -182,6 +183,12 @@ class Panel:
         D = rg.dirs(self.th[:, None], self.v[None, :])
         sgn = np.sign((N * D).sum(axis=2, keepdims=True))
         self.N = N * np.where(sgn == 0, 1, sgn)
+        # tightest radius of curvature (mm): inner features may not reach deeper than the surface can fold
+        kap = np.zeros(self.rho.shape)
+        for ax in (0, 1):
+            kap = np.maximum(kap, np.linalg.norm(np.gradient(self.N, axis=ax), axis=2) /
+                             (np.linalg.norm(np.gradient(self.S, axis=ax), axis=2) + 1e-12))
+        self.rcurv = (MM / np.maximum(kap, 1e-3)).astype(np.float32)
         # geometry in design millimetres
         self.outline = rounded(self.cv(self.outline_rg).buffer(-o["gap"] / 2, join_style="mitre"), o["corner_r"])
         self.windows = [(self.cv(g), st) for g, st in self.windows_rg]
@@ -216,7 +223,7 @@ class Panel:
             d2 = np.maximum(d2, -sdf_geom(self.slots, X, Y))
         self.d2 = d2
         dm = rg.sample_grid(rg.depth_max, self.th, self.v) * MM
-        self.depth_max = np.maximum(dm - o["inner_clear"], 0.0).astype(np.float32)
+        self.depth_max = np.maximum(np.minimum(dm - o["inner_clear"], 0.7 * self.rcurv), 0.0).astype(np.float32)
         self.gap_own = rg.sample_grid(np.where(np.isfinite(rg.gap_own), rg.gap_own, -1.0), self.th, self.v, order=0) * MM
         self.relief_f = (self.relief(X, Y).astype(np.float32) if self.relief is not None else np.zeros(X.shape, np.float32))
         self.relief_f = self.relief_f + np.float32(o.get("lift", 0.0))
@@ -233,71 +240,102 @@ class Panel:
         tv = np.cross(n, tu)
         return dict(p=p, n=n, tu=tu, tv=tv)
 
-    def _boss_depth(self, i, j):
-        o = self.o
-        t = o["skin"]
-        avail = float(self.depth_max[max(0, i - 12):i + 13, max(0, j - 12):j + 13].min())
-        return float(np.clip(min(o["boss_depth"], avail - 1.5), t + o["magnet_h"] + 0.6, o["boss_depth"]))
-
     def _nearest(self, sx, sy):
         dd = np.hypot(self.X - sx, self.Y - sy)
         return np.unravel_index(np.argmin(dd), dd.shape)
 
     def _choose_mounts(self):
-        """Pick magnet sites: spread out, over hardware that is close and flat, each verified by ray-probing the
-        actual hardware along the mount axis (the same test the MagSeat builder applies)."""
-        from .mounts import seat_probe
-        o = self.o
-        if self.mounts is not None:
-            self.sites = [tuple(m) for m in self.mounts]
-            return
-        rg = self.rg
-        t = o["skin"]
+        """Pick the mounts: MagNuts on the frame's T-slots first (candidates come from the region), spread as far
+        apart as the shell allows; printed saddles on other hardware only where the frame offers too few."""
+        o, rg = self.o, self.rg
+        self.mounts3 = []
+        n_want = self.n_mounts or int(np.clip(round(self.outline.area / 16000.0) + 2, 3, 4))
+        d_race = dist_lines(self.raceway, self.X, self.Y) if self.raceway is not None else None
+        thc = np.radians(self.thc_deg)
+        cands = []
+        for c in strut_sites(rg):
+            if not c["ok"]:
+                continue
+            th = (c["th"] - thc + np.pi) % (2 * np.pi) - np.pi + thc
+            if not (self.th[0] <= th <= self.th[-1] and self.v[0] <= c["v"] <= self.v[-1]):
+                continue
+            i = int(np.argmin(np.abs(self.th - th))); j = int(np.argmin(np.abs(self.v - c["v"])))
+            if self.d2[i, j] > -o["site_margin"]:
+                continue
+            if d_race is not None and d_race[i, j] < o["race_w"] / 2 + o["race_wall"] + BOSS_R + 2.0:
+                continue
+            cands.append(dict(c, kind="tslot", i=i, j=j))
+        c0 = self.outline.centroid
+        ic, jc = self._nearest(c0.x, c0.y)
+        centre = self.S[ic, jc]
+        chosen = []
+        if cands:
+            P = np.array([self.S[c["i"], c["j"]] for c in cands]) * MM
+            dmin = np.linalg.norm(P - centre * MM, axis=1)             # start with the one furthest from the centre
+            while len(chosen) < n_want:
+                k = int(np.argmax(dmin))
+                if chosen and dmin[k] < o["site_spacing"]:
+                    break
+                chosen.append(cands[k])
+                d = np.linalg.norm(P - P[k], axis=1)
+                dmin = d if len(chosen) == 1 else np.minimum(dmin, d)
+        if len(chosen) < n_want and self.n_mounts != 0:
+            chosen += self._saddles(n_want - len(chosen), chosen, d_race)
+        for c in chosen:
+            c["X"] = float(self.X[c["i"], c["j"]]); c["Y"] = float(self.Y[c["i"], c["j"]])
+        self.mounts3 = chosen
+        self.sites = [(c["X"], c["Y"]) for c in chosen]
+
+    def _saddles(self, n, chosen, d_race):
+        """Saddle sites: over own hardware that is close and flat enough, away from the mounts already chosen."""
+        o, rg = self.o, self.rg
         gap = self.gap_own
-        zmin = t + o["magnet_h"] + 0.6
-        ok = (self.d2 < -o.get("site_margin", 11.0)) & (gap > 9.0) & (gap < o.get("max_gap", 72.0)) & (self.depth_max > zmin + 1.6)
-        if self.raceway is not None:
-            ok &= dist_lines(self.raceway, self.X, self.Y) > (o["race_w"] / 2 + o["race_wall"] + 11.5)
+        ok = (self.d2 < -o["site_margin"]) & (gap > SADDLE_STACK + 3.0) & (gap < SADDLE_STACK + 30.0)
+        if d_race is not None:
+            ok &= d_race > o["race_w"] / 2 + o["race_wall"] + BOSS_R + 2.0
         if self.mount_hint is not None:
             ok &= sdf_geom(self.mount_hint, self.X, self.Y) < 0
-        n = self.n_mounts or int(np.clip(round(self.outline.area / 14000.0) + 2, 3, 4))
         idx = np.argwhere(ok)
-        self.sites = []
-        if len(idx) == 0:
-            return
-        # thin the candidate set to a ~2 mm lattice
         step = max(1, int(round(2.0 / o["res"])))
-        keep = (idx[:, 0] % step == 0) & (idx[:, 1] % step == 0)
-        idx = idx[keep]
+        idx = idx[(idx[:, 0] % step == 0) & (idx[:, 1] % step == 0)] if len(idx) else idx
         if len(idx) == 0:
-            return
-        pts = np.stack([self.X[idx[:, 0], idx[:, 1]], self.Y[idx[:, 0], idx[:, 1]]], axis=1).astype(float)
+            return []
+        P = self.S[idx[:, 0], idx[:, 1]] * MM
         g = gap[idx[:, 0], idx[:, 1]]
-        qual = -np.abs(g - 14.0) * 0.9
-        c = np.array(self.outline.centroid.coords[0])
-        alive = np.ones(len(pts), bool)
+        qual = -np.abs(g - (SADDLE_STACK + 7.0)) * 1.2
+        c0 = self.outline.centroid
+        ic, jc = self._nearest(c0.x, c0.y)
         dmin = None
+        for c in chosen:
+            d = np.linalg.norm(P - self.S[c["i"], c["j"]] * MM, axis=1)
+            dmin = d if dmin is None else np.minimum(dmin, d)
+        alive = np.ones(len(P), bool)
+        if dmin is not None:
+            alive &= dmin > 30.0
         mesh = rg.hw.mesh(rg.body)
-        sites, tries = [], 0
-        while len(sites) < n and alive.any() and tries < 120:
-            score = (np.linalg.norm(pts - c, axis=1) * 0.6 if dmin is None else np.minimum(dmin, 90.0)) + qual * 2
-            score = np.where(alive, score, -1e9)
-            j = int(np.argmax(score))
-            if dmin is not None and dmin[j] < 26.0:
+        out, tries = [], 0
+        while len(out) < n and alive.any() and tries < 150:
+            base = np.linalg.norm(P - self.S[ic, jc] * MM, axis=1) * 0.6 if dmin is None else np.minimum(dmin, 90.0)
+            score = np.where(alive, base + qual * 2, -1e9)
+            k = int(np.argmax(score))
+            if dmin is not None and dmin[k] < 30.0:
                 break
             tries += 1
-            i0, j0 = idx[j]
+            i0, j0 = idx[k]
             fr = self._frame_at(i0, j0)
-            fr["boss_depth"] = self._boss_depth(i0, j0)
-            pr = seat_probe(rg.hw, mesh, fr, r=o["boss_r"] - 1.0)
-            if pr["contact"] >= 0.45 and 3.7 <= pr["H"] <= o.get("max_seat", 56.0):
-                sites.append(pts[j])
-                d = np.linalg.norm(pts - pts[j], axis=1)
+            fr["q"] = fr["p"] - fr["n"] * (SADDLE_STACK / MM)
+            pr = seat_probe(rg.hw, mesh, fr)
+            col = fr["q"] + np.outer(np.arange(-min(pr["H"], 30.0), SADDLE_STACK, 2.0) / MM, fr["n"])
+            ring = [col + (BOSS_R + 2.5) / MM * (np.cos(a) * fr["tu"] + np.sin(a) * fr["tv"]) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)]
+            if pr["contact"] >= 0.45 and 2.8 <= pr["H"] <= 30.0 and not pr["above"] and not rg.occupied(np.vstack(ring)).any():
+                out.append(dict(kind="saddle", q=fr["q"], n=fr["n"], tu=fr["tu"], tv=fr["tv"], s=SADDLE_STACK, i=int(i0), j=int(j0),
+                                height=float(pr["H"])))
+                d = np.linalg.norm(P - P[k], axis=1)
                 dmin = d if dmin is None else np.minimum(dmin, d)
-                alive &= d > 20.0
+                alive &= d > 30.0
             else:
-                alive &= np.linalg.norm(pts - pts[j], axis=1) > 9.0
-        self.sites = [tuple(map(float, s)) for s in sites]
+                alive &= np.linalg.norm(P - P[k], axis=1) > 8.0
+        return out
 
     # ------------------------------------------------------------- build
     def build(self):
@@ -305,7 +343,8 @@ class Panel:
         self._grid(); self._fields(); self._choose_mounts()
         X, Y, d2 = self.X, self.Y, self.d2
         t = o["skin"]
-        wmin = -(max(o["boss_depth"], t + o["flange_h"], t + o["race_h"]) + 1.2)
+        deep = [(m["s"] - TIP) + BOSS_R * 0.7 for m in self.mounts3]
+        wmin = -(max(deep + [t + o["flange_h"], t + o["race_h"]]) + 1.6)
         wmax = float(self.relief_f.max()) + 1.2
         # the depth grid is offset by an odd amount so that no feature plane coincides with a grid plane
         w = (np.arange(wmin, wmax + 1e-6, o["wres"]) + 0.1373).astype(np.float32)
@@ -333,6 +372,7 @@ class Panel:
             d_site = np.minimum(d_site, self._dist3(*self._nearest(sx, sy)))
         d_race = dist_lines(self.raceway, X, Y) if self.raceway is not None else np.full(X.shape, BIG, np.float32)
         d_groove = dist_lines(self.grooves, X, Y) if self.grooves is not None else np.full(X.shape, BIG, np.float32)
+        self.d_groove = d_groove
 
         # --- honeycomb: ribs everywhere inside, open cells inside windows
         hd, ap = hex_field(X, Y, o["hex_pitch"], o["hex_angle"], k=0.7)
@@ -342,22 +382,6 @@ class Panel:
         fr = np.maximum(np.maximum(web2[:, :, None], d2e + 1.2), np.maximum(top_in, -(wl + rib_depth)))
         f = smin(f, fr, 0.7)
         del fr
-
-        # --- magnet bosses
-        self.boss_depths = []
-        for k_, (sx, sy) in enumerate(self.sites):
-            i, j = self._nearest(sx, sy)
-            dd = self._dist3(i, j)
-            z = self._boss_depth(i, j)
-            self.boss_depths.append(z)
-            rb_ = o["boss_r"]
-            taper = np.maximum(0.0, (-z + o["cone"]) - wl)       # 45 deg male cone at the tip
-            fb = np.maximum(dd[:, :, None] - rb_ + taper, np.maximum(top_in, -(wl + z)))
-            f = smin(f, fb, 1.2)
-            # magnet pocket, open towards the hardware
-            fp = np.maximum(dd[:, :, None] - (o["magnet_d"] / 2 + o["magnet_fit"]), np.maximum(wl - (-z + o["magnet_h"] + 0.1), -(wl + z + 2.0)))
-            f = np.maximum(f, -fp)
-            del fb, fp
 
         # --- harness raceway: twin rails with tie-down windows
         if self.raceway is not None:
@@ -388,7 +412,7 @@ class Panel:
                 dw = sdf_geom(geom, X, Y)
                 s = strength(X, Y) if callable(strength) else strength
                 g = np.maximum(g, smoothstep(0.0, 14.0, -dw) * s)
-            prot = np.minimum.reduce([-d2 - o["hole_margin"], d_site - (o["boss_r"] + 3.0), d_race - (o["race_w"] / 2 + o["race_wall"] + 2.0), d_groove - 3.0])
+            prot = np.minimum.reduce([-d2 - o["hole_margin"], d_site - (BOSS_R + 3.0), d_race - (o["race_w"] / 2 + o["race_wall"] + 2.0), d_groove - 3.0])
             if self.keep_solid is not None:
                 prot = np.minimum(prot, sdf_geom(self.keep_solid, X, Y))
             g = g * smoothstep(0.0, 6.0, prot)
@@ -406,6 +430,30 @@ class Panel:
 
         # --- never go deeper than the hardware allows
         f = np.maximum(f, -(wl + np.maximum(dmax, t + 0.01)))
+
+        # --- MagNut bosses: a round post along the mount axis, its tip a cup that drops over the pot magnet on the
+        # frame and holds the steel strike disc.  Built in true 3-D, so the post is straight whatever the skin does.
+        for m in self.mounts3:
+            q, n, s = m["q"], m["n"], m["s"]
+            tip3 = q + n * (TIP / MM)
+            reach = (np.linalg.norm(self.S - (q + n * (s / MM)), axis=2) * MM) < (BOSS_R + 8.0 + 0.8 * s)
+            ii, jj = np.nonzero(reach)
+            if len(ii) == 0:
+                continue
+            sl = (slice(ii.min(), ii.max() + 1), slice(jj.min(), jj.max() + 1))
+            P3 = self.S[sl][:, :, None, :] + self.N[sl][:, :, None, :] * (w[None, None, :, None] / MM)
+            rel = P3 - q
+            h = (rel @ n) * MM
+            rad = np.sqrt(np.maximum((rel * rel).sum(axis=3) * MM * MM - h * h, 0.0))
+            del P3, rel
+            wl_s = wl[sl]
+            # the post, flaring into the skin over the last few millimetres
+            flare = np.clip(3.0 + wl_s + t, 0.0, 3.0) * 0.8
+            fb = np.maximum(np.maximum(rad - BOSS_R - flare, TIP - h), wl_s + (t - 0.3))
+            fs = smin(f[sl], fb.astype(np.float32), 0.5)
+            cup = np.maximum(rad - CUP_R - np.clip((TIP + 0.8) - h, 0.0, 0.8), h - SEAT)
+            f[sl] = np.maximum(fs, -cup.astype(np.float32))
+            del fb, cup, h, rad
         self._mesh(f)
         return self
 
@@ -437,15 +485,10 @@ class Panel:
         self.info.update(volume_cm3=float(abs(m.volume) * 1e6), area_cm2=float(self.outline.area / 100.0),
                          watertight=bool(m.is_watertight), tris=int(len(m.faces)),
                          bbox_mm=[float(x) for x in (m.bounds[1] - m.bounds[0]) * MM],
-                         sites=self.sites, boss_depths=self.boss_depths)
+                         sites=self.sites)
 
-    # ------------------------------------------------- site frames (3-D)
+    # ------------------------------------------------- mounts (3-D)
     def site_frames(self):
-        """For every mount: origin on the outer face, outward normal, tangents (body-local metres), boss depth."""
-        out = []
-        for (sx, sy), z in zip(self.sites, self.boss_depths):
-            i, j = self._nearest(sx, sy)
-            fr = self._frame_at(i, j)
-            fr["boss_depth"] = z
-            out.append(fr)
-        return out
+        """The mounts of this shell: kind ('tslot' | 'saddle'), face point q and axis n (body-local metres), s = distance
+        from that face to the outer skin (mm), plus the strut it sits on or the saddle's tangent frame."""
+        return self.mounts3

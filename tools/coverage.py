@@ -5,6 +5,8 @@ ray meets is classed as panel, head housing (an enclosure that is already on the
 hardware.  coverage = panel / (panel + bare hardware), per zone and overall.
 usage: python tools/coverage.py [pitch_mm]
 """
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json
 import numpy as np
 import trimesh
@@ -72,7 +74,7 @@ for name, part in man.items():
                                              target_reduction=1.0 - 60000 / len(m.faces), agg=5)
         m = trimesh.Trimesh(v, fc, process=False)
     bodies.append(name)
-    add(m, 1, zone_of(part["body"]))               # MagSeats sit under the shells and are left out
+    add(m, 1, zone_of(part["body"]))               # saddles sit under the shells and are left out
 scene = trimesh.Trimesh(np.vstack(V).astype(np.float32), np.vstack(F), process=False)
 print("scene", len(scene.vertices), "verts", len(scene.faces), "faces", flush=True)
 cat = np.concatenate(cat); zone = np.concatenate(zone); bid = np.concatenate(bid)
@@ -107,6 +109,9 @@ hb = sum(hits[zones.index(z), 0] for z in body); pb = sum(hits[zones.index(z), 1
 head = hits[zones.index("head")].sum(); hand = hits[zones.index("hand")].sum()
 res["body_excl_head_hands"] = round(float(pb / (hb + pb)), 3)
 res["whole_robot_head_counts_as_shell"] = round(float((pb + head) / (hb + pb + head + hand)), 3)
+hh, hp = hits[zones.index("hand")]
+res["body_with_servo_forearms"] = round(float((pb + hp) / (hb + pb + hh + hp)), 3)
+print(f"body without head, servo forearms included: {res['body_with_servo_forearms'] * 100:.1f}% covered")
 print(f"\nbody without head and hands: {res['body_excl_head_hands'] * 100:.1f}% covered")
 print(f"whole robot, head housing counted as shell, hands as bare: {res['whole_robot_head_counts_as_shell'] * 100:.1f}%")
 json.dump(res, open(os.path.join(ROOT, "out", "coverage.json"), "w"), indent=1)

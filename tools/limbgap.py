@@ -3,6 +3,8 @@
 The clearance audit sweeps one limb at a time, so pairs whose distance depends on two limbs are reported there as
 'cross'.  This gives the margin those pairs start from.  usage: python tools/limbgap.py
 """
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json
 import numpy as np
 import trimesh

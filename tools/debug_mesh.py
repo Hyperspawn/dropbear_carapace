@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys
 import numpy as np
 sys.path.insert(0, r"H:\dropbear\dropbear_panels")

@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.4 body shell: the shells, as tiles of each region's faceted master surface.
+"""DROPBEAR / CARAPACE Mk.5 body shell: the shells, as tiles of each region's faceted master surface.
 
 Outlines are polygons in region coordinates: (theta in degrees, v in millimetres along the region axis).  Seams run
 along facet edges wherever they can.  Tiles of one region share their edges exactly; the builder pulls each back by
@@ -48,36 +48,44 @@ def specs():
         S.append(kw)
 
     # ================================================================ TORSO
-    # theta: 0 = front, +90 = robot left, 180 = back.  v: height above z = 1.27 m in mm.  The cuirass stops at the rim
-    # (z = 1.592 m), under the handle and the collar struts: the shoulder yoke and the neck stay open above it.
-    hem = [(0, 26), (51, 31), (128, 31), (180, 26)]            # waist
+    # theta: 0 = front, +90 = robot left, 180 = back.  v: height above z = 1.27 m in mm.  Everything stops at the rim
+    # (z = 1.592 m), under the handle and the collar struts.
     rim = 322.0
-    s_f, s_r = 52.5, 120.0                                     # seams on the front and rear corner edges
-    arch_f = [(0, 200), (s_f, 140)]                            # chest | abdomen: an arch that peaks on the sternum
-    arch_r = [(s_r, 128), (180, 147)]                          # back | lumbar, passing under the instrument recess
-    # the rim is notched where the frame comes up through it: on the sternum, on the corner struts, on the spine
-    arm = [(77, rim), (79, 306), (85, 289), (91, 280), (108, 280), (114.5, 289), (121, 303), (129, rim)]   # armhole
-    arm_f = [p for p in arm if p[0] < s_r] + [(s_r, 301)]
-    arm_r = [(s_r, 301)] + [p for p in arm if p[0] > s_r]
-    add(id="CH-*", name="Chest plate", region="torso", mirror=True, tone="A",
-        outline=Polygon(arch_f + [(s_f, 304), (43, rim), (13, rim), (0, 303)]),
-        grooves=lines([(6, 214), (47, 167)]))
-    add(id="AB-*", name="Abdomen plate", region="torso", mirror=True, tone="B",
-        outline=Polygon(cut_line(hem, 0, s_f) + arch_f[::-1]))
-    add(id="FL-*", name="Flank shell (scooped under the shoulder motor)", region="torso", mirror=True, tone="B",
-        outline=Polygon(cut_line(hem, s_f, s_r) + arm_f[::-1] + [(62, rim), (s_f, 304)]),
-        slots=vents(76, 104, 130, 5, 13, slant=7))
-    add(id="BK-*", name="Back plate (wraps the instrument recess)", region="torso", mirror=True, tone="A",
-        outline=Polygon(cut_line(arch_r, s_r, 150) + [(150, 265), (180, 265), (180, 305), (167, rim)] + arm_r[::-1]),
-        raceway=L((173, 272), (173, 300)), slots=vents(124, 138, 190, 4, 13, slant=-5))
-    add(id="LB-*", name="Lumbar plate", region="torso", mirror=True, tone="B",
-        outline=Polygon(cut_line(hem, s_r, 180) + arch_r[::-1]),
-        raceway=L((163, 40), (163, 132)))
+    # --- region "plate": the breastplate on the front truss, the back plate on the rear truss.
+    # Edges run 15 mm outside the centre line of the strut underneath, so every strut sits wholly under one plate and
+    # carries its magnets.  Front: one straight V from the navel out to the side (the lower V struts), split along the
+    # inverted V of the two cross struts into chest plates and a one-piece sternum blade.
+    vee_f = lambda th: 26.0 + (th - 19.8) / 0.19            # lower V edge, front
+    lam_f = lambda th: 219.0 - 1.7 * th                      # chest | sternum blade
+    el_f = (219.0 - 26.0 + 19.8 / 0.19) / (1.7 + 1 / 0.19)   # where the two meet (the elbow of the truss)
+    side_f = 57.0                                            # rear edge of the plate's side face
+    add(id="CH-*", name="Chest plate", region="plate", mirror=True, tone="A",
+        outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (side_f, vee_f(side_f)), (side_f, 310), (45, rim), (14, rim), (0, 300)]),
+        grooves=lines([(4, lam_f(4) + 24), (36, lam_f(36) + 24)]))
+    add(id="AB", name="Sternum blade", region="plate", mirror=False, tone="A",
+        outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (19.8, 26), (-19.8, 26), (-el_f, lam_f(el_f))]),
+        grooves=lines([(0, 200), (0, 42)]))
+    # Back: the same idea on the rear truss, round the instrument recess.
+    add(id="BK-*", name="Back plate", region="plate", mirror=True, tone="A",
+        outline=Polygon([(146, 155), (152, 155), (152, 265), (180, 265), (180, 305), (167, rim), (127, rim), (127, 250), (138.5, 215)]))
+    add(id="LB", name="Lumbar blade", region="plate", mirror=False, tone="A",
+        outline=Polygon([(146, 155), (161.5, 26), (198.5, 26), (214, 155)]),
+        grooves=lines([(180, 138), (180, 42)]))
+    # --- region "torso": the dark sleeve round the core, 35 to 50 mm behind the plates.  Its front edge runs
+    # parallel to the breastplate's V with the lower V strut showing between the two.
+    hem = 31.0
+    seam = [(86, hem), (96, 282)]                            # front | rear flank, leaning with the plates
+    add(id="FL-*", name="Flank, front (wraps the lower front corner of the core)", region="torso", mirror=True, tone="B",
+        outline=Polygon([(33, hem), (86, hem), (96, 282), (60, 200), (60, 172), (57.5, 147)]),
+        slots=vents(66, 80, 66, 5, 12, slant=5))
+    add(id="RL-*", name="Flank, rear", region="torso", mirror=True, tone="B",
+        outline=Polygon([(86, hem), (136.5, hem), (130.5, 211), (121, 211), (120, 278), (115, 282), (96, 282)]),
+        raceway=L((112, 46), (112, 196)))
 
     # ================================================================ BELT (pelvis)
     # theta as the torso.  v: 0 at z = 1.125 m .. 185 at z = 1.31 m.
-    add(id="PF", name="Belt, front plate", region="pelvis", mirror=False, tone="B",
-        outline=P((-50, 100), (-44, 44), (-22, 36), (22, 36), (44, 44), (50, 100), (50, 172), (-50, 172)))
+    add(id="PF", name="Belt blade (carries the breastplate's V down the pelvis)", region="pelvis", mirror=False, tone="A",
+        outline=P((-19, 172), (19, 172), (21, 82), (9, 34), (-9, 34), (-21, 82)))
     add(id="PB", name="Belt, rear plate (over the two rear hip motors)", region="pelvis", mirror=False, tone="B",
         outline=P((138, 100), (141, 30), (152, 12), (208, 12), (219, 30), (222, 100), (222, 172), (138, 172)))
 

@@ -151,7 +151,9 @@ class Region:
                 r = np.nanpercentile(c, 25, axis=0)
             r = np.where(np.isfinite(r), r, self.r_nom)
         else:
-            r = rho.min(axis=0)
+            # columns where the form is absent on part of the circle (rho = 0 there) take the radius of what exists
+            r = np.where(rho > self.r_min, rho, np.inf).min(axis=0)
+            r = np.where(np.isfinite(r), r, self.r_nom)
         phi = np.maximum(self.v - self.Lc, 0.0) / self.capR if self.cap else np.zeros(self.nv)
         return np.clip(r * np.cos(phi) / self.r_nom, 0.05, 4.0)
 

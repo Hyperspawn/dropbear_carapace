@@ -1,4 +1,4 @@
-# DROPBEAR / CARAPACE Mk.4
+# DROPBEAR / CARAPACE Mk.5
 
 A body shell for the Dropbear humanoid, designed on top of its structure: 34 magnetic, 3D-printable shells made of
 flat, taut facets that sit a few millimetres off the frame, held by magnets screwed into the T-slots of the robot's
@@ -7,21 +7,25 @@ own 20 x 20 extrusions. Every shell is generated from the robot's real geometry 
 Numbers for the current build (coverage, masses, sizes, clearances) are in [`out/PARTS.md`](out/PARTS.md); where every
 magnet goes on the frame is in [`out/MOUNTS.md`](out/MOUNTS.md).
 
-The history of the set (Mk.1 to Mk.4: what each one was, its numbers, the feedback that led to the next) is in
+The history of the set (Mk.1 to Mk.5: what each one was, its numbers, the feedback that led to the next) is in
 [`VERSIONS.md`](VERSIONS.md). Each earlier version is frozen under `versions/mk<N>/` with its generator, reports and
 renders.
 
-## What changed in Mk.4 (torso only)
+## What changed in Mk.5 (torso and belt)
 
-- **A cuirass, not a box.** The torso shell stops under the carry handle and the collar struts (z = 1.592 m), about
-  17 cm lower than in Mk.3. The shoulder yoke, the shoulder motors and the neck are left open above it.
-- **Tight to the core.** It encloses the battery core and the front and rear V frames only: sides 4 degrees off
-  vertical, a shallow keel down the front, lower corners bevelled in to the waist where the frame narrows.
-- **Two tones.** White chest and back plates over a dark abdomen, flanks and lumbar; the chest / abdomen seam is an arch
-  that peaks on the sternum.
-- **A rim that follows the frame.** It is notched on the sternum, at the corner struts and on the spine, and scooped
-  under the shoulder motors.
-- Arms, legs and belt are unchanged from Mk.3.
+Mk.4 still wrapped the whole torso in one tub. The torso is really three things: a battery and power core about 28 cm
+wide and 19 cm deep, a V-shaped truss in front of it and another behind it. Mk.5 dresses each one separately.
+
+- **Breastplate on the front truss.** A white shield that follows the truss itself: one straight V from the navel out
+  to the sides, split along the two cross struts into two chest plates and a one-piece sternum blade. It is only as
+  wide as the truss at each height, so the chest is broad and the waist comes to a point.
+- **Back plate on the rear truss.** Two back plates round the instrument recess and a lumbar blade under it.
+- **A slim dark core between them.** Four flank shells sit tight on the core, 35 to 50 mm behind the plates. The lower
+  corners of the old box are gone, and the V struts show as a line between plate and core.
+- **Belt blade.** The wide front belt plate is replaced by a narrow white blade that carries the V down the pelvis.
+  The hip rocker links either side of it are left open.
+- **Same height as Mk.4.** Everything still stops under the carry handle and the collar struts (z = 1.592 m).
+- Arms and legs are unchanged. The rear belt plate is unchanged.
 
 ## Design rules (since Mk.3)
 
@@ -42,8 +46,8 @@ renders.
 
 | Zone | Shells |
 |---|---|
-| Torso (10) | `CH` chest plate, `AB` abdomen plate (dark), `FL` flank (dark, vented, scooped under the shoulder motor), `BK` back plate (vented, wraps the instrument recess), `LB` lumbar plate (dark): each left and right |
-| Belt (2) | `PF` front plate, `PB` rear plate over the two rear hip motors (single centre parts, dark) |
+| Torso (10) | Breastplate: `CH` chest plate (left, right), `AB` sternum blade (one piece). Back: `BK` back plate (left, right), `LB` lumbar blade (one piece). Core, dark: `FL` front flank (vented), `RL` rear flank (harness raceway), each left and right |
+| Belt (2) | `PF` belt blade (white), `PB` rear plate over the two rear hip motors (dark): single centre parts |
 | Arm (8) | `SH` shoulder, `UA` upper arm, `FA` forearm cuff, `GA` gauntlet over the servo forearm (dark): each left and right |
 | Leg (14) | `HP` hip cap, `TF` thigh front and outboard, `TR` thigh rear (dark), `SFU` / `SFL` greave upper / lower, `SR` calf (dark), `FT` toe: each left and right |
 
@@ -88,10 +92,9 @@ shell rides the front A-frame and the rear shell rides the knee crank, both cut 
 
 ## Wire harness
 
-Raceways (twin rails for a 9 mm bundle, a tie-down window every ~42 mm) are moulded into the inner face of the lumbar
-and back plates either side of the spine (`LB`, `BK`) and down the outboard side of the thigh (`TF`). Between `LB` and
-`BK` the harness crosses the open instrument recess on the frame. Shells stop short of every joint, leaving the
-service loop at the joint free.
+Raceways (twin rails for a 9 mm bundle, a tie-down window every ~42 mm) are moulded into the inner face of the two
+rear flank shells (`RL`), up each side of the core, and down the outboard side of each thigh (`TF`). Shells stop short
+of every joint, leaving the service loop at the joint free.
 
 ## Printing
 
@@ -107,6 +110,7 @@ service loop at the joint free.
 panelgen/frame.py    the robot's extrusions (axis, slotted faces)
 panelgen/region.py   faceted surface per link, motion sweeps, cuts
 panelgen/design.py   regions: axis, plane directions, what is enclosed / exposed, sweeps, build order
+                     (the torso is two regions: `plate` on the trusses, `torso` round the core)
 panelgen/panels.py   the shell set: outlines in (degrees round the link, mm along it), raceways, vents, panel lines
 panelgen/panel.py    implicit shell builder        panelgen/mounts.py   MagNut sites, bosses, saddles
 tools/build.py       rebuild everything (`--draft` for a fast look, or ids such as "^SH" for a subset)
@@ -127,12 +131,14 @@ Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`.
 
 ## What this is validated against, and what it is not
 
-- **Coverage is lower than Mk.2 and Mk.3, on purpose and by measurement.** See `out/PARTS.md` for the figure. Mk.2
-  measured 78 % by wrapping everything, including the rods and linkages; Mk.3 measured 66 % with a torso block up to
-  the collar. This set leaves the joints, the rod mechanisms and everything above the chest rim open. What is bare:
-  the shoulder yoke, the two shoulder motors and the neck, the hips and pelvis blocks, the knee linkage, the sides of
-  the calf motors where the cranks turn, the ankle and heel. Covering more of that means shells over moving mechanism
-  or a taller torso, which is where the bulk came from.
+- **Coverage is the lowest since Mk.1, on purpose and by measurement.** See `out/PARTS.md` for the figure. Mk.2
+  measured 78 % by wrapping everything, Mk.3 66 %, Mk.4 57 %. This set leaves open: the joints and rod mechanisms,
+  everything above the chest rim (shoulder yoke, shoulder motors, neck), the truss depth between the plates and the
+  core, the lower rear corners of the core, the sides of the instrument recess, and the pelvis either side of the belt
+  blade. Covering more of that means a fuller, boxier torso, which is what the last three rounds of feedback rejected.
+- **The outer size of the torso has not shrunk.** It is still 330 mm wide at the chest and 315 mm plate to plate, and
+  the core is 290 mm wide at the waist, because the hardware is that size. The slimmer look comes from carving the
+  corners out and narrowing the white to a point, not from a smaller envelope.
 - **Fit is to the CAD in the USD (plant 45586414), not to the physical robot.** Nothing here has been printed or
   test-fitted. Print one shell with its mounts first (`SFU` is small and sits on the shin extrusion).
 - **The installed actuators differ from the CAD** at hip pitch and knee (CEM-60 fitted, X10-S2 modelled) and the
@@ -147,10 +153,12 @@ Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`.
   moved first.
 - **Magnets.** Holding force, the glue bond of the strike discs and of the saddles are untested. A 12 x 3 mm ring
   magnet on a 1 mm disc holds much less than its catalogue pull. Add a lanyard on the leg shells for the first walks.
-- **Heat.** The torso shells surround the battery and power electronics on four sides, open at the top and at the rear
-  instrument recess, with vent slots on the flanks and back plates; no thermal analysis has been done. Motors are
-  mostly left open in this set.
-- **Open top.** Nothing covers the neck drivers and the wiring above the chest rim: dust and fingers can reach them.
+- **Heat.** The core sleeve covers the two sides of the battery and power electronics, with vent slots over the front
+  power modules; front and back are plates standing off the core with open gaps round them, and the top is open. That
+  is more open than Mk.4, but no thermal analysis has been done. Motors are mostly left open in this set.
+- **Open top and open gaps.** Nothing covers the neck drivers and the wiring above the chest rim, and fingers, dust
+  and loose cables can reach the truss and the power modules through the gaps between plates and core.
+- **Belt blade.** `PF` no longer covers the hip rocker links and the front hip bearings; they are pinch points again.
 - **Mass.** The kit's weight is in `out/PARTS.md`. None of it is in the simulation plant yet, so walking policies
   trained on the bare robot have not seen it.
 - **Bed size** is assumed to be 256 x 256 x 256 mm.

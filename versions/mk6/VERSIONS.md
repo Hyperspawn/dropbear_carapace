@@ -1,0 +1,137 @@
+# CARAPACE versions
+
+One entry per redo of the shell set, newest first. The live generator (`panelgen/`, `tools/`) always builds the newest
+version; its name is `panelgen.VERSION` and is printed at the top of `out/PARTS.md` and `out/MOUNTS.md`.
+
+## How versions are kept
+
+1. A version gets a new Mk number whenever shells change shape, count or mounting. Renders or documentation alone do
+   not bump it.
+2. Before work starts on the next version, freeze the current one: `.venv\Scripts\python tools\snapshot.py mk<N>`.
+   That copies the generator, README, this file, the reports of that build and its renders to `versions/mk<N>/`.
+   A frozen folder is never edited afterwards (the tool refuses to overwrite one).
+3. STLs and assembly meshes are not frozen (about 1 GB per set). To get an old set back, copy that version's
+   `panelgen/` and `tools/` over the live ones (freeze the live version first), then run `tools\build.py`.
+4. Every entry below records what it is, the measured numbers, and the feedback that led to the next one.
+
+Coverage is always the same measurement: share of the visible body that is shell, head and servo forearms left out,
+ray-cast from 36 outside viewpoints (`tools/coverage.py`).
+
+| Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
+|---|---|---|---|---|---|---|
+| **Mk.6 "collar"** (current) | 2026-11-16 | 38 | 56 % | 2254 g | 3.09 kg | `versions/mk6/` |
+| Mk.5 "shield" | 2026-11-16 | 34 | 53 % | 2066 g | 2.80 kg | `versions/mk5/` |
+| Mk.4 "cuirass" | 2026-11-16 | 34 | 57 % | 2231 g | 2.99 kg | `versions/mk4/` |
+| Mk.3 "facet" | 2026-11-16 | 34 | 66 % | 2659 g | 3.48 kg | `versions/mk3/` |
+| Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
+| Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
+
+## Mk.6 "collar" (2026-11-16, current)
+
+Three refinements to Mk.5, one per point of the feedback. Everything else is the Mk.5 set, rebuilt.
+
+- **Breastplate up to the collar struts.** The chest plates `CH` carry on past the old rim (z = 1.592 m). Above
+  z = 1.58 m they break back 26 degrees onto the plane the two collar struts lie in, 7.5 mm off the struts' front
+  faces, and end in a V neckline 13 mm under the struts, notched round the sternum bracket and level under the two
+  shoulder brackets (top edge at z = 1.62 to 1.65 m). Each plate now has four T-slot mounts and weighs 82 g (was 64 g).
+- **The carry handle comes off the robot.** It sat where the plates now are; it is on the list of removed parts
+  (`hw.LEGACY_SKINS`) and is out of the render scene.
+- **Inside of the arms.** New dark inboard shells `UI` (upper arm) and `FI` (forearm cuff), left and right, close both
+  segments all round. The elbow opening in `UA` and `FA` is cut down to the path of the elbow linkage and the
+  folding forearm. The gauntlet gets no inboard shell: that face already meets the thigh shell in two-limb poses.
+- **Greave down to the ankle.** The shin surface gets a second, wider block round the ankle block (fixed to the
+  shin); the lower greave `SFL` ends in a tongue with a flared cuff over it, about 42 mm lower than before, and stops
+  where the foot starts to move. `SFL` now has three T-slot mounts.
+- Measured: 38 shells (20 designs), all watertight, largest print dimension 250 mm. Coverage 56 % (arm zone 83 %,
+  was 75 %; torso 52 %, was 50 %; shin 58 %, was 55 %). Torso shells 589 g. 133 mounts, 43 on T-slots. Clearance at
+  rest at least 1.7 mm (inboard arm shells 1.8 and 2.6 mm); through single-limb sweeps at least 3.7 mm (inboard arm
+  shells 5.1 mm, against each other at full elbow flexion). With the arm hanging the inboard shells are about 40 mm
+  from the torso sleeve.
+- Generator: a shell spec can set `saddle_spacing` (used on `FI`, which is too small for three mounts 30 mm apart).
+
+Feedback: none yet.
+
+## Mk.5 "shield" (2026-11-16)
+
+Torso and front belt plate redone; arms, legs and the rear belt plate are the Mk.3 designs, rebuilt.
+
+- **Three surfaces instead of one tub.** The torso is a battery / power core with a V truss in front and another
+  behind. Mk.4 wrapped all three in one convex block. Mk.5 gives the trusses their own plates (generator region
+  `plate`) and the core its own tight sleeve (region `torso`), 35 to 50 mm behind the plates.
+- **Breastplate.** A white shield on the front truss: one straight V from the navel out to the sides, 15 mm outside
+  the lower V struts, split along the two cross struts into chest plates `CH` (left, right) and a one-piece sternum
+  blade `AB`. 330 mm wide at the chest, about 95 mm at the navel. All ten of its mounts are magnet nuts in the truss.
+- **Back plate.** `BK` (left, right) round the instrument recess and a one-piece lumbar blade `LB` under it.
+- **Core sleeve.** Four dark flank shells, `FL` (front, vented over the power modules) and `RL` (rear, with the harness
+  raceway). The sleeve is 290 mm wide and 209 mm deep. The lower front corners of the Mk.4 box are gone; the lower V
+  strut shows between breastplate and sleeve.
+- **Belt blade.** `PF` is now a narrow white blade (115 mm wide and 33 g; the Mk.4 plate was 241 mm round its wrap and 73 g, dark) that carries the V down the
+  pelvis; the hip rocker links either side are open.
+- Same top line as Mk.4 (z = 1.592 m).
+- Measured: 34 shells (18 designs), all watertight, largest print dimension 250 mm. Torso shells 554 g (Mk.4: 685 g).
+  33 torso mounts, 15 on T-slots. Coverage 53 % (torso zone 50 %, was 60 %): the drop is the truss depth left open
+  between plates and core, the rear lower corners and the narrower belt. Clearance at rest at least 1.9 mm (torso
+  shells 3.4 mm); through single-limb sweeps at least 3.7 mm (torso shells 17 mm).
+- What did not change: the outer size. The set is still 330 mm wide at the chest and 315 mm deep plate to plate
+  (Mk.4: 330 x 322), and the core is as wide at the waist as before, because the hardware is. What changed is what
+  fills that outline.
+- Generator: `Region._tscale` no longer inflates cuts on a surface that covers only part of the circle.
+
+Feedback (2026-11-16, on the obsidian render with four areas circled): "yes, this is much better. lets refine more. the
+breastplate is nice. was thinking it can go up till the exal and handle (handle can go). why no inside of arms
+covering. the shin plat can extend a bit down till there is ankle movement." Circled: the two triangles between the
+breastplate rim and the collar struts, the elbow opening on the front of the arm, and the shin block above the ankle.
+
+## Mk.4 "cuirass" (2026-11-16)
+
+Only the torso changed; arms, legs and belt are the Mk.3 designs, rebuilt.
+
+- **Lower top line.** The torso shell stops at z = 1.592 m, under the carry handle and the collar struts, about
+  17 cm lower than Mk.3. The shoulder yoke, the two shoulder motors and the neck are open above it.
+- **Tighter.** The surface now encloses only the battery core and the front and rear V frames, not the shoulder motors:
+  sides 4 degrees off vertical, a shallow keel down the front, and bevels that tuck the lower corners in to the waist.
+  The shell set is 330 mm wide, 322 mm deep and 295 mm tall.
+- **Two tones.** White chest plates and back plates over a dark abdomen, flanks and lumbar. The chest / abdomen seam is
+  an arch that peaks on the sternum.
+- **Rim notched for the frame.** The rim dips on the sternum, at the corner struts, under the shoulder motors and on
+  the spine, where the frame comes up through it.
+- **Instrument recess.** The back plates wrap the meter, buttons and kill switch on three sides with straight edges;
+  the opening is sized from the parts near the skin instead of from everything behind them.
+- Torso shells: `CH` chest, `AB` abdomen, `FL` flank, `BK` back, `LB` lumbar, left and right (10, as before).
+  Torso shell mass 685 g (Mk.3: 1124 g). 16 of the 32 torso mounts are magnet nuts in the frame's T-slots.
+- Measured: 34 shells, all watertight, largest print dimension 247 mm. Coverage 57 % (torso zone 60 %, was 84 %):
+  the drop is the yoke and shoulders that are now left open. Clearance at rest at least 1.9 mm (torso shells 3.3 mm);
+  through single-limb sweeps at least 3.7 mm (torso shells 10.8 mm).
+- New in the tooling: `panelgen.VERSION`, `tools/snapshot.py`, this file, `versions/`.
+
+Feedback (2026-11-16): "Umm, not upto the mark. More. Next."
+
+## Mk.3 "facet" (2026-11-16)
+
+34 flat-faced shells tight to the frame; tie rods, calf cranks and linkages left outside; magnets on M3 T-nuts in the
+extrusion slots (MagNut), printed saddles only where there is no extrusion. 127 mounts (48 T-slot, 79 saddles).
+Torso was one keeled block from the waist to the collar, enclosing the shoulder motors.
+
+Feedback (2026-11-16): "okay the legs and arms look okay. but the torso looks very bulky. we need to make it more
+tight sleek and sexy and not upto neck high. and please keep making versioning properly."
+
+## Mk.2 "wrap" (2026-11-15)
+
+54 wrap shells on a fitted free-form envelope round every link, on tall glued magnet towers (208 seats, 416 disc
+magnets).
+
+Feedback (2026-11-16): "The butt has big curves not looking great. the calf ankles tie rods can be out of the shelling
+cuz rn it looks bell bottm bad. parts too big and bulky. too big gaps. and not feeling sleek and cleverly designed
+panels on top of structures. could even be t-nut magnet in the exal link. usage needs proper of the underlying assembly
+for panels. 80% shouldnt feel like overly covered without thoughtfulness in design. Would be great if it fits in places
+effortlessly designed used efficiently properly with as less parts as possible and as sleek form factor as possible.
+with sleeker-than-humans ref design. Please redo with great craftsmanship and attention to detail like a Million dollar
+team of engineers and modeler."
+
+## Mk.1 "blades" (2026-11-14)
+
+34 small blade panels standing off the frame. Only the renders were kept; the generator of this version was
+overwritten by Mk.2 before versions were frozen.
+
+Feedback (2026-11-15): "I do not like it much. and its still naked. not covered as I want. I want roughly 80% covered.
+like a real robot. tesla/figure/asimov etc. Please redo."

@@ -19,13 +19,39 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.5 "shield"** (current) | 2026-11-16 | 34 | 53 % | 2066 g | 2.80 kg | `versions/mk5/` |
+| **Mk.6 "collar"** (current) | 2026-11-16 | 38 | 56 % | 2254 g | 3.09 kg | `versions/mk6/` |
+| Mk.5 "shield" | 2026-11-16 | 34 | 53 % | 2066 g | 2.80 kg | `versions/mk5/` |
 | Mk.4 "cuirass" | 2026-11-16 | 34 | 57 % | 2231 g | 2.99 kg | `versions/mk4/` |
 | Mk.3 "facet" | 2026-11-16 | 34 | 66 % | 2659 g | 3.48 kg | `versions/mk3/` |
 | Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
 | Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
 
-## Mk.5 "shield" (2026-11-16, current)
+## Mk.6 "collar" (2026-11-16, current)
+
+Three refinements to Mk.5, one per point of the feedback. Everything else is the Mk.5 set, rebuilt.
+
+- **Breastplate up to the collar struts.** The chest plates `CH` carry on past the old rim (z = 1.592 m). Above
+  z = 1.58 m they break back 26 degrees onto the plane the two collar struts lie in, 7.5 mm off the struts' front
+  faces, and end in a V neckline 13 mm under the struts, notched round the sternum bracket and level under the two
+  shoulder brackets (top edge at z = 1.62 to 1.65 m). Each plate now has four T-slot mounts and weighs 82 g (was 64 g).
+- **The carry handle comes off the robot.** It sat where the plates now are; it is on the list of removed parts
+  (`hw.LEGACY_SKINS`) and is out of the render scene.
+- **Inside of the arms.** New dark inboard shells `UI` (upper arm) and `FI` (forearm cuff), left and right, close both
+  segments all round. The elbow opening in `UA` and `FA` is cut down to the path of the elbow linkage and the
+  folding forearm. The gauntlet gets no inboard shell: that face already meets the thigh shell in two-limb poses.
+- **Greave down to the ankle.** The shin surface gets a second, wider block round the ankle block (fixed to the
+  shin); the lower greave `SFL` ends in a tongue with a flared cuff over it, about 42 mm lower than before, and stops
+  where the foot starts to move. `SFL` now has three T-slot mounts.
+- Measured: 38 shells (20 designs), all watertight, largest print dimension 250 mm. Coverage 56 % (arm zone 83 %,
+  was 75 %; torso 52 %, was 50 %; shin 58 %, was 55 %). Torso shells 589 g. 133 mounts, 43 on T-slots. Clearance at
+  rest at least 1.7 mm (inboard arm shells 1.8 and 2.6 mm); through single-limb sweeps at least 3.7 mm (inboard arm
+  shells 5.1 mm, against each other at full elbow flexion). With the arm hanging the inboard shells are about 40 mm
+  from the torso sleeve.
+- Generator: a shell spec can set `saddle_spacing` (used on `FI`, which is too small for three mounts 30 mm apart).
+
+Feedback: none yet.
+
+## Mk.5 "shield" (2026-11-16)
 
 Torso and front belt plate redone; arms, legs and the rear belt plate are the Mk.3 designs, rebuilt.
 
@@ -51,7 +77,10 @@ Torso and front belt plate redone; arms, legs and the rear belt plate are the Mk
   fills that outline.
 - Generator: `Region._tscale` no longer inflates cuts on a surface that covers only part of the circle.
 
-Feedback: none yet.
+Feedback (2026-11-16, on the obsidian render with four areas circled): "yes, this is much better. lets refine more. the
+breastplate is nice. was thinking it can go up till the exal and handle (handle can go). why no inside of arms
+covering. the shin plat can extend a bit down till there is ankle movement." Circled: the two triangles between the
+breastplate rim and the collar struts, the elbow opening on the front of the arm, and the shin block above the ankle.
 
 ## Mk.4 "cuirass" (2026-11-16)
 

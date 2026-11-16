@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.5 body shell: region definitions (left side + centreline). World rest coordinates, metres.
+"""DROPBEAR / CARAPACE Mk.6 body shell: region definitions (left side + centreline). World rest coordinates, metres.
 
 Robot faces +X, left is +Y, up +Z.  Sagittal plane y = -0.0697.
 
@@ -35,7 +35,7 @@ TRUSS = [r"^torso_2020_(300|350|150|100)mm", r"^torso_2020_200mm_1$", r"^torso_2
          r"^killswitch", r"^battery_monitor_holder", r"^voltage_meter", r"^button_holder", r"^neck_chest_interface",
          r"^hips_front_mount", r"^front_(left|right)_shoulder", r"^rear_.*shoulder", r"^rear_left_spine_support",
          r"^head_power_supply_bracket"]
-ARM_SHELLS_L = dict(motions=["shoulderL"], parts=[r"^(UA|FA|GA)-L"])
+ARM_SHELLS_L = dict(motions=["shoulderL"], parts=[r"^(UA|UI|FA|FI|GA)-L"])
 
 # the arm hanging at the side swings past the hip: leg shells stay under the hand and forearm
 HAND_L = dict(motions=["shoulderL"], bodies=[r"^LH_shoulder_ex", r"^LH_6mm_bearing__4"], mode="ceiling", feasible_only=True, spacing=0.003)
@@ -62,7 +62,9 @@ def regions(hw):
     #          as the truss it sits on;
     #   torso  a tight dark sleeve round the core alone, 35 to 50 mm behind the plates, so the lower corners of the
     #          old box are gone and the V struts show between plate and core.
-    # Both stop under the handle and the collar struts (z = 1.596): shoulder yoke, shoulder motors and neck stay open.
+    # The breastplate runs up to the two collar struts: above z = 1.58 it breaks back 26 degrees onto the plane those
+    # struts lie in, and ends in a V neckline along them.  The carry handle that sat there comes off the robot
+    # (hw.LEGACY_SKINS).  The back plate and the sleeve stop at z = 1.596: shoulder motors and neck stay open.
     arm_sweeps = [dict(motions=["shoulderL"], bodies=ARM_L, feasible_only=True, spacing=0.0025),
                   dict(motions=["shoulderR"], bodies=ARM_R, feasible_only=True, spacing=0.0025),
                   dict(motions=["shoulderL", "shoulderR"], bodies=[r"^torso_RMD_X10__1_Rotor", r"^torso_RMD_X10Rotot"], spacing=0.002, fill=True),
@@ -77,13 +79,16 @@ def regions(hw):
     torso_ax = dict(p0=(0.005, YC, 1.27), p1=(0.005, YC, 1.625), ref=(1, 0, 0), theta=(-180, 180), r_far=0.40, cell=0.002,
                     symmetric=True, clearance=0.003, fit=TIDY)
     zb = (1.262, 1.596)
-    add("plate", "world", r_nom=0.17, **torso_ax,
+    plate_ax = dict(torso_ax, p1=(0.005, YC, 1.705))
+    add("plate", "world", r_nom=0.17, **plate_ax,
         expose=[r"^handle", r"^RMD_X10.*Stator"],
         window=[r"^voltage_meter", r"^battery_monitor_holder", r"^button_holder", r"^killswitch"], window_margin=0.003, window_depth=0.020,
         sweeps=arm_sweeps, shells=sh_shells,
         form=dict(k=0.003, blocks=[
             dict(mirror=True, box=dict(x=(0.0985, 1.0), z=zb),
-                 planes=[(5, -4.2), (47, -5), (90, -6), dict(az=180, tilt=0, d=-100.0)]),
+                 planes=[(5, -4.2), (47, -5), (90, -6), dict(az=180, tilt=0, d=-100.0),
+                         # the plane of the two collar struts' front faces, 7.5 mm off them (n.c = 732.5 mm, + 10 + 7.5)
+                         dict(az=0, tilt=22, d=750.0)]),
             dict(mirror=True, box=dict(x=(-1.0, -0.0865), z=(1.292, 1.596)),
                  planes=[(176, -2.5), (133, -3), (90, -2), dict(az=0, tilt=0, d=-86.5)])]))
     add("torso", "world", r_nom=0.15, **torso_ax,
@@ -131,12 +136,12 @@ def regions(hw):
         sweeps=[dict(motions=["elbowL"], bodies=[r"^LH_RMD_X8_Pro_MIR8_MIR1__3"]),
                 dict(motions=["elbowL"], bodies=[r"^LH_bicep", r"^LH_elbow", r"^LH_6mm_bearing__9"]),
                 dict(motions=["wristL"], bodies=[r"^LH_shoulder_ex"])],
-        shells=[dict(motions=["elbowL"], parts=[r"^UA-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
+        shells=[dict(motions=["elbowL"], parts=[r"^U[AI]-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
         form=dict(k=0.003, blocks=[dict(planes=octa)]))
     add("gauntlet", "LH_shoulder_ex_al_interface_1", p0=(-0.035, 0.169, 1.04), p1=(-0.035, 0.169, 1.22), ref=(0, 1, 0),
         theta=(-180, 180), r_nom=0.05, r_far=0.20, clearance=0.0025, fit=TIDY,
         sweeps=[dict(motions=["wristL"], bodies=[r"^LH_6mm_bearing__4"])],
-        shells=[dict(motions=["wristL"], parts=[r"^FA-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
+        shells=[dict(motions=["wristL"], parts=[r"^F[AI]-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
         form=dict(k=0.003, blocks=[dict(planes=octa)]))
 
     # ------------------------------------------------------------------ thigh
@@ -172,17 +177,22 @@ def regions(hw):
 
     # ------------------------------------------------------------------ shin
     # A slim keel on the front of the extrusion that widens into a pod round the two calf motors.  The motor cranks,
-    # their encoders and the tie rods work outside the shell.
+    # their encoders and the tie rods work outside the shell.  At the bottom a second, wider block takes in the ankle
+    # block (fixed to the shin), so the greave runs down to where the foot starts to move.
     add("shin", SHANK, p0=(0.045, 0.014, 0.25), p1=(0.045, 0.014, 0.66), ref=(1, 0, 0), theta=(-180, 180),
         r_nom=0.06, r_far=0.20, clearance=0.004, fit=TIDY,
-        expose=[r"^bearing_sensor_adapter", r"^ankle_", r"^double_bracket"],
+        expose=[r"^bearing_sensor_adapter", r"^double_bracket"],
         sweeps=[dict(motions=["ankleL"], bodies=[r"^LL_calf_motor_driver"], fill=True, spacing=0.0012),
                 dict(motions=["ankleL"], bodies=[r"^LL_.*tie_rod"], spacing=0.0012),
                 dict(motions=["ankleL"], bodies=[r"^LL_skateboard_bearing_left", r"^LL_basis"]),
                 dict(motions=["kneeL"], bodies=[r"^LL_bearingstrap", r"^LL_skateboard_bearing__", r"^LL_RMD_X10_S2"])],
         shells=[dict(motions=["kneeL"], parts=[r"^T[FR]-L"])],
-        form=dict(blocks=[dict(planes=[(0, 1.5), (38, 1.5), (-38, 1.5), (90, 0), (-90, 0), (142, 0), (-142, 0), (180, 0),
-                                       (180, 40), (180, -42)])]))
+        form=dict(blocks=[dict(box=dict(z=(0.302, 1.0)),
+                               planes=[(0, 1.5), (38, 1.5), (-38, 1.5), (90, 0), (-90, 0), (142, 0), (-142, 0), (180, 0),
+                                       (180, 40), (180, -42)]),
+                          dict(box=dict(z=(0.0, 0.302)),
+                               planes=[(0, 1.5), (38, 1.5), (-38, 1.5), (90, 0), (-90, 0), (142, 0), (-142, 0), (180, 0),
+                                       (0, 50), (38, 50), (-38, 50), (90, 50), (-90, 50), (142, 50), (-142, 50), (180, 50)])]))
 
     # ------------------------------------------------------------------ foot
     # A toe shell on the two foot rails: flat top, upright sides, chamfered nose.  Heel, ankle and rod brackets stay open.

@@ -7,8 +7,9 @@ from .kin import Robot, inv
 DATA = r"H:\dropbear\dropbear_panels\data\robot"
 MIRROR_Y = -0.0697          # sagittal plane of the robot in world coordinates (y = const)
 
-# Cosmetic skins already in the CAD that the new panel system supersedes (not treated as keep-out hardware).
-LEGACY_SKINS = [r"^flank", r"^calf_skin", r"^calf_cover"]
+# Parts of the CAD that come off the robot before the shells go on (not treated as keep-out hardware): the old
+# cosmetic skins the panel system supersedes, and the carry handle on the chest (the breastplate takes its place).
+LEGACY_SKINS = [r"^flank", r"^calf_skin", r"^calf_cover", r"^handle"]
 
 
 class Hardware:

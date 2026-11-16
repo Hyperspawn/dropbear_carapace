@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.5 body shell: the shells, as tiles of each region's faceted master surface.
+"""DROPBEAR / CARAPACE Mk.6 body shell: the shells, as tiles of each region's faceted master surface.
 
 Outlines are polygons in region coordinates: (theta in degrees, v in millimetres along the region axis).  Seams run
 along facet edges wherever they can.  Tiles of one region share their edges exactly; the builder pulls each back by
@@ -49,7 +49,7 @@ def specs():
 
     # ================================================================ TORSO
     # theta: 0 = front, +90 = robot left, 180 = back.  v: height above z = 1.27 m in mm.  Everything stops at the rim
-    # (z = 1.592 m), under the handle and the collar struts.
+    # (z = 1.592 m); the chest plates carry on up to the collar struts (the carry handle comes off the robot).
     rim = 322.0
     # --- region "plate": the breastplate on the front truss, the back plate on the rear truss.
     # Edges run 15 mm outside the centre line of the strut underneath, so every strut sits wholly under one plate and
@@ -60,7 +60,8 @@ def specs():
     el_f = (219.0 - 26.0 + 19.8 / 0.19) / (1.7 + 1 / 0.19)   # where the two meet (the elbow of the truss)
     side_f = 57.0                                            # rear edge of the plate's side face
     add(id="CH-*", name="Chest plate", region="plate", mirror=True, tone="A",
-        outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (side_f, vee_f(side_f)), (side_f, 310), (45, rim), (14, rim), (0, 300)]),
+        # top: a V neckline 13 mm under the collar struts, notched round the sternum bracket, level under the shoulder brackets
+        outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (side_f, vee_f(side_f)), (side_f, 362), (48, 366), (40, 376), (21, 346), (0, 303)]),
         grooves=lines([(4, lam_f(4) + 24), (36, lam_f(36) + 24)]))
     add(id="AB", name="Sternum blade", region="plate", mirror=False, tone="A",
         outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (19.8, 26), (-19.8, 26), (-el_f, lam_f(el_f))]),
@@ -94,11 +95,17 @@ def specs():
     add(id="SH-*", name="Shoulder shell", region="shoulder", mirror=True, tone="A",
         outline=P((-120, 22), (120, 22), (120, 160), (-120, 160)))
     # upper arm: v 0 at the elbow end (z = 1.30 m) .. 230 at the shoulder
+    # the opening on the front is the path of the elbow linkage and the folding forearm, cut as small as that allows
     add(id="UA-*", name="Upper-arm shell", region="upper_arm", mirror=True, tone="A",
-        outline=P((-118, 140), (-64, 140), (-26, 66), (-26, 8), (118, 8), (118, 206), (-118, 206)))
+        outline=P((-118, 140), (-88, 140), (-74, 100), (-54, 60), (-36, 30), (-28, 8), (118, 8), (118, 206), (-118, 206)))
+    add(id="UI-*", name="Upper-arm shell, inboard", region="upper_arm", mirror=True, tone="B",
+        outline=P((118, 8), (222, 8), (222, 25), (228, 55), (236, 65), (236, 135), (242, 140), (242, 206), (118, 206)))
     # forearm cuff: v 0 at z = 1.20 m .. 130
     add(id="FA-*", name="Forearm cuff", region="forearm", mirror=True, tone="A",
-        outline=P((-118, 6), (118, 6), (118, 118), (-32, 118), (-32, 94), (-58, 50), (-118, 50)))
+        outline=P((-118, 6), (118, 6), (118, 118), (-26, 118), (-26, 98), (-36, 84), (-48, 68), (-56, 54), (-118, 54)))
+    add(id="FI-*", name="Forearm cuff, inboard", region="forearm", mirror=True, tone="B",
+        outline=P((118, 6), (242, 6), (242, 54), (238, 60), (238, 118), (127, 118), (127, 96), (118, 96)),
+        saddle_spacing=22.0)          # a small shell: its three mounts may sit closer together
     # gauntlet over the servo forearm: v 0 at z = 1.04 m .. 180
     add(id="GA-*", name="Gauntlet", region="gauntlet", mirror=True, tone="B",
         outline=P((-128, 6), (128, 6), (128, 168), (-128, 168)))
@@ -118,7 +125,8 @@ def specs():
     add(id="SFU-*", name="Greave, upper", region="shin", mirror=True, tone="A",
         outline=Polygon(gr + [(100, 345), (52, 352), (-52, 352)]))
     add(id="SFL-*", name="Greave, lower", region="shin", mirror=True, tone="A",
-        outline=Polygon([(-52, 56), (0, 48), (52, 56), (100, 100)] + gr[::-1]))
+        # the tongue at the bottom covers the ankle block (fixed to the shin) down to where the foot starts to move
+        outline=Polygon([(-52, 56), (-42, 46), (-42, 12), (0, 6), (42, 12), (42, 46), (52, 56), (100, 100)] + gr[::-1]))
     add(id="SR-*", name="Calf shell", region="shin", mirror=True, tone="B",
         outline=P((100, 100), (130, 97), (308, 97), (308, 345), (100, 345)))
     # foot: theta 0 = top; v 0 at the heel .. 245 where the toe cap starts .. 334 at its tip

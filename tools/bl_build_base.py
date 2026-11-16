@@ -51,7 +51,7 @@ for name, b in bodies.items():
     V, F, PID, parts = d["verts"], d["faces"], d["part_id"], list(d["parts"])
     # cosmetic skins superseded by the panel system are left out of the scene
     import re as _re
-    legacy = np.array([bool(_re.search(r"^(flank|calf_skin|calf_cover)", p)) for p in parts])
+    legacy = np.array([bool(_re.search(r"^(flank|calf_skin|calf_cover|handle)", p)) for p in parts])
     keepf = ~legacy[PID]
     F = F[keepf]; PID = PID[keepf]
     me = bpy.data.meshes.new(name)

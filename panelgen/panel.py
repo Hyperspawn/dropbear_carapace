@@ -289,6 +289,7 @@ class Panel:
     def _saddles(self, n, chosen, d_race):
         """Saddle sites: over own hardware that is close and flat enough, away from the mounts already chosen."""
         o, rg = self.o, self.rg
+        sp_min = o.get("saddle_spacing", 30.0)          # smallest distance between two mounts, mm
         gap = self.gap_own
         ok = (self.d2 < -o["site_margin"]) & (gap > SADDLE_STACK + 3.0) & (gap < SADDLE_STACK + 30.0)
         if d_race is not None:
@@ -311,14 +312,14 @@ class Panel:
             dmin = d if dmin is None else np.minimum(dmin, d)
         alive = np.ones(len(P), bool)
         if dmin is not None:
-            alive &= dmin > 30.0
+            alive &= dmin > sp_min
         mesh = rg.hw.mesh(rg.body)
         out, tries = [], 0
         while len(out) < n and alive.any() and tries < 150:
             base = np.linalg.norm(P - self.S[ic, jc] * MM, axis=1) * 0.6 if dmin is None else np.minimum(dmin, 90.0)
             score = np.where(alive, base + qual * 2, -1e9)
             k = int(np.argmax(score))
-            if dmin is not None and dmin[k] < 30.0:
+            if dmin is not None and dmin[k] < sp_min:
                 break
             tries += 1
             i0, j0 = idx[k]
@@ -332,7 +333,7 @@ class Panel:
                                 height=float(pr["H"])))
                 d = np.linalg.norm(P - P[k], axis=1)
                 dmin = d if dmin is None else np.minimum(dmin, d)
-                alive &= d > 30.0
+                alive &= d > sp_min
             else:
                 alive &= np.linalg.norm(P - P[k], axis=1) > 8.0
         return out

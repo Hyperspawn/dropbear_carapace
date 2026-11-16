@@ -184,7 +184,7 @@ class Region:
         import hashlib, json, os
         key = json.dumps([self.body, self.p0.round(6).tolist(), self.ev.round(6).tolist(), self.e1.round(6).tolist(),
                           self.L, self.th0, self.th1, self.nt, self.nv, self.r_far, self.expose, self.ignore,
-                          self.extra_core, self.cap, self.window, self.symmetric, "v7",
+                          self.extra_core, self.cap, self.window, self.symmetric, "v7", self.hw.signature(),
                           [[s["motions"], s["bodies"], s.get("mode", "cut"), s.get("feasible_only", False),
                             s.get("spacing", 0.0015), s.get("wide", False), s.get("fill", None)] for s in self.sweeps]],
                          sort_keys=True, default=str)

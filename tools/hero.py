@@ -14,6 +14,7 @@ views = [
     dict(name="hero_back34", cam=[-3.5, 2.5 + YC, 1.55], target=[0, YC, 0.99], lens=70),
     dict(name="detail_torso", cam=[1.55, 0.95 + YC, 1.68], target=[0.06, YC, 1.45], lens=85, res=[1600, 1600]),
     dict(name="detail_back", cam=[-1.6, 0.9 + YC, 1.66], target=[-0.06, YC, 1.43], lens=85, res=[1600, 1600]),
+    dict(name="detail_hand", cam=[1.25, 0.95, 1.30], target=[-0.02, 0.15, 1.15], lens=85, res=[1400, 1700]),
     dict(name="detail_leg", cam=[1.75, 1.35, 0.80], target=[0.04, 0.0, 0.62], lens=85, res=[1300, 1900]),
     dict(name="inside_thigh", cam=[-0.55, 0.22, 1.05], target=[0.07, 0.03, 0.93], lens=55, res=[1500, 1500],
          panels_only=True, only=[r"^TF-L"], no_floor=True),

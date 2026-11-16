@@ -205,7 +205,7 @@ def build_all(specs, regions, order, hw=None, only=None, material="PLA-CF", draf
             if draft:
                 seats.append((None, dict(kind="saddle", ok=True, height_mm=round(fr["height"], 1), draft=True), None))
                 continue
-            sm, info = build_saddle(hw, rg.body, fr, exclude=sp.get("seat_exclude"))
+            sm, info = build_saddle(hw, rg.body, fr, exclude=sp.get("seat_exclude"), min_contact=min(0.35, sp.get("saddle_contact", 0.35)))
             loc = info.pop("_local", None)
             if sm is not None:
                 sm = simplify(sm, 40000); loc = simplify(loc, 40000)

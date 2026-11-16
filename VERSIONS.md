@@ -17,12 +17,14 @@ version; its name is `panelgen.VERSION` and is printed at the top of `out/PARTS.
    `panelgen/` and `tools/` over the live ones (freeze the live version first), then run `tools\build.py`.
 4. Every entry below records what it is, the measured numbers, and the feedback that led to the next one.
 
-Coverage is always the same measurement: share of the visible body that is shell, head and servo forearms left out,
+Coverage is always the same measurement: share of the visible body that is shell, head and hands (the servo forearms
+until Mk.7, the real hands from Mk.8) left out,
 ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.7 "yoke"** (current) | 2026-11-16 | 40 | 60 % | 2371 g | 3.23 kg | `versions/mk7/` |
+| **Mk.8 "hands"** (current) | 2026-11-16 | 38 | 59 % | 2209 g | 3.02 kg | `versions/mk8/` |
+| Mk.7 "yoke" | 2026-11-16 | 40 | 60 % | 2371 g | 3.23 kg | `versions/mk7/` |
 | Mk.6 "collar" | 2026-11-16 | 38 | 56 % | 2254 g | 3.09 kg | `versions/mk6/` |
 | Mk.5 "shield" | 2026-11-16 | 34 | 53 % | 2066 g | 2.80 kg | `versions/mk5/` |
 | Mk.4 "cuirass" | 2026-11-16 | 34 | 57 % | 2231 g | 2.99 kg | `versions/mk4/` |
@@ -30,7 +32,46 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 | Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
 | Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
 
-## Mk.7 "yoke" (2026-11-16, current)
+## Mk.8 "hands" (2026-11-16, current)
+
+The feedback on Mk.7 asked for three things: a complete magnet fitting system, real hands in place of the hand
+covers, and the teaser animation re-rendered with the panelled robot. The torso, leg and upper-arm shells are the
+Mk.7 shapes.
+
+- **Real hands, no gauntlets.** The CAD ended each arm in a bank of eight MG995 servos; `GA` covered it. The rigged
+  Blender model (`dropbear-blender/dropbear_Animation-CloseMicrowave (1).blend`) has the hand that replaces it. The
+  hand is taken from the rig posed on the arm with open fingers (`tools/bl_export_hand.py`), carried into the CAD
+  through a geometric fit of the rig to the CAD (`tools/fit_rig.py`: arms and hips agree to about 0.1 mm, each leg as
+  one piece to 0.3 mm with the rig's legs resting 3.1 degrees swung at the hip), and written as the wrist-roll body
+  (`tools/fit_hand.py`). The servo-bank meshes are kept in `data/robot/mesh_servo/`. `GA-L`, `GA-R` and the
+  `gauntlet` region are removed.
+- **What the hand changed elsewhere.** The forearm cuffs stop where the hand's wrist flange turns: `FA` is 26 g (was
+  36 g), `FI` 13 g (was 18 g). The hip cap `HP` is cut back a little further where the open thumb swings past (30 g,
+  was 35 g). The rear belt plate `PB` sits about 4 mm closer in under the hand's path; it needed a lower contact
+  threshold for its saddles (`saddle_contact=0.30`, a new per-shell option) and now has four mounts (was three).
+- **Fitting kit.** `out/ASSEMBLY.md` (written by `tools/report.py`): buy list with spares, coupon test, shell
+  preparation, the fitting method (the shell is the jig for its saddles), order on the robot, and a hold test with a
+  test weight per shell. `tools/coupon.py` writes `out/print/test/mount_coupon.stl` (three cups, 12.2 / 12.4 / 12.6 mm).
+  `tools/bl_fitsheet.py` writes `out/fit/<shell>.png`: where each numbered mount sits on the body.
+- **On the rig.** `tools/bl_bind_rig.py` parents each shell to the rig bone that carries its hardware, hides the old
+  cosmetic skins and the handle, and gives the structure the dark hardware materials of the stills.
+  `out/scene/Dropbear_Carapace_rigged.blend` is the rigged robot wearing the set. `tools/teaser.py` re-renders the
+  twenty shots of `dropbear-blender/DropbearTeaserAnimation_tries` with it (draft Eevee, `out/teaser/`). The source
+  scenes are opened read-only.
+- The region cache key now includes a signature of the hardware meshes, so changing a body re-probes.
+- Measured: 38 shells (21 designs), all watertight, largest print dimension 250 mm. Coverage 59 % with head and hands
+  left out (arm 81 %, was 84 %: shorter cuffs; hip 23 %, was 27 %). 132 mounts, 47 on T-slots. Shells 2209 g, kit
+  3.02 kg. Clearance at rest at least 1.9 mm (`PF`); through single-limb sweeps at least 4.1 mm, with one exception:
+  at the last feasible step of elbow flexion with the upper arm hanging, the open right hand comes within 0.1 mm of
+  the chest plate `CH-R` (the bare robot's hand passes 20 to 30 mm from the frame there; on the left that pose is
+  already blocked by the robot's own hardware). Two limbs at once: the open thumb meets the hip cap and the thigh
+  shell in some hip poses (0.0 to 0.1 mm), as the gauntlet did in Mk.7.
+- Not checked, as before: the neck, anything on real hardware. New: the hand is only as real as the rigged model; how
+  it bolts to the wrist motor is not modelled.
+
+Feedback: none yet.
+
+## Mk.7 "yoke" (2026-11-16)
 
 Three refinements to Mk.6, one per point of the feedback, plus the versioning the feedback asked for.
 
@@ -55,7 +96,11 @@ Three refinements to Mk.6, one per point of the feedback, plus the versioning th
 - Not checked: the neck. The head moves on its own linkage, which the clearance audit does not sweep, and the two
   plates now stand close to the neck rods at the sternum and the spine.
 
-Feedback: none yet.
+Feedback (verbatim): "okay, nice. I like it. Is it all ready? with magnets to be snapped on with the right system of
+attaching them. Complete full. The covers on the hands are not need there needs to be a proper hand there. instead of
+mg996 motors that we have now. There are hands and fingers here. And the whole model is rigged, here.
+[dropbear_Animation-CloseMicrowave (1).blend] And we have this too [DropbearTeaserAnimation_tries] so it'd be nice
+to see the entire footage with proper newly panelled robot too."
 
 ## Mk.6 "collar" (2026-11-16)
 
@@ -73,7 +118,7 @@ Three refinements to Mk.5, one per point of the feedback. Everything else is the
 - **Greave down to the ankle.** The shin surface gets a second, wider block round the ankle block (fixed to the
   shin); the lower greave `SFL` ends in a tongue with a flared cuff over it, about 42 mm lower than before, and stops
   where the foot starts to move. `SFL` now has three T-slot mounts.
-- Measured: 38 shells (20 designs), all watertight, largest print dimension 250 mm. Coverage 56 % (arm zone 83 %,
+- Measured: 38 shells (21 designs), all watertight, largest print dimension 250 mm. Coverage 56 % (arm zone 83 %,
   was 75 %; torso 52 %, was 50 %; shin 58 %, was 55 %). Torso shells 589 g. 133 mounts, 43 on T-slots. Clearance at
   rest at least 1.7 mm (inboard arm shells 1.8 and 2.6 mm); through single-limb sweeps at least 3.7 mm (inboard arm
   shells 5.1 mm, against each other at full elbow flexion). With the arm hanging the inboard shells are about 40 mm

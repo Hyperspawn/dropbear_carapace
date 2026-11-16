@@ -328,7 +328,7 @@ class Panel:
             pr = seat_probe(rg.hw, mesh, fr)
             col = fr["q"] + np.outer(np.arange(-min(pr["H"], 30.0), SADDLE_STACK, 2.0) / MM, fr["n"])
             ring = [col + (BOSS_R + 2.5) / MM * (np.cos(a) * fr["tu"] + np.sin(a) * fr["tv"]) for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)]
-            if pr["contact"] >= 0.45 and 2.8 <= pr["H"] <= 30.0 and not pr["above"] and not rg.occupied(np.vstack(ring)).any():
+            if pr["contact"] >= o.get("saddle_contact", 0.45) and 2.8 <= pr["H"] <= 30.0 and not pr["above"] and not rg.occupied(np.vstack(ring)).any():
                 out.append(dict(kind="saddle", q=fr["q"], n=fr["n"], tu=fr["tu"], tv=fr["tv"], s=SADDLE_STACK, i=int(i0), j=int(j0),
                                 height=float(pr["H"])))
                 d = np.linalg.norm(P - P[k], axis=1)

@@ -51,10 +51,10 @@ n_m = n_t + n_s
 hw_g = n_m * (MAG_G + DISC_G) + n_t * TNUT_G + n_s * 0.5
 out = [f"# CARAPACE {VERSION} parts list\n"]
 if cov:
-    out.append(f"- Coverage: **{cov['body_excl_head_hands'] * 100:.0f} %** of the visible body with head and servo forearms left out "
-               f"(the figure comparable with Mk.6's 56 %, Mk.5's 53 %, Mk.4's 57 %, Mk.3's 66 %, Mk.2's 78 % and Mk.1's 37 %); **{cov.get('body_with_servo_forearms', 0) * 100:.0f} %** with the "
-               f"servo forearms counted, which this set now covers. Ray casting from 36 outside viewpoints (`tools/coverage.py`). Per zone: "
-               + ", ".join(f"{z} {cov[z]['coverage'] * 100:.0f} %" for z in ("torso", "pelvis", "arm", "hand", "hip", "thigh", "shin", "foot")) + ".")
+    out.append(f"- Coverage: **{cov['body_excl_head_hands'] * 100:.0f} %** of the visible body with head and hands left out "
+               f"(the figure comparable with Mk.7's 60 %, Mk.6's 56 %, Mk.5's 53 %, Mk.4's 57 %, Mk.3's 66 %, Mk.2's 78 % and Mk.1's 37 %). "
+               f"From Mk.8 the hands are real hands and carry no shell. Ray casting from 36 outside viewpoints (`tools/coverage.py`). Per zone: "
+               + ", ".join(f"{z} {cov[z]['coverage'] * 100:.0f} %" for z in ("torso", "pelvis", "arm", "hip", "thigh", "shin", "foot")) + ".")
 out.append(f"- Shells: **{len(man)}**, total **{tot_mass:.0f} g** in {list(man.values())[0]['material']} at 1.0 mm skin "
            f"(about {tot_mass * 0.55:.0f} g in a foaming LW-PLA at roughly 55 % density)")
 out.append(f"- Mounts: **{n_m}** in all. **{n_t}** sit on the frame's T-slots (nothing printed: a magnet on a T-nut). "
@@ -83,3 +83,77 @@ mo = [f"# CARAPACE {VERSION} mount map\n",
 open(os.path.join(ROOT, "out", "MOUNTS.md"), "w", encoding="utf-8").write("\n".join(mo) + "\n")
 print("\n".join(out[:9]))
 print(f"{len(rows)} rows, {len(mrows)} mounts")
+
+# ---------------------------------------------------------------------------------------------- out/ASSEMBLY.md
+SPARE = 1.1
+G_TEST = 10.0          # design target: a shell must stay on under ten times its own weight, pulling straight off
+ORDER = [("Torso core", ["FL", "RL"]), ("Torso plates", ["AB", "CH", "LB", "BK", "BU"]), ("Belt", ["PF", "PB"]),
+         ("Hips", ["HP"]), ("Thighs", ["TR", "TF"]), ("Shins", ["SR", "SFU", "SFL"]), ("Feet", ["FT"]),
+         ("Shoulders", ["SH"]), ("Upper arms", ["UA", "UI"]), ("Forearms", ["FA", "FI"])]
+have_fit = os.path.isdir(os.path.join(ROOT, "out", "fit"))
+a = [f"# CARAPACE {VERSION}: fitting the shells\n",
+     "Nothing here has been printed or fitted yet. This is the intended procedure for the first fit; expect to adjust it.\n",
+     "## 1. Buy\n",
+     "| Item | Needed | Order (10 % spare) |", "|---|---|---|",
+     f"| Countersunk ring magnet, 12 mm diameter x 3 mm, M3 countersink, N42 | {n_m} | {int(n_m * SPARE + 0.99)} |",
+     f"| Steel disc, 12 mm diameter x 1 mm (mild steel, not stainless) | {n_m} | {int(n_m * SPARE + 0.99)} |",
+     f"| M3 T-nut for 20 x 20 extrusion (slot 6) | {n_t} | {int(n_t * SPARE + 0.99)} |",
+     f"| M3 x 6 countersunk screw (magnet to T-nut) | {n_t} | {int(n_t * SPARE + 0.99)} |",
+     f"| M3 x 8 countersunk thread-forming screw for plastic (magnet to saddle) | {n_s} | {int(n_s * SPARE + 0.99)} |",
+     "| Cyanoacrylate gel (discs into cups) | 1 tube | |",
+     "| Adhesive for the saddles: 5-minute epoxy on printed and aluminium parts; thin double-sided tape (0.25 mm or less) on motor housings you may want to clean off later | | |",
+     "",
+     "The magnet and disc are catalogue sizes. Check the countersink of the magnets you buy takes an M3 countersunk head flush: "
+     "a proud screw head stops the disc from seating on the magnet.\n",
+     "## 2. Print the coupon first\n",
+     "`out/print/test/mount_coupon.stl` (`tools/coupon.py`) is a strip of shell skin with three bosses, bores 12.2 / 12.4 / 12.6 mm; "
+     "the clipped corner marks the 12.2 end. The shells use 12.4.\n",
+     "1. Print it in the material you will use, skin on the bed.",
+     "2. Glue a disc into the floor of each cup. It must sit flat, 2 mm below the rim.",
+     "3. Screw a magnet to a T-nut on any extrusion and drop each cup over it. The right bore goes on without force and does not rattle.",
+     "4. If that is not the 12.4 one, set `CUP_R` in `panelgen/mounts.py` to half the bore that fits and rebuild before printing shells.",
+     "5. Pull the coupon straight off with a luggage scale. Write the force down: section 6 uses it.\n",
+     "## 3. Print\n",
+     "Shells: `out/print/panels`, one STL each, already turned to the print orientation; supports off the outer face. "
+     "Saddles: `out/print/saddles`, flat side down, no supports, 100 % infill. Print one shell and its saddles, fit it "
+     "(sections 4 and 5), and only then print the rest. Start with `SFU` (small, three frame mounts on the shin extrusion), then `FA` "
+     "(forearm cuff, three saddles) to try the saddle method.\n",
+     "## 4. Prepare each shell\n",
+     "1. Glue a steel disc into every cup. Press it home on a flat tool so it sits square.",
+     "2. Frame mounts (T-slot rows in `out/MOUNTS.md`): put a magnet on a T-nut in the listed slot at the listed distance, screw loose.",
+     "3. Saddle mounts: screw a magnet onto each saddle of this shell (M3 x 8, the pilot hole is 2.5 mm). The saddle file name gives the "
+     "shell and the mount number, for example `TR-L_seat3`"
+     + (f"; `out/fit/<shell>.png` shows where each numbered saddle sits on the robot.\n" if have_fit else ".\n"),
+     "## 5. Fit: the shell is the jig\n",
+     "1. Snap every saddle of the shell, magnet first, into its cup on the shell. Its moulded underside now faces the robot.",
+     "2. Put adhesive on the saddle undersides.",
+     "3. Offer the shell up to the robot. Where it has frame mounts, let those magnets find their cups first: they locate the shell. "
+     "Where it has only saddles, each underside is a negative of the part below and settles into one position: rock the shell until all of them seat.",
+     "4. Hold until the adhesive grabs, then leave the shell in place for the full cure.",
+     "5. Lift the shell off, tighten the T-nut screws, snap it back on.\n",
+     "Order on the robot (inner layers first), and the reverse to strip it:\n"]
+for title, ids in ORDER:
+    present = [i for i in ids if any(n == i or n.startswith(i + "-") for n in man)]
+    if present:
+        a.append(f"- **{title}:** " + ", ".join(f"`{i}`" for i in present))
+a += ["", "## 6. Hold test\n",
+      f"Design target: every shell stays on when pulled straight off with {G_TEST:.0f} times its own weight. That is a target chosen "
+      "here, not a measured load from the robot. Hang the test weight from the fitted shell with tape and string; if it comes off, "
+      "add a mount or use a stronger magnet grade before walking the robot.\n",
+      "| Shell | Mass g | Mounts | Test weight g | Needed per mount N |", "|---|---|---|---|---|"]
+worst = 0.0
+for name in sorted(man):
+    p = man[name]
+    n = len([s for s in p["seats"] if s.get("kind") == "tslot" or (s.get("kind") == "saddle" and s.get("ok"))])
+    need = p["mass_g"] / 1000 * 9.81 * G_TEST / max(1, n)
+    worst = max(worst, need)
+    a.append(f"| {name} | {p['mass_g']:.0f} | {n} | {p['mass_g'] * G_TEST:.0f} | {need:.1f} |")
+a += ["", f"The most loaded mount needs {worst:.1f} N ({worst / 9.81 * 1000:.0f} g-force). Compare that with the pull you measured on the coupon in section 2.\n",
+      "## 7. Before the robot moves\n",
+      "- The carry handle is gone: lift the robot by its frame, never by a shell.",
+      "- Turn the head through its full travel by hand and watch the top edges of the chest and upper back plates: that travel is not in the clearance audit.",
+      "- Move each arm and leg through its range slowly once with the shells on.",
+      "- For the first walks, tie each leg shell to the frame with a short lanyard through a rib.",
+      "- The hip and knee motors on the real robot differ from this CAD: check `HP`, `TF`, `TR`, `PF`, `PB` against the hardware before gluing their saddles."]
+open(os.path.join(ROOT, "out", "ASSEMBLY.md"), "w", encoding="utf-8").write("\n".join(a) + "\n")
+print("ASSEMBLY.md written")

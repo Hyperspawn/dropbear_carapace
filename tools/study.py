@@ -25,6 +25,9 @@ PRESETS = {
     "arm": [dict(name="arm_34", target=[-0.03, 0.16, 1.40], dir=[1, 1, 0.2], scale=0.75, res=[900, 1200]),
             dict(name="arm_side", target=[-0.03, 0.16, 1.40], dir=[0, 1, 0], scale=0.75, res=[900, 1200]),
             dict(name="arm_back34", target=[-0.03, 0.16, 1.40], dir=[-1, 1, 0.2], scale=0.75, res=[900, 1200])],
+    "hand": [dict(name="hand_34", target=[-0.01, 0.17, 1.18], dir=[1, 1, 0.15], scale=0.52, res=[1000, 1200]),
+             dict(name="hand_front", target=[-0.01, 0.12, 1.15], dir=[1, 0, 0.05], scale=0.6, res=[1000, 1200]),
+             dict(name="hand_back34", target=[-0.01, 0.12, 1.15], dir=[-1, 0.7, 0.15], scale=0.6, res=[1000, 1200])],
     "pelvis": [dict(name="pelvis_34", target=[0.0, YC, 1.15], dir=[1, 0.8, 0.25], scale=0.75, res=[1200, 1000]),
                dict(name="pelvis_back34", target=[0.0, YC, 1.15], dir=[-1, 0.8, 0.25], scale=0.75, res=[1200, 1000])],
 }

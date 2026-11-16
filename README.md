@@ -1,16 +1,30 @@
-# DROPBEAR / CARAPACE Mk.7
+# DROPBEAR / CARAPACE Mk.8
 
-A body shell for the Dropbear humanoid, designed on top of its structure: 40 magnetic, 3D-printable shells made of
+A body shell for the Dropbear humanoid, designed on top of its structure: 38 magnetic, 3D-printable shells made of
 flat, taut facets that sit a few millimetres off the frame, held by magnets screwed into the T-slots of the robot's
 own 20 x 20 extrusions. Every shell is generated from the robot's real geometry (`dropbear_teleop/assets/dropbear.usd`).
 
 Numbers for the current build (coverage, masses, sizes, clearances) are in [`out/PARTS.md`](out/PARTS.md); where every
-magnet goes on the frame is in [`out/MOUNTS.md`](out/MOUNTS.md).
+magnet goes on the frame is in [`out/MOUNTS.md`](out/MOUNTS.md); how to fit the set, with the buy list and the hold test, is
+in [`out/ASSEMBLY.md`](out/ASSEMBLY.md).
 
-The history of the set (Mk.1 to Mk.7: what each one was, its numbers, the feedback that led to the next) is in
+The history of the set (Mk.1 to Mk.8: what each one was, its numbers, the feedback that led to the next) is in
 [`VERSIONS.md`](VERSIONS.md). Each version is frozen under `versions/mk<N>/` with its generator, reports and renders
 (and its Blender scene from Mk.6 on). `versions/index.html` shows every render of every version, and
 `versions/timeline_*.png` puts all versions side by side.
+
+## What changed in Mk.8
+
+- **Real hands, no hand covers.** The servo bank that ended each arm in the CAD is replaced by the hand from the
+  rigged Blender model (`dropbear-blender/dropbear_Animation-CloseMicrowave (1).blend`), carried into the CAD frame
+  through a fit of the rig to the CAD (`tools/bl_export_hand.py`, `tools/fit_rig.py`, `tools/fit_hand.py`). The
+  gauntlets (`GA`) are gone: nothing covers the hand. The forearm cuffs now stop where the hand's wrist flange turns,
+  so they are 25 mm shorter.
+- **The set on the rig.** `tools/bl_bind_rig.py` parents every shell to the rig bone that carries the hardware it
+  mounts on, so the shells move with any animation of the rigged robot. `out/scene/Dropbear_Carapace_rigged.blend`
+  is the rigged robot wearing the set; `tools/teaser.py` re-renders the teaser scenes with it (`out/teaser/`).
+- **Fitting kit.** `out/ASSEMBLY.md` (buy list, order of fitting, hold test), a mount test coupon
+  (`out/print/test/mount_coupon.stl`) and one picture per shell of where its mounts sit (`out/fit/`).
 
 ## What changed in Mk.6 and Mk.7
 
@@ -60,13 +74,13 @@ wide and 19 cm deep, a V-shaped truss in front of it and another behind it. Mk.5
 - **Few parts.** 40 shells (Mk.2 had 54), with seams on facet edges.
 - **Tight seams.** 1.2 mm shut-lines.
 
-## Parts (40 shells, 21 designs)
+## Parts (38 shells, 21 designs)
 
 | Zone | Shells |
 |---|---|
 | Torso (12) | Breastplate: `CH` chest plate (left, right), `AB` sternum blade (one piece). Back: `BU` upper back plate and `BK` back plate (left, right), `LB` lumbar blade (one piece). Core, dark: `FL` front flank (vented), `RL` rear flank (harness raceway), each left and right |
 | Belt (2) | `PF` belt blade (white), `PB` rear plate over the two rear hip motors (dark): single centre parts |
-| Arm (12) | `SH` shoulder, `UA` upper arm, `UI` upper arm inboard (dark), `FA` forearm cuff, `FI` forearm cuff inboard (dark), `GA` gauntlet over the servo forearm (dark): each left and right |
+| Arm (10) | `SH` shoulder, `UA` upper arm, `UI` upper arm inboard (dark), `FA` forearm cuff, `FI` forearm cuff inboard (dark): each left and right. The hand is bare. |
 | Leg (14) | `HP` hip cap, `TF` thigh front and outboard, `TR` thigh rear (dark), `SFU` / `SFL` greave upper / lower, `SR` calf (dark), `FT` toe: each left and right |
 
 The left side is designed; the right side is its mirror image about the robot's sagittal plane. Every shell fits a
@@ -135,7 +149,12 @@ tools/build.py       rebuild everything (`--draft` for a fast look, or ids such 
 tools/forms.py       preview the bare surfaces     tools/maps.py   unwrapped design maps (facets, cuts, mount sites)
 tools/coverage.py    how much of the visible robot is shell (36 outside viewpoints)
 tools/check.py       clearance audit at rest and through joint motion
-tools/report.py      writes out/PARTS.md and out/MOUNTS.md
+tools/report.py      writes out/PARTS.md, out/MOUNTS.md and out/ASSEMBLY.md
+tools/coupon.py      mount test coupon             tools/bl_fitsheet.py   out/fit/: where each shell's mounts sit
+tools/bl_export_hand.py, tools/fit_rig.py, tools/fit_hand.py
+                     the hand from the rigged model into the CAD; where each CAD body sits in the rig (data/rig_fit.json)
+tools/bl_bind_rig.py parent the shells to the rig's bones (any scene that holds the rigged robot)
+tools/teaser.py      re-render the teaser scenes with the shells on the robot (draft Eevee, out/teaser/)
 tools/study.py       fast preview renders          tools/hero.py   Cycles renders (thermally throttled)
 tools/snapshot.py    freeze the current set as versions/mk<N>/ (see VERSIONS.md)
 tools/gallery.py     versions/index.html and the side-by-side timeline images of all versions
@@ -167,8 +186,8 @@ Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`, then 
   single-limb sweep (poses the bare robot cannot reach are skipped). Cable slack, backlash, frame flex and print
   tolerance are not modelled.
 - **Two limbs at once.** The audit moves one limb and holds the others at rest. In that test the gauntlet on the
-  hanging arm and the thigh / hip shells meet in some hip abduction poses, and the two toe shells meet in some adducted
-  poses. The bare robot clears those poses by a few millimetres; the shelled one needs the limits tightened or the arm
+  hanging arm and the thigh / hip shells met in some hip abduction poses (Mk.7; from Mk.8 it is the bare hand that
+  hangs there, see `out/clearance.json`), and the two toe shells meet in some adducted poses. The bare robot clears those poses by a few millimetres; the shelled one needs the limits tightened or the arm
   moved first.
 - **Magnets.** Holding force, the glue bond of the strike discs and of the saddles are untested. A 12 x 3 mm ring
   magnet on a 1 mm disc holds much less than its catalogue pull. Add a lanyard on the leg shells for the first walks.
@@ -187,13 +206,16 @@ Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`, then 
 - **Mass.** The kit's weight is in `out/PARTS.md`. None of it is in the simulation plant yet, so walking policies
   trained on the bare robot have not seen it.
 - **Bed size** is assumed to be 256 x 256 x 256 mm.
-- The servo block below the wrist is treated as the forearm and gets the gauntlet; there is no hand shell. The head
-  keeps its own housing.
+- **The hand is the one in the rigged Blender model**, placed on the CAD through a geometric fit (arms agree to about
+  0.1 mm). It is posed open, thumb out, wrist at zero: the leg shells are cut to let that pose swing past. Whether that
+  is the hand that will be built, and how it bolts to the wrist motor, is not something this model knows. The hand has
+  no shell. The head keeps its own housing.
 - The CAD's old thigh and calf pods (`flank*`, `calf_skin*`, `calf_cover*`, 18 parts) are replaced by this set
   (confirmed 2026-11-15) and come off the robot before fitting.
 - Removal paths were not checked: whether each shell can be pulled off past the hardware and its neighbours is judged
-  from its wrap angle only. `UA`, `FA` and `GA` wrap about 235 degrees; the inboard shells `UI` and `FI` close the
+  from its wrap angle only. `UA` and `FA` wrap about 235 degrees; the inboard shells `UI` and `FI` close the
   upper arm and the forearm and have to come off first. With the arm hanging there is about 40 mm between an inboard
   shell and the torso sleeve, so the arm is raised to fit or remove them.
-- The gauntlet has no inboard shell: that face is the one that already meets the thigh shell in the two-limb poses
-  above.
+- **The rig binding is a picture, not a check.** On the rigged model the shells follow the bones, but the rig's own
+  joints are animator controls, not the robot's kinematics: nothing stops an animated pose from passing a shell
+  through a neighbour. The clearance audit runs on the CAD kinematics only.

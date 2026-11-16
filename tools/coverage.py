@@ -111,7 +111,7 @@ res["body_excl_head_hands"] = round(float(pb / (hb + pb)), 3)
 res["whole_robot_head_counts_as_shell"] = round(float((pb + head) / (hb + pb + head + hand)), 3)
 hh, hp = hits[zones.index("hand")]
 res["body_with_servo_forearms"] = round(float((pb + hp) / (hb + pb + hh + hp)), 3)
-print(f"body without head, servo forearms included: {res['body_with_servo_forearms'] * 100:.1f}% covered")
+print(f"body without head, hands included: {res['body_with_servo_forearms'] * 100:.1f}% covered")
 print(f"\nbody without head and hands: {res['body_excl_head_hands'] * 100:.1f}% covered")
 print(f"whole robot, head housing counted as shell, hands as bare: {res['whole_robot_head_counts_as_shell'] * 100:.1f}%")
 json.dump(res, open(os.path.join(ROOT, "out", "coverage.json"), "w"), indent=1)

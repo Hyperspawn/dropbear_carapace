@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.7 body shell: region definitions (left side + centreline). World rest coordinates, metres.
+"""DROPBEAR / CARAPACE Mk.8 body shell: region definitions (left side + centreline). World rest coordinates, metres.
 
 Robot faces +X, left is +Y, up +Z.  Sagittal plane y = -0.0697.
 
@@ -13,7 +13,7 @@ Plane directions are (azimuth, tilt) in degrees: azimuth 0 = front, 90 = robot l
 from .region import Region
 
 YC = -0.0697
-ORDER = ["shoulder", "plate", "torso", "pelvis", "upper_arm", "forearm", "gauntlet", "thigh_front", "thigh_rear", "hip", "shin", "foot"]
+ORDER = ["shoulder", "plate", "torso", "pelvis", "upper_arm", "forearm", "thigh_front", "thigh_rear", "hip", "shin", "foot"]
 
 STRAP = "LL_bearingstrap_1"
 INNER = "LL_bearingstrap_inner_thigh_1"
@@ -126,8 +126,8 @@ def regions(hw):
                 dict(motions=["shoulderL"], bodies=[r"^LH_RMD_X8_Pro_MIR8_MIR1__3"], spacing=0.002)],
         form=dict(k=0.008, blocks=[dict(planes=[(90, 0), (0, 0), (180, 0), (-90, 0), (45, 0), (135, 0), (0, 86), (90, 45), (0, 45),
                                                (180, 45), (45, 50), (135, 50), (0, -42), (180, -42)])]))
-    # upper arm, forearm, gauntlet: twelve-sided sleeves round the motor stacks (and the servo forearm) with a broad
-    # blend between the flats, so they read as rounded limbs, not square tubes
+    # upper arm and forearm: twelve-sided sleeves round the motor stacks with a broad blend between the flats, so
+    # they read as rounded limbs, not square tubes.  Nothing covers the hand (Mk.8): the wrist-roll body is the hand.
     octa = [(a, 0) for a in range(-150, 181, 30)]
     ARM_K = 0.008
     add("upper_arm", "LH_RMD_X8_Pro_MIR8_MIR1__3__1", p0=(-0.037, 0.169, 1.30), p1=(-0.037, 0.169, 1.53), ref=(0, 1, 0),
@@ -144,11 +144,7 @@ def regions(hw):
                 dict(motions=["wristL"], bodies=[r"^LH_shoulder_ex"])],
         shells=[dict(motions=["elbowL"], parts=[r"^U[AI]-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
         form=dict(k=ARM_K, blocks=[dict(planes=octa)]))
-    add("gauntlet", "LH_shoulder_ex_al_interface_1", p0=(-0.035, 0.169, 1.04), p1=(-0.035, 0.169, 1.22), ref=(0, 1, 0),
-        theta=(-180, 180), r_nom=0.05, r_far=0.20, clearance=0.0025, fit=TIDY,
-        sweeps=[dict(motions=["wristL"], bodies=[r"^LH_6mm_bearing__4"])],
-        shells=[dict(motions=["wristL"], parts=[r"^F[AI]-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
-        form=dict(k=ARM_K, blocks=[dict(planes=octa)]))
+
 
     # ------------------------------------------------------------------ thigh
     # The thigh is two bars that scissor when the knee bends (front A-frame, rear knee crank).  Both shells are cut

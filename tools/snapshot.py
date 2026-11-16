@@ -26,7 +26,7 @@ def main():
     ign = shutil.ignore_patterns("__pycache__", "*.pyc")
     for d in ("panelgen", "tools"):
         shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d), ignore=ign)
-    for f in ("README.md", "VERSIONS.md", "out/PARTS.md", "out/MOUNTS.md", "out/manifest.json", "out/coverage.json", "out/clearance.json"):
+    for f in ("README.md", "VERSIONS.md", "out/PARTS.md", "out/MOUNTS.md", "out/ASSEMBLY.md", "out/manifest.json", "data/rig_fit.json", "out/coverage.json", "out/clearance.json"):
         src = os.path.join(ROOT, f)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(dst, os.path.basename(f)))
@@ -37,6 +37,12 @@ def main():
         if os.path.isdir(d) and not os.path.basename(d).startswith("_"):
             shutil.copytree(d, os.path.join(dst, "renders", os.path.basename(d)))
             n += len(os.listdir(d))
+    for d, name in (("out/fit", "fit"), ("out/teaser", "teaser")):          # mount pictures; the teaser's mp4 files (not its frames)
+        srcd = os.path.join(ROOT, d)
+        if os.path.isdir(srcd):
+            os.makedirs(os.path.join(dst, name), exist_ok=True)
+            for f in glob.glob(os.path.join(srcd, "*.png")) + glob.glob(os.path.join(srcd, "*.mp4")):
+                shutil.copy2(f, os.path.join(dst, name, os.path.basename(f)))
     ns = 0
     if "--no-scene" not in sys.argv:
         for f in sorted(glob.glob(os.path.join(ROOT, "out", "scene", "Dropbear_Carapace_*.blend"))):

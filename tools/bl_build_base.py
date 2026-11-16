@@ -28,10 +28,18 @@ M_PRINT = mat("HW | printed structure", (0.045, 0.048, 0.052), 0.62, 0.0)
 M_ALU = mat("HW | aluminium", (0.42, 0.43, 0.45), 0.38, 1.0)
 M_MOTOR = mat("HW | actuator", (0.018, 0.019, 0.021), 0.33, 0.85)
 M_STEEL = mat("HW | steel", (0.55, 0.56, 0.58), 0.28, 1.0)
+# the hand (from the rigged model, see tools/fit_hand.py): dark palm housing, light fingers, a few yellow details
+M_HAND_DARK = mat("HW | hand housing", (0.012, 0.018, 0.045), 0.38, 0.0)
+M_HAND_LIGHT = mat("HW | hand fingers", (0.62, 0.64, 0.66), 0.45, 0.0)
+M_HAND_ACCENT = mat("HW | hand accent", (0.70, 0.50, 0.06), 0.45, 0.0)
+MATERIALS = (M_PRINT, M_ALU, M_MOTOR, M_STEEL, M_HAND_DARK, M_HAND_LIGHT, M_HAND_ACCENT)
 
 
 def classify(part):
     p = part.lower()
+    if p.startswith("aero_"):
+        tone = p.rsplit("_", 1)[-1]
+        return {"navy": 4, "dark": 4, "light": 5, "mid": 5, "accent": 6, "steel": 3}.get(tone, 5)
     if "rmd" in p or "rotor" in p or "stator" in p or "nema" in p or "mg99" in p:
         return 2
     if "2020" in p or "_al_" in p or "aluminum" in p or "aluminium" in p or "100m" in p:
@@ -45,6 +53,9 @@ col = bpy.data.collections.new("HARDWARE")
 scene.collection.children.link(col)
 for name, b in bodies.items():
     fn = os.path.join(DATA, "mesh", name + ".npz")
+    hi = os.path.join(DATA, "mesh_hi", name + ".npz")       # full-resolution copy for display, where one exists
+    if os.path.exists(hi):
+        fn = hi
     if not os.path.exists(fn):
         continue
     d = np.load(fn)
@@ -60,7 +71,7 @@ for name, b in bodies.items():
     me.loops.foreach_set("vertex_index", F.astype(np.int32).ravel())
     me.polygons.foreach_set("loop_start", np.arange(0, len(F) * 3, 3, dtype=np.int32))
     me.polygons.foreach_set("loop_total", np.full(len(F), 3, dtype=np.int32))
-    for m in (M_PRINT, M_ALU, M_MOTOR, M_STEEL):
+    for m in MATERIALS:
         me.materials.append(m)
     cls = np.array([classify(p) for p in parts], dtype=np.int32)
     me.polygons.foreach_set("material_index", cls[PID])

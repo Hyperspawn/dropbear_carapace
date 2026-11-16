@@ -17,7 +17,22 @@ CW = {
                  S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.012, 0.013, 0.015)),
     "obsidian": dict(A=((0.016, 0.017, 0.019), 0.28, 0.0), B=((0.10, 0.105, 0.11), 0.34, 0.85), C=((0.80, 0.78, 0.73), 0.36, 0.0),
                      S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.035, 0.037, 0.04)),
+    # "stealth": everything dark, as a black-anodised frame with satin black shells would look.  Shell tones differ only
+    # in sheen; the frame's aluminium and steel are darkened (that is a finish on the real parts: black anodising,
+    # black oxide fasteners), and accent parts glow.
+    "stealth": dict(A=((0.010, 0.011, 0.012), 0.34, 0.0), B=((0.022, 0.023, 0.026), 0.46, 0.0), C=((0.95, 0.97, 1.0), 0.3, 0.0),
+                    S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), floor_rough=0.16, emit=7.0,
+                    hw={"HW | aluminium": ((0.020, 0.021, 0.024), 0.36, 1.0), "HW | steel": ((0.16, 0.165, 0.175), 0.30, 1.0),
+                        "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.010, 0.010, 0.012), 0.36, 0.85),
+                        "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.33, 0.34, 0.36), 0.32, 1.0),
+                        "HW | hand accent": ((0.75, 0.52, 0.05), 0.4, 0.0)}),
 }[SPEC.get("colorway", "bone")]
+for _name, (_c, _r, _m) in CW.get("hw", {}).items():
+    _mm = bpy.data.materials.get(_name)
+    if _mm and _mm.node_tree:
+        _p = _mm.node_tree.nodes.get("Principled BSDF")
+        if _p:
+            _p.inputs["Base Color"].default_value = (*_c, 1); _p.inputs["Roughness"].default_value = _r; _p.inputs["Metallic"].default_value = _m
 
 
 def mat(name, color, rough, metal, coat=0.0):
@@ -34,6 +49,10 @@ def mat(name, color, rough, metal, coat=0.0):
 
 
 MATS = {k: mat("PANEL | " + k, *CW[k], coat=(0.25 if k == "A" else 0.0)) for k in ("A", "B", "C", "S")}
+if CW.get("emit"):                       # light accents: the accent tone glows
+    _p = MATS["C"].node_tree.nodes["Principled BSDF"]
+    _p.inputs["Emission Color"].default_value = (*CW["C"][0], 1)
+    _p.inputs["Emission Strength"].default_value = CW["emit"]
 MATS["M"] = mat("MAGNET", (0.62, 0.62, 0.64), 0.22, 1.0)
 
 man = json.load(open(SPEC["manifest"]))
@@ -87,7 +106,7 @@ bgn.inputs[1].default_value = 1.0
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0.128))
 floor = bpy.context.object
 floor.name = "Studio floor"
-fm = mat("Studio floor", tuple(min(1.0, c * 1.6) for c in CW["bg"]), 0.42, 0.0)
+fm = mat("Studio floor", tuple(min(1.0, c * 1.6) for c in CW["bg"]), CW.get("floor_rough", 0.42), 0.0)
 floor.data.materials.append(fm)
 
 

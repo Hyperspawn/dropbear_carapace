@@ -124,7 +124,7 @@ def seat_probe(hw, mesh, fr, r=9.0):
                 above=bool(hc.max() > -1.0))
 
 
-def build_saddle(hw, body, fr, res=0.3, exclude=None):
+def build_saddle(hw, body, fr, res=0.3, exclude=None, min_contact=0.35):
     """Printed saddle: flat top (the pot magnet screws onto it with an M3 thread-forming screw), underside moulded to
     the hardware beneath.  fr: dict(q=top centre (body-local m), n, tu, tv).  Returns (mesh | None, info)."""
     n, tu, tv = fr["n"], fr["tu"], fr["tv"]
@@ -148,7 +148,7 @@ def build_saddle(hw, body, fr, res=0.3, exclude=None):
     info["contact"] = float((hit[core] & (h[core] >= h_top - 2.5)).mean())
     H = -h_top
     info.update(height_mm=H)
-    if info["contact"] < 0.35:
+    if info["contact"] < min_contact:
         info.update(ok=False, why="too little contact area (%.0f%%)" % (100 * info["contact"])); return None, info
     if H < 2.6:
         info.update(ok=False, why="gap too small for a saddle (%.1f mm)" % H); return None, info

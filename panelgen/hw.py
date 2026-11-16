@@ -20,6 +20,14 @@ class Hardware:
         self._mesh = {}
         self._pts = {}
 
+    def signature(self):
+        """Changes whenever a hardware mesh file changes (used in cache keys)."""
+        if not hasattr(self, "_sig"):
+            import hashlib
+            d = os.path.join(self.data, "mesh")
+            self._sig = hashlib.md5(repr(sorted((f, os.path.getsize(os.path.join(d, f))) for f in os.listdir(d))).encode()).hexdigest()[:8]
+        return self._sig
+
     # ------------------------------------------------------------ meshes
     def raw(self, body):
         if body not in self._raw:

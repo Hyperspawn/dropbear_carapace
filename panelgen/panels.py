@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.7 body shell: the shells, as tiles of each region's faceted master surface.
+"""DROPBEAR / CARAPACE Mk.8 body shell: the shells, as tiles of each region's faceted master surface.
 
 Outlines are polygons in region coordinates: (theta in degrees, v in millimetres along the region axis).  Seams run
 along facet edges wherever they can.  Tiles of one region share their edges exactly; the builder pulls each back by
@@ -92,7 +92,8 @@ def specs():
     add(id="PF", name="Belt blade (carries the breastplate's V down the pelvis)", region="pelvis", mirror=False, tone="A",
         outline=P((-19, 172), (19, 172), (21, 82), (9, 34), (-9, 34), (-21, 82)))
     add(id="PB", name="Belt, rear plate (over the two rear hip motors)", region="pelvis", mirror=False, tone="B",
-        outline=P((138, 100), (141, 30), (152, 12), (208, 12), (219, 30), (222, 100), (222, 172), (138, 172)))
+        outline=P((138, 100), (141, 30), (152, 12), (208, 12), (219, 30), (222, 100), (222, 172), (138, 172)),
+        saddle_contact=0.30)          # the motor ends under it are ribbed: the moulded saddle underside takes that up
 
     # ================================================================== ARM  (theta 0 = outboard, -90 = front, +90 = rear)
     # shoulder: v 0 at z = 1.50 m .. 100, then over the top
@@ -110,9 +111,7 @@ def specs():
     add(id="FI-*", name="Forearm cuff, inboard", region="forearm", mirror=True, tone="B",
         outline=P((118, 6), (242, 6), (242, 54), (238, 60), (238, 118), (127, 118), (127, 96), (118, 96)),
         saddle_spacing=22.0)          # a small shell: its three mounts may sit closer together
-    # gauntlet over the servo forearm: v 0 at z = 1.04 m .. 180
-    add(id="GA-*", name="Gauntlet", region="gauntlet", mirror=True, tone="B",
-        outline=P((-128, 6), (128, 6), (128, 168), (-128, 168)))
+
 
     # ================================================================== LEG
     # hip cap: theta 0 = outboard, +90 = up, -90 = down; v 0 behind the motor axis .. 80, then round the front

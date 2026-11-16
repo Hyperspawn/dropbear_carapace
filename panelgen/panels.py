@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.8 body shell: the shells, as tiles of each region's faceted master surface.
+"""DROPBEAR / CARAPACE Mk.9 body shell: the shells, as tiles of each region's faceted master surface.
 
 Outlines are polygons in region coordinates: (theta in degrees, v in millimetres along the region axis).  Seams run
 along facet edges wherever they can.  Tiles of one region share their edges exactly; the builder pulls each back by
@@ -78,14 +78,15 @@ def specs():
         grooves=lines([(180, 138), (180, 42)]))
     # --- region "torso": the dark sleeve round the core, 35 to 50 mm behind the plates.  Its front edge runs
     # parallel to the breastplate's V with the lower V strut showing between the two.
-    hem = 31.0
+    hem = 8.0                                                # Mk.9: the sleeve's hem comes down 23 mm as a belt; the old hem is a panel line
+    belt = 31.0
     seam = [(86, hem), (96, 282)]                            # front | rear flank, leaning with the plates
     add(id="FL-*", name="Flank, front (wraps the lower front corner of the core)", region="torso", mirror=True, tone="B",
         outline=Polygon([(33, hem), (86, hem), (96, 282), (60, 200), (60, 172), (57.5, 147)]),
-        slots=vents(66, 80, 66, 5, 12, slant=5))
+        slots=vents(66, 80, 66, 5, 12, slant=5), grooves=lines([(37, belt), (86, belt)]))
     add(id="RL-*", name="Flank, rear", region="torso", mirror=True, tone="B",
         outline=Polygon([(86, hem), (136.5, hem), (130.5, 211), (121, 211), (120, 278), (115, 282), (96, 282)]),
-        raceway=L((112, 46), (112, 196)))
+        raceway=L((112, 46), (112, 196)), grooves=lines([(86, belt), (136, belt)]))
 
     # ================================================================ BELT (pelvis)
     # theta as the torso.  v: 0 at z = 1.125 m .. 185 at z = 1.31 m.
@@ -98,7 +99,8 @@ def specs():
     # ================================================================== ARM  (theta 0 = outboard, -90 = front, +90 = rear)
     # shoulder: v 0 at z = 1.50 m .. 100, then over the top
     add(id="SH-*", name="Shoulder shell", region="shoulder", mirror=True, tone="A",
-        outline=P((-120, 22), (120, 22), (120, 160), (-120, 160)))
+        outline=P((-120, 22), (120, 22), (120, 160), (-120, 160)),
+        lights=lines([(-36, 40), (-36, 92), (18, 106)]))
     # upper arm: v 0 at the elbow end (z = 1.30 m) .. 230 at the shoulder
     # the opening on the front is the path of the elbow linkage and the folding forearm, cut as small as that allows
     add(id="UA-*", name="Upper-arm shell", region="upper_arm", mirror=True, tone="A",
@@ -120,7 +122,8 @@ def specs():
     # thigh: theta 0 = front, +90 = outboard, 180 = rear.  v: 0 at z = 0.735 m (knee end) .. 430 (hip end).
     add(id="TF-*", name="Thigh shell, front and outboard", region="thigh_front", mirror=True, tone="A",
         outline=P((-100, 76), (-30, 66), (0, 60), (40, 66), (120, 82), (120, 306), (-100, 306)),
-        raceway=L((86, 96), (86, 290)), grooves=lines([(-48, 250), (-10, 228), (38, 250)]))
+        raceway=L((86, 96), (86, 290)), grooves=lines([(-48, 250), (-10, 228), (38, 250)]),
+        lights=lines([(62, 110), (62, 196), (30, 228)]))
     add(id="TR-*", name="Thigh shell, rear", region="thigh_rear", mirror=True, tone="B",
         outline=P((120, 62), (146, 30), (260, 30), (260, 215), (120, 215)))
     # shin: theta 0 = front, +90 = outboard.  v 0 at z = 0.25 m (ankle end) .. 410 (knee end).
@@ -134,5 +137,6 @@ def specs():
         outline=P((100, 100), (130, 97), (308, 97), (308, 345), (100, 345)))
     # foot: theta 0 = top; v 0 at the heel .. 245 where the toe cap starts .. 334 at its tip
     add(id="FT-*", name="Toe shell", region="foot", mirror=True, tone="A",
-        outline=P((-98, 132), (-40, 150), (0, 166), (40, 150), (98, 132), (98, 330), (-98, 330)))
+        outline=P((-98, 132), (-40, 150), (0, 166), (40, 150), (98, 132), (98, 330), (-98, 330)),
+        lights=lines([(-46, 296), (46, 296)]))
     return S

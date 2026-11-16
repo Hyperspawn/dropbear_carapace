@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.8 body shell: region definitions (left side + centreline). World rest coordinates, metres.
+"""DROPBEAR / CARAPACE Mk.9 body shell: region definitions (left side + centreline). World rest coordinates, metres.
 
 Robot faces +X, left is +Y, up +Z.  Sagittal plane y = -0.0697.
 
@@ -205,4 +205,8 @@ def regions(hw):
                 dict(motions=["ankleL"], bodies=[r"^LL_basis", r"^LL_.*tie_rod", r"^LL_calf_motor_driver"])],
         shells=[dict(motions=["ankleL"], parts=[r"^S(FU|FL|R)-L"])],
         form=dict(blocks=[dict(planes=[(180, 87), (90, 0), (-90, 0), (90, 45), (-90, 45), (0, 20), (0, 58), (48, 12), (-48, 12)])]))
+    # The head keeps its own housing: it is already a faceted helmet with the depth camera behind a face plate.  A
+    # shell over it was drafted for Mk.9 and dropped: it only made the head 15 mm bulkier all round.  A separate belt
+    # band was dropped too: the waist between the core's hem and the hip blocks is 50 to 60 mm of air round the pelvis
+    # frame, with nothing to mount a band on; the core sleeve's hem comes down as the belt instead (FL, RL).
     return R

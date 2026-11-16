@@ -1,4 +1,4 @@
-"""Cycles hero renders (gentle on the GPU).  usage: python tools/hero.py [bone|obsidian] [view_name_regex]"""
+"""Cycles hero renders (gentle on the GPU).  usage: python tools/hero.py [bone|obsidian|stealth] [view_name_regex]"""
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json, subprocess, re
@@ -33,7 +33,7 @@ for tag, vs, extra in passes:
     if not vs:
         continue
     spec = dict(out=out, manifest=os.path.join(ROOT, "out", "manifest.json"), assembly=os.path.join(ROOT, "out", "assembly"),
-                colorway=cw, samples=72, res=[1400, 2000], views=vs, rest_s=18, gpu_resume_c=64,
+                colorway=cw, samples=56, res=[1400, 2000], views=vs, rest_s=25, gpu_resume_c=58,
                 save_blend=os.path.join(ROOT, "out", "scene", f"Dropbear_Carapace_{cw}.blend") if (tag == "ext" and not filt) else None)
     spec.update(extra)
     sp = os.path.join(ROOT, "out", "renders", f"_spec_{cw}_{tag}.json")

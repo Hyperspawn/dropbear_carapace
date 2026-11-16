@@ -122,12 +122,13 @@ DEFAULTS = dict(
     site_margin=13.0, site_spacing=45.0,
     race_w=9.0, race_wall=1.4, race_h=6.0, tie_pitch=42.0,
     groove_w=0.9, groove_d=0.55,
+    light_w=6.0, light_d=0.6,            # accent channel: a 6 mm inlay strip sits in it
     inner_clear=2.0, gap=1.2, cut_gap=1.0, corner_r=5.0,
 )
 
 
 class Panel:
-    def __init__(self, region, pid, outline, windows=None, grooves=None, raceway=None,
+    def __init__(self, region, pid, outline, windows=None, grooves=None, lights=None, raceway=None,
                  mounts=None, n_mounts=None, relief=None, slots=None, keep_solid=None, mount_hint=None, **opts):
         """All 2-D geometry is given in region coordinates: x = theta in degrees, y = v in millimetres along the
         axis (so neighbouring shells of one region share their edges exactly).  It is mapped to design millimetres
@@ -141,6 +142,7 @@ class Panel:
         self.outline_rg = outline
         self.windows_rg = windows or []
         self.grooves_rg = grooves
+        self.lights_rg = lights
         self.raceway_rg = raceway
         self.mounts = mounts
         self.n_mounts = n_mounts
@@ -193,6 +195,7 @@ class Panel:
         self.outline = rounded(self.cv(self.outline_rg).buffer(-o["gap"] / 2, join_style="mitre"), o["corner_r"])
         self.windows = [(self.cv(g), st) for g, st in self.windows_rg]
         self.grooves = self.cv(self.grooves_rg) if self.grooves_rg is not None else None
+        self.lights = self.cv(self.lights_rg) if self.lights_rg is not None else None
         self.raceway = self.cv(self.raceway_rg) if self.raceway_rg is not None else None
         self.keep_solid = self.cv(self.keep_solid_rg) if self.keep_solid_rg is not None else None
         self.mount_hint = self.cv(self.mount_hint_rg) if self.mount_hint_rg is not None else None
@@ -232,6 +235,31 @@ class Panel:
         self.gap_own = np.where(self.gap_own > 0, self.gap_own + self.relief_f, self.gap_own)
 
     # ------------------------------------------------------------ mounts
+    def accent_mesh(self, step=1.5):
+        """The inlay strips lying in the accent channels, as a ribbon mesh in the shell's own frame (for pictures)."""
+        if self.lights is None:
+            return None
+        o = self.o
+        V, F = [], []
+        for ln in getattr(self.lights, "geoms", [self.lights]):
+            n = max(2, int(ln.length / step) + 1)
+            pts = [ln.interpolate(t, normalized=True) for t in np.linspace(0, 1, n)]
+            fr = [self._frame_at(*self._nearest(p.x, p.y)) for p in pts]
+            # the strip stands 0.2 mm proud of the outer face (it also has to show on the thinned render meshes, where
+            # the shallow channel is smoothed away)
+            P = np.array([f_["p"] + f_["n"] * (0.2 / MM) for f_ in fr])
+            N = np.array([f_["n"] for f_ in fr])
+            T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True).clip(1e-12)
+            Bn = np.cross(N, T); Bn /= np.linalg.norm(Bn, axis=1, keepdims=True).clip(1e-12)
+            w = (o["light_w"] / 2 - 0.2) / MM
+            b = len(V)
+            for i in range(n):
+                V.append(P[i] - Bn[i] * w); V.append(P[i] + Bn[i] * w)
+            for i in range(n - 1):
+                a = b + 2 * i
+                F += [(a, a + 1, a + 3), (a, a + 3, a + 2), (a, a + 3, a + 1), (a, a + 2, a + 3)]
+        return trimesh.Trimesh(np.array(V), np.array(F), process=False) if V else None
+
     def _frame_at(self, i, j):
         n = self.N[i, j]
         p = self.S[i, j] + n * (float(self.relief_f[i, j]) / MM)
@@ -374,6 +402,7 @@ class Panel:
         d_race = dist_lines(self.raceway, X, Y) if self.raceway is not None else np.full(X.shape, BIG, np.float32)
         d_groove = dist_lines(self.grooves, X, Y) if self.grooves is not None else np.full(X.shape, BIG, np.float32)
         self.d_groove = d_groove
+        d_light = dist_lines(self.lights, X, Y) if self.lights is not None else np.full(X.shape, BIG, np.float32)
 
         # --- honeycomb: ribs everywhere inside, open cells inside windows
         hd, ap = hex_field(X, Y, o["hex_pitch"], o["hex_angle"], k=0.7)
@@ -413,7 +442,7 @@ class Panel:
                 dw = sdf_geom(geom, X, Y)
                 s = strength(X, Y) if callable(strength) else strength
                 g = np.maximum(g, smoothstep(0.0, 14.0, -dw) * s)
-            prot = np.minimum.reduce([-d2 - o["hole_margin"], d_site - (BOSS_R + 3.0), d_race - (o["race_w"] / 2 + o["race_wall"] + 2.0), d_groove - 3.0])
+            prot = np.minimum.reduce([-d2 - o["hole_margin"], d_site - (BOSS_R + 3.0), d_race - (o["race_w"] / 2 + o["race_wall"] + 2.0), d_groove - 3.0, d_light - 4.0])
             if self.keep_solid is not None:
                 prot = np.minimum(prot, sdf_geom(self.keep_solid, X, Y))
             g = g * smoothstep(0.0, 6.0, prot)
@@ -427,6 +456,12 @@ class Panel:
             g2 = d_groove - o["groove_w"] / 2
             fg = np.maximum(g2[:, :, None], -(wl + o["groove_d"]))
             f = smax(f, -fg, 0.25)
+            del fg
+        # --- accent channels: a wider, flat-bottomed groove that takes a 3 mm inlay strip (see accent_mesh)
+        if self.lights is not None:
+            g2 = d_light - o["light_w"] / 2
+            fg = np.maximum(g2[:, :, None], -(wl + o["light_d"]))
+            f = smax(f, -fg, 0.2)
             del fg
 
         # --- never go deeper than the hardware allows

@@ -28,7 +28,9 @@ src = bpy.data.filepath
 CW = {
     "bone": dict(A=((0.66, 0.645, 0.60), 0.42, 0.0), B=((0.035, 0.038, 0.043), 0.42, 0.0)),
     "obsidian": dict(A=((0.016, 0.017, 0.019), 0.28, 0.0), B=((0.10, 0.105, 0.11), 0.34, 0.85)),
+    "stealth": dict(A=((0.010, 0.011, 0.012), 0.34, 0.0), B=((0.022, 0.023, 0.026), 0.46, 0.0)),      # all black, dark frame
 }[SPEC.get("colorway", "bone")]
+STEALTH = SPEC.get("colorway") == "stealth"
 
 
 def mat(name, color, rough, metal, coat=0.0):
@@ -46,8 +48,34 @@ def mat(name, color, rough, metal, coat=0.0):
 
 
 MATS = {k: mat("CARAPACE | " + k, *CW[k], coat=(0.25 if k == "A" else 0.0)) for k in ("A", "B")}
+MAT_LIT = mat("CARAPACE | accent", (0.95, 0.97, 1.0), 0.3, 0.0)
+_p = MAT_LIT.node_tree.nodes["Principled BSDF"]
+_p.inputs["Emission Color"].default_value = (0.95, 0.97, 1.0, 1)
+_p.inputs["Emission Strength"].default_value = SPEC.get("accent_glow", 6.0)
+ACC_DIR = SPEC.get("accents", os.path.join(os.path.dirname(os.path.abspath(SPEC["shells"])), "assembly"))
 scene = bpy.context.scene
 col = bpy.data.collections.new("CARAPACE shells")
+
+
+def add_lit(pid, ob):
+    """The inlay strip of a shell's accent channel rides exactly as the shell does."""
+    path = os.path.join(ACC_DIR, pid + "_lit.ply")
+    if not os.path.exists(path):
+        return
+    before = set(bpy.data.objects)
+    bpy.ops.wm.ply_import(filepath=path)
+    lo = (set(bpy.data.objects) - before).pop()
+    lo.name = "CARAPACE " + pid + " accent"
+    lo.data.materials.clear(); lo.data.materials.append(MAT_LIT)
+    for c in list(lo.users_collection):
+        c.objects.unlink(lo)
+    col.objects.link(lo)
+    lo.parent = ob.parent; lo.parent_type = ob.parent_type
+    if ob.parent_type == 'BONE':
+        lo.parent_bone = ob.parent_bone
+    lo.matrix_parent_inverse = ob.matrix_parent_inverse.copy()
+    lo.matrix_basis = ob.matrix_basis.copy()
+
 scene.collection.children.link(col)
 
 
@@ -106,6 +134,7 @@ for pid, part in man.items():
         ob.parent = drv
         ob.matrix_parent_inverse = mpi_of[part["body"]]
         ob.matrix_basis = Matrix(A_SIM.tolist())
+        add_lit(pid, ob)
         n_ok += 1
         continue
     f = fit["shells"].get(pid)
@@ -139,6 +168,7 @@ for pid, part in man.items():
     ob.parent_bone = bone_name
     ob.matrix_parent_inverse = Matrix(P.tolist())
     ob.matrix_basis = Matrix.Identity(4)
+    add_lit(pid, ob)
     n_ok += 1
 print("BOUND", n_ok, "shells")
 
@@ -157,6 +187,9 @@ print("HID", hidden, "legacy skins")
 if SPEC.get("hardware", "dark") == "dark":
     HW = [mat("HW | printed structure", (0.045, 0.048, 0.052), 0.62, 0.0), mat("HW | aluminium", (0.42, 0.43, 0.45), 0.38, 1.0),
           mat("HW | actuator", (0.018, 0.019, 0.021), 0.33, 0.85), mat("HW | steel", (0.55, 0.56, 0.58), 0.28, 1.0)]
+    if STEALTH:                          # black-anodised frame, dark fasteners
+        HW = [mat("HW | printed structure", (0.014, 0.015, 0.017), 0.60, 0.0), mat("HW | aluminium", (0.020, 0.021, 0.024), 0.36, 1.0),
+              mat("HW | actuator", (0.010, 0.010, 0.012), 0.36, 0.85), mat("HW | steel", (0.16, 0.165, 0.175), 0.30, 1.0)]
 
     def classify(name):
         p = name.lower().replace("-", "_")
@@ -191,6 +224,40 @@ if SPEC.get("hardware", "dark") == "dark":
             sl.material = m
         restyled += 1
     print("RESTYLED", restyled, "hardware objects")
+    if STEALTH:
+        # the head housing and the hands come pale in these files: in the all-black finish their pale, unlit materials
+        # go dark (anything that glows or is already dark, such as lenses and LEDs, is left alone); fingers go steel
+        dark = mat("HW | housing dark", (0.014, 0.015, 0.017), 0.42, 0.0)
+        steel = mat("HW | finger steel", (0.30, 0.31, 0.33), 0.32, 1.0)
+        n_dark = 0
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or o.name.startswith("CARAPACE "):
+                continue
+            names = []
+            q = o
+            while q is not None:
+                names.append(q.name); q = q.parent
+            names += [m.object.name for m in o.modifiers if m.type == 'ARMATURE' and m.object]
+            head = any(n.startswith("Head_Rig") for n in names); hand = any(n.startswith("Hand_Rig") for n in names)
+            if not (head or hand):
+                continue
+            finger = hand and any("Finger" in c.name for c in o.users_collection)
+            for sl in o.material_slots:
+                m = sl.material
+                if m is None or not m.node_tree:
+                    continue
+                pr = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                if pr is None:
+                    continue
+                c = pr.inputs["Base Color"].default_value
+                lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+                sat = max(c[0], c[1], c[2]) - min(c[0], c[1], c[2])
+                glow = pr.inputs["Emission Strength"].default_value if "Emission Strength" in pr.inputs else 0.0
+                if pr.inputs["Base Color"].is_linked or pr.inputs["Emission Strength"].is_linked or glow > 0 or lum < 0.25 or sat > 0.3:
+                    continue
+                sl.material = steel if finger else dark
+                n_dark += 1
+        print("DARKENED", n_dark, "head and hand material slots")
 
 if SPEC.get("save_blend"):
     out = os.path.abspath(SPEC["save_blend"])
@@ -204,7 +271,7 @@ R = SPEC.get("render")
 if R:
     from pathlib import Path
     os.makedirs(R["out"], exist_ok=True)
-    if not scene.camera:
+    if not scene.camera and not R.get("studio"):
         scene = next(s_ for s_ in bpy.data.scenes if s_.camera)
         bpy.context.window.scene = scene
     # textures the scene lost track of: find them by file name under the scene's own folder
@@ -239,29 +306,112 @@ if R:
         # a plain set for robot-only assets: floor, three lights, a camera that follows the robot at a fixed offset
         from mathutils import Vector
         tgt = bpy.data.objects.get(ST.get("follow", "wbc_root"))
-        w = bpy.data.worlds.new("Carapace studio"); scene.world = w; w.use_nodes = True
-        w.node_tree.nodes["Background"].inputs[0].default_value = (*ST.get("bg", (0.05, 0.053, 0.06)), 1)
-        w.node_tree.nodes["Background"].inputs[1].default_value = ST.get("ambient", 1.0)
-        bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, ST.get("floor_z", 0.0)))
-        fl = bpy.context.object; fl.name = "Studio floor"
-        fl.data.materials.append(mat("Studio floor", ST.get("floor", (0.13, 0.135, 0.145)), 0.55, 0.0))
-        rigroot = bpy.data.objects.new("studio_follow", None); scene.collection.objects.link(rigroot)
-        if tgt is not None:
-            c = rigroot.constraints.new('COPY_LOCATION'); c.target = tgt; c.use_z = False
-        for name, loc, power, colr, size in (("key", (2.5, -3.0, 3.6), 900, (1.0, 0.96, 0.9), 3.0), ("rim", (-3.0, 2.5, 2.8), 700, (0.75, 0.86, 1.0), 2.0),
-                                              ("fill", (-2.8, -2.6, 1.4), 220, (0.9, 0.93, 1.0), 4.0)):
-            ld = bpy.data.lights.new(name, 'AREA'); ld.energy = power; ld.color = colr; ld.size = size
-            ld.use_shadow = (name == "key") and bool(ST.get("shadow", True))
-            lo = bpy.data.objects.new(name, ld); scene.collection.objects.link(lo); lo.parent = rigroot
-            lo.location = loc
-            lo.rotation_euler = (Vector((0, 0, 1.0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-        cd = bpy.data.cameras.new("studio cam"); cd.lens = ST.get("lens", 50)
-        cam = bpy.data.objects.new("studio cam", cd); scene.collection.objects.link(cam); cam.parent = rigroot
-        cam.location = ST.get("cam", (2.6, -4.2, 1.35))
-        look = Vector(ST.get("look", (0, 0, 0.95)))
-        cam.rotation_euler = (look - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
-        scene.camera = cam
-        scene.view_settings.view_transform = 'AgX'
+        if ST.get("set") == "garage":
+            # the garage bay (tools/bl_garage.py), laid along the robot's path; the camera and the shaping lights
+            # travel with the robot, the bay and its tubes stand still
+            import math
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from bl_garage import build_garage
+            fa, fb = R["frames"]
+            feet = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent is not None and o.parent.name.startswith("drv_")
+                    and "skateboard_bearing_left_2" in o.parent.name]
+            lows, path = [], []
+            for f in range(fa, fb + 1, max(1, (fb - fa) // 12)):
+                scene.frame_set(f)
+                dg = bpy.context.evaluated_depsgraph_get()
+                for o in feet:
+                    ev = o.evaluated_get(dg)
+                    lows.append(min((ev.matrix_world @ Vector(c)).z for c in ev.bound_box))
+                if tgt is not None:
+                    path.append(tgt.evaluated_get(dg).matrix_world.translation.copy())
+            floor_z = sorted(lows)[max(0, len(lows) // 50)] if lows else 0.0
+            p0, p1 = (path[0], path[-1]) if len(path) > 1 else (Vector((0, 0, 0)), Vector((0, -1, 0)))
+            d = p1 - p0
+            yaw = math.atan2(d.y, d.x) if d.length > 0.3 else -math.pi / 2          # standing still: the rig faces -Y
+            mid = (p0 + p1) / 2
+            print("GARAGE floor z %.3f, path %.2f m, yaw %.1f deg" % (floor_z, d.length, math.degrees(yaw)), flush=True)
+            w = bpy.data.worlds.new("Garage night"); scene.world = w; w.use_nodes = True
+            w.node_tree.nodes["Background"].inputs[0].default_value = (0.004, 0.004, 0.005, 1)
+            rigroot = bpy.data.objects.new("studio_follow", None); scene.collection.objects.link(rigroot)
+            rigroot.location = (0, 0, floor_z)
+            if tgt is not None:
+                c = rigroot.constraints.new('COPY_LOCATION'); c.target = tgt; c.use_z = False
+            build_garage(scene, origin=(mid.x, mid.y, floor_z), yaw=yaw, platform=False, follow=rigroot,
+                         shadows=("*",) if R.get("engine") == "CYCLES" else ("key", "rim_l", "rim_r"), power=ST.get("power", 1.0))
+            cd = bpy.data.cameras.new("garage cam"); cd.lens = ST.get("lens", 35)
+            cam = bpy.data.objects.new("garage cam", cd); scene.collection.objects.link(cam)
+            holder = bpy.data.objects.new("garage cam holder", None); scene.collection.objects.link(holder)
+            holder.parent = rigroot; holder.rotation_euler = (0, 0, yaw)
+            cam.parent = holder
+            cam.location = ST.get("cam", (4.3, 2.3, 1.20))
+            look = Vector(ST.get("look", (0, 0, 1.00)))
+            cam.rotation_euler = (look - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
+            scene.camera = cam
+            scene.view_settings.view_transform = 'AgX'
+            try:
+                scene.view_settings.look = 'AgX - Medium High Contrast'
+            except Exception:
+                pass
+        else:
+            w = bpy.data.worlds.new("Carapace studio"); scene.world = w; w.use_nodes = True
+            w.node_tree.nodes["Background"].inputs[0].default_value = (*ST.get("bg", (0.05, 0.053, 0.06)), 1)
+            w.node_tree.nodes["Background"].inputs[1].default_value = ST.get("ambient", 1.0)
+            floor_z = ST.get("floor_z", "auto")
+            if floor_z == "auto":
+                # the ground is where the feet come down: lowest point of the two foot bodies over the shot
+                feet = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent is not None and o.parent.name.startswith("drv_")
+                        and "skateboard_bearing_left_2" in o.parent.name]
+                lows = []
+                fa, fb = R["frames"]
+                for f in range(fa, fb + 1, max(1, (fb - fa) // 12)):
+                    scene.frame_set(f)
+                    dg = bpy.context.evaluated_depsgraph_get()
+                    for o in feet:
+                        ev = o.evaluated_get(dg)
+                        lows.append(min((ev.matrix_world @ Vector(c)).z for c in ev.bound_box))
+                floor_z = (sorted(lows)[max(0, len(lows) // 50)] if lows else 0.0)
+                print("FLOOR at z = %.4f (from %d foot samples)" % (floor_z, len(lows)), flush=True)
+            bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0))
+            fl = bpy.context.object; fl.name = "Studio floor"
+            fm = mat("Studio floor", ST.get("floor", (0.085, 0.09, 0.10)), ST.get("floor_rough", 0.3), 0.0)
+            fl.data.materials.append(fm)
+            # ground squares fixed in the world (1 m), so travel over the floor can be seen; the floor itself follows the robot
+            # and fades into the background a few metres out, so there is no horizon
+            anchor = bpy.data.objects.new("studio_world_anchor", None); scene.collection.objects.link(anchor)
+            nt = fm.node_tree
+            pr = nt.nodes["Principled BSDF"]; outn = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+            tw = nt.nodes.new("ShaderNodeTexCoord"); tw.object = anchor
+            ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 1.0
+            c0 = ST.get("floor", (0.085, 0.09, 0.10)); ck.inputs["Color1"].default_value = (*c0, 1)
+            ck.inputs["Color2"].default_value = (*[x * 1.5 for x in c0], 1)
+            nt.links.new(tw.outputs["Object"], ck.inputs["Vector"]); nt.links.new(ck.outputs["Color"], pr.inputs["Base Color"])
+            tl = nt.nodes.new("ShaderNodeTexCoord"); ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
+            mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 2.5; mr.inputs["From Max"].default_value = 8.0
+            mr.interpolation_type = 'SMOOTHSTEP'
+            em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*ST.get("bg", (0.05, 0.053, 0.06)), 1)
+            mx = nt.nodes.new("ShaderNodeMixShader")
+            nt.links.new(tl.outputs["Object"], ln.inputs[0]); nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+            nt.links.new(mr.outputs["Result"], mx.inputs["Fac"]); nt.links.new(pr.outputs["BSDF"], mx.inputs[1]); nt.links.new(em.outputs["Emission"], mx.inputs[2])
+            nt.links.new(mx.outputs["Shader"], outn.inputs["Surface"])
+            rigroot = bpy.data.objects.new("studio_follow", None); scene.collection.objects.link(rigroot)
+            rigroot.location = (0, 0, floor_z)             # camera, lights and floor are all set out from the floor
+            if tgt is not None:
+                c = rigroot.constraints.new('COPY_LOCATION'); c.target = tgt; c.use_z = False
+            fl.parent = rigroot
+            for name, loc, power, colr, size in (("key", (2.5, -3.0, 3.6), 900, (1.0, 0.96, 0.9), 3.0), ("rim", (-3.0, 2.5, 2.8), 700, (0.75, 0.86, 1.0), 2.0),
+                                                  ("fill", (-2.8, -2.6, 1.4), 220, (0.9, 0.93, 1.0), 4.0)):
+                ld = bpy.data.lights.new(name, 'AREA'); ld.energy = power; ld.color = colr; ld.size = size
+                ld.use_shadow = (name == "key") and bool(ST.get("shadow", True))
+                lo = bpy.data.objects.new(name, ld); scene.collection.objects.link(lo); lo.parent = rigroot
+                lo.location = loc
+                lo.rotation_euler = (Vector((0, 0, 1.0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+            cd = bpy.data.cameras.new("studio cam"); cd.lens = ST.get("lens", 50)
+            cam = bpy.data.objects.new("studio cam", cd); scene.collection.objects.link(cam); cam.parent = rigroot
+            cam.location = ST.get("cam", (2.9, -4.9, 1.15))
+            look = Vector(ST.get("look", (0, 0, 0.98)))
+            cam.rotation_euler = (look - Vector(cam.location)).to_track_quat('-Z', 'Y').to_euler()
+            scene.camera = cam
+            scene.view_settings.view_transform = 'AgX'
     if R.get("camera"):
         scene.camera = bpy.data.objects[R["camera"]]
     for n in R.get("hide", []):
@@ -270,6 +420,21 @@ if R:
             o.hide_render = True
     r = scene.render
     r.engine = R.get("engine", "BLENDER_EEVEE")
+    if r.engine == 'CYCLES':
+        cy = scene.cycles
+        cy.samples = R.get("samples", 40); cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
+        cy.use_denoising = True
+        cy.max_bounces = 5; cy.glossy_bounces = 4; cy.diffuse_bounces = 2; cy.transmission_bounces = 2
+        try:
+            prefs = bpy.context.preferences.addons['cycles'].preferences
+            prefs.compute_device_type = 'OPTIX'; prefs.get_devices()
+            for dev in prefs.devices:
+                dev.use = dev.type != 'CPU'
+            cy.device = 'GPU'
+            cy.denoiser = 'OPTIX'
+        except Exception as e:
+            print("GPU setup failed", e)
+        r.use_persistent_data = True          # the bay does not move: keep its acceleration structure between frames
     ee = scene.eevee
     if hasattr(ee, "taa_render_samples"):
         ee.taa_render_samples = R.get("samples", 16)
@@ -348,8 +513,48 @@ if R:
             os._exit(3)
         time.sleep(pause if state["n"] % 20 else R.get("rest", 20))
 
-    bpy.app.handlers.render_pre.append(before)
-    bpy.app.handlers.render_post.append(after)
-    print("RENDER frames", f0, f1, "step", scene.frame_step, "camera", scene.camera.name if scene.camera else None, flush=True)
-    bpy.ops.render.render(animation=True)
+    tl = R.get("tiles")
+    if tl:
+        # Path-traced frames as small tiles: a whole frame in one go is a long full-power GPU burst that this laptop
+        # cannot take.  Each tile is a few seconds, starts from a cool GPU and is checked afterwards; tiles are joined
+        # outside Blender (tools/sim_clip.py).  Frames and tiles already on disk are skipped.
+        nx, ny = tl
+        ov = 24
+        Wv, Hv = r.resolution_x, r.resolution_y
+        tdir = os.path.join(R["out"], "_t")
+        os.makedirs(tdir, exist_ok=True)
+        json.dump(dict(W=Wv, H=Hv, nx=nx, ny=ny, ov=ov), open(os.path.join(tdir, "tiles.json"), "w"))
+        r.use_border = True; r.use_crop_to_border = True
+        ims.file_format = 'PNG'
+        print("RENDER tiled frames", f0, f1, "step", R.get("step", 1), "tiles", nx, ny, flush=True)
+        for f in range(f0, f1 + 1, R.get("step", 1)):
+            if os.path.exists(os.path.join(R["out"], "f%04d.jpg" % f)):
+                continue
+            scene.frame_set(f)
+            for ty in range(ny):
+                for tx in range(nx):
+                    fn = os.path.join(tdir, "f%04d_%d_%d.png" % (f, tx, ty))
+                    if os.path.exists(fn) and os.path.getsize(fn) > 1000:
+                        continue
+                    x0 = max(0, tx * Wv // nx - ov); x1 = min(Wv, (tx + 1) * Wv // nx + ov)
+                    y0 = max(0, ty * Hv // ny - ov); y1 = min(Hv, (ty + 1) * Hv // ny + ov)
+                    r.border_min_x = x0 / Wv; r.border_max_x = x1 / Wv
+                    r.border_min_y = y0 / Hv; r.border_max_y = y1 / Hv
+                    before(scene)
+                    r.filepath = fn
+                    t_a = time.time()
+                    bpy.ops.render.render(write_still=True)
+                    t = gpu_temp()
+                    print("TILE %d %d %d  %.1f s  gpu %s C" % (f, tx, ty, time.time() - t_a, t), flush=True)
+                    if t is not None and t >= STOP_C:
+                        print("TOO HOT: %d C after one tile. Stopping this run; use more tiles or fewer samples." % t, flush=True)
+                        sys.stdout.flush()
+                        os._exit(3)
+                    time.sleep(pause)
+            print("FRAME", f, "done", flush=True)
+    else:
+        bpy.app.handlers.render_pre.append(before)
+        bpy.app.handlers.render_post.append(after)
+        print("RENDER frames", f0, f1, "step", scene.frame_step, "camera", scene.camera.name if scene.camera else None, flush=True)
+        bpy.ops.render.render(animation=True)
     print("RENDERED", R["out"])

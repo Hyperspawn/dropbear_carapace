@@ -223,6 +223,15 @@ def build_all(specs, regions, order, hw=None, only=None, material="PLA-CF", draf
             if mir:
                 mw = mirror_mesh_world(mw)
             mw.export(os.path.join(OUT, "assembly", name + ".ply"))
+            lit = os.path.join(OUT, "assembly", name + "_lit.ply")
+            if os.path.exists(lit):
+                os.remove(lit)
+            acc = p.accent_mesh() if not draft else None
+            if acc is not None:                                  # the inlay strips in the accent channels
+                aw = acc.copy(); aw.apply_transform(Tw)
+                if mir:
+                    aw = mirror_mesh_world(aw)
+                aw.export(lit)
             shells.drop(name)
             mp = export_print(m, T_print, os.path.join(OUT, "print", "panels", name + ".stl"), mirror=mir)
             print_bbox = [round(float(x), 1) for x in (mp.bounds[1] - mp.bounds[0])]

@@ -1,4 +1,4 @@
-# DROPBEAR / CARAPACE Mk.8
+# DROPBEAR / CARAPACE Mk.9
 
 A body shell for the Dropbear humanoid, designed on top of its structure: 38 magnetic, 3D-printable shells made of
 flat, taut facets that sit a few millimetres off the frame, held by magnets screwed into the T-slots of the robot's
@@ -8,10 +8,18 @@ Numbers for the current build (coverage, masses, sizes, clearances) are in [`out
 magnet goes on the frame is in [`out/MOUNTS.md`](out/MOUNTS.md); how to fit the set, with the buy list and the hold test, is
 in [`out/ASSEMBLY.md`](out/ASSEMBLY.md).
 
-The history of the set (Mk.1 to Mk.8: what each one was, its numbers, the feedback that led to the next) is in
+The history of the set (Mk.1 to Mk.9: what each one was, its numbers, the feedback that led to the next) is in
 [`VERSIONS.md`](VERSIONS.md). Each version is frozen under `versions/mk<N>/` with its generator, reports and renders
 (and its Blender scene from Mk.6 on). `versions/index.html` shows every render of every version, and
 `versions/timeline_*.png` puts all versions side by side.
+
+## What changed in Mk.9
+
+- **All-black finish** (`tools/hero.py stealth`): satin black shells on a frame shown black-anodised, with white
+  accent strips in channels on the shoulder caps, thighs and toes, and the core sleeve's hem lowered as a belt line.
+  The geometry is otherwise Mk.8. See `VERSIONS.md` for what was tried and dropped (helmet, belt band) and why.
+- **Motion.** `tools/motion_audit.py` measures each animated shot against physics (`out/MOTION.md`); the shells can
+  also ride the studio's simulator-driven models (`tools/bl_bind_rig.py`, "sim" binding).
 
 ## What changed in Mk.8
 

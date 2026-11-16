@@ -21,7 +21,7 @@ CW = {
     # in sheen; the frame's aluminium and steel are darkened (that is a finish on the real parts: black anodising,
     # black oxide fasteners), and accent parts glow.
     "stealth": dict(A=((0.010, 0.011, 0.012), 0.34, 0.0), B=((0.022, 0.023, 0.026), 0.46, 0.0), C=((0.95, 0.97, 1.0), 0.3, 0.0),
-                    S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), floor_rough=0.16, emit=7.0,
+                    S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), floor_rough=0.24, emit=26.0, cyc=True,
                     hw={"HW | aluminium": ((0.020, 0.021, 0.024), 0.36, 1.0), "HW | steel": ((0.16, 0.165, 0.175), 0.30, 1.0),
                         "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.010, 0.010, 0.012), 0.36, 0.85),
                         "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.33, 0.34, 0.36), 0.32, 1.0),
@@ -87,6 +87,9 @@ for name, part in man["parts"].items():
         f = os.path.join(SPEC["assembly"], name + ".ply")
     if os.path.exists(f):
         load(f, name, MATS[part.get("tone", "A")], col)
+    fa = os.path.join(SPEC["assembly"], name + "_lit.ply")          # inlay strips in the accent channels
+    if os.path.exists(fa):
+        load(fa, name + "_lit", MATS["C"], col)
     if SPEC.get("seats", True):
         for s in part.get("seats", []):
             for key, mk in (("file", "S"), ("mag_file", "M")):
@@ -108,6 +111,18 @@ floor = bpy.context.object
 floor.name = "Studio floor"
 fm = mat("Studio floor", tuple(min(1.0, c * 1.6) for c in CW["bg"]), CW.get("floor_rough", 0.42), 0.0)
 floor.data.materials.append(fm)
+if CW.get("cyc"):
+    # no horizon: beyond a few metres the floor fades into the background colour
+    nt = fm.node_tree
+    pr = nt.nodes["Principled BSDF"]; outn = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 2.2; mr.inputs["From Max"].default_value = 6.5
+    mr.interpolation_type = 'SMOOTHSTEP'
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*CW["bg"], 1); em.inputs["Strength"].default_value = 1.0
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(tc.outputs["Object"], ln.inputs[0]); nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], mx.inputs["Fac"]); nt.links.new(pr.outputs["BSDF"], mx.inputs[1]); nt.links.new(em.outputs["Emission"], mx.inputs[2])
+    nt.links.new(mx.outputs["Shader"], outn.inputs["Surface"])
 
 
 def area(name, loc, target, size, power, color=(1, 1, 1), shape='RECTANGLE', size_y=None):
@@ -128,6 +143,17 @@ area("fill", (3.0, -3.0 + YC, 1.2), (0, YC, 0.9), 3.0, 40, (0.86, 0.92, 1.0), si
 area("rim_l", (-2.8, 2.6 + YC, 2.6), (0, YC, 1.2), 1.2, 300, (0.80, 0.90, 1.0), size_y=3.2)
 area("rim_r", (-2.8, -2.6 + YC, 2.6), (0, YC, 1.2), 1.2, 240, (1.0, 0.90, 0.80), size_y=3.2)
 area("top", (0.2, YC, 4.2), (0, YC, 1.0), 2.2, 70, (1, 1, 1), size_y=2.2)
+
+if SPEC.get("set") == "garage":
+    # the garage bay replaces the plain studio: drop the studio's floor and lights, keep the robot
+    for _n in ("key", "fill", "rim_l", "rim_r", "top", "Studio floor"):
+        _o = bpy.data.objects.get(_n)
+        if _o is not None:
+            bpy.data.objects.remove(_o, do_unlink=True)
+    bgn.inputs[0].default_value = (0.004, 0.004, 0.005, 1)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from bl_garage import build_garage
+    floor = build_garage(scene, origin=(0.0, YC, 0.1305), yaw=0.0, platform=True, shadows=("*",), power=SPEC.get("set_power", 1.0))
 
 # ------------------------------------------------------------------ render settings
 scene.render.engine = 'CYCLES'
@@ -169,6 +195,19 @@ cam_data.clip_end = 100
 if SPEC.get("save_blend"):
     bpy.ops.wm.save_as_mainfile(filepath=SPEC["save_blend"], compress=True)
 
+def cool():
+    """This laptop cuts power under sustained GPU load: wait for a cool GPU before every frame and every tile."""
+    for _ in range(60):
+        try:
+            temp = int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
+                                      capture_output=True, text=True).stdout.strip().splitlines()[0])
+        except Exception:
+            return
+        if temp < SPEC.get("gpu_resume_c", 66):
+            return
+        time.sleep(6)
+
+
 for v in SPEC["views"]:
     cam.location = v["cam"]
     cam.rotation_euler = (Vector(v["target"]) - Vector(v["cam"])).to_track_quat('-Z', 'Y').to_euler()
@@ -204,6 +243,44 @@ for v in SPEC["views"]:
             break
         except OSError:
             time.sleep(5)
-    bpy.ops.render.render(write_still=True)
+    tl = v.get("tiles") or SPEC.get("tiles")
+    if tl:
+        # a big frame as several small ones: each tile is a short GPU burst with a cool-down before it; tools/hero.py
+        # (or tools/garage_stills.py) joins them.  Tiles overlap so the denoiser's edges are thrown away.
+        nx, ny = tl
+        ov = 32
+        Wv, Hv = scene.render.resolution_x, scene.render.resolution_y
+        scene.render.use_border = True; scene.render.use_crop_to_border = True
+        meta = []
+        for ty in range(ny):
+            for tx in range(nx):
+                x0 = max(0, tx * Wv // nx - ov); x1 = min(Wv, (tx + 1) * Wv // nx + ov)
+                y0 = max(0, ty * Hv // ny - ov); y1 = min(Hv, (ty + 1) * Hv // ny + ov)
+                scene.render.border_min_x = x0 / Wv; scene.render.border_max_x = x1 / Wv
+                scene.render.border_min_y = y0 / Hv; scene.render.border_max_y = y1 / Hv
+                fn = os.path.join(OUT, "%s__t%d_%d.png" % (v["name"], tx, ty))
+                meta.append(dict(file=fn, x0=x0, x1=x1, y0=y0, y1=y1, tx=tx, ty=ty))
+                if os.path.exists(fn) and os.path.getsize(fn) > 2000:
+                    continue                                   # resuming: this tile is already on disk
+                cool()
+                scene.render.filepath = fn
+                bpy.ops.render.render(write_still=True)
+                try:
+                    t_now = int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
+                                               capture_output=True, text=True).stdout.strip().splitlines()[0])
+                except Exception:
+                    t_now = 0
+                print("TILE", v["name"], tx, ty, "gpu", t_now, "C", flush=True)
+                if t_now >= SPEC.get("gpu_stop_c", 73):
+                    # one tile took the GPU this hot: stop here (the tiles stay on disk; run again with more, smaller tiles)
+                    print("TOO HOT: %d C after one tile. Stopping." % t_now, flush=True)
+                    sys.stdout.flush()
+                    os._exit(3)
+                time.sleep(SPEC.get("tile_rest_s", 6))
+        json.dump(dict(W=Wv, H=Hv, nx=nx, ny=ny, tiles=meta, out=os.path.join(OUT, v["name"] + ".png")),
+                  open(os.path.join(OUT, v["name"] + "__tiles.json"), "w"))
+        scene.render.use_border = False
+    else:
+        bpy.ops.render.render(write_still=True)
     print("RENDERED", v["name"], flush=True)
     time.sleep(SPEC.get("rest_s", 20))

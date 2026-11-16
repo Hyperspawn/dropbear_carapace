@@ -111,7 +111,8 @@ if "--encode" not in args:
         log = os.path.join(OUT, "_log_%s.txt" % sid)
         want = 1 if test else len(range(f0, f1 + 1, step))
         d = os.path.join(OUT, sid if not test else "_test")
-        for attempt in range(4):             # the NVIDIA GL driver crashes now and then in background renders: resume
+        fell_back = False
+        for attempt in range(5):             # the NVIDIA GL driver crashes now and then in background renders: resume
             have = len(glob.glob(os.path.join(d, "f*.jpg")))
             if not test and have >= want:
                 break
@@ -119,7 +120,18 @@ if "--encode" not in args:
                 p = subprocess.run([BL, "--background", "--factory-startup", "--disable-autoexec", "--threads", "6", os.path.join(SRC, rel),
                                     "--python", os.path.join(ROOT, "tools", "bl_bind_rig.py"), "--", sp], stdout=fh, stderr=subprocess.STDOUT,
                                    creationflags=0x00004000)          # below-normal priority
-            if p.returncode == 3:                # the renderer stopped itself: GPU too hot. Do not retry, stop everything.
+            if p.returncode == 3:                # the renderer stopped itself: the GPU got too hot on one frame
+                if res[0] > 1280 and not fell_back:
+                    # this shot is too heavy at the asked resolution: set its frames aside, cool, redo it at 1280 x 720
+                    fell_back = True
+                    os.makedirs(os.path.join(OUT, "_old"), exist_ok=True)
+                    if os.path.isdir(d):
+                        os.replace(d, os.path.join(OUT, "_old", "%s_%dp_%d" % (sid, res[1], int(time.time()))))
+                    spec = spec_for(sid, cam, f0, f1, hide, frames); spec["render"]["res"] = [1280, 720]
+                    json.dump(spec, open(sp, "w"), indent=1)
+                    print("%s: too heavy at %dx%d, redoing it at 1280x720" % (sid, res[0], res[1]), flush=True)
+                    cool(50, 90)
+                    continue
                 print("%s: stopped by the temperature guard. Nothing further was started." % sid, flush=True)
                 sys.exit(3)
             if test or p.returncode == 0:

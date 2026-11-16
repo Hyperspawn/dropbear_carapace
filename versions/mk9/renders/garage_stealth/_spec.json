@@ -1,0 +1,108 @@
+{
+ "out": "H:\\dropbear\\dropbear_panels\\out\\renders\\garage_stealth",
+ "manifest": "H:\\dropbear\\dropbear_panels\\out\\manifest.json",
+ "assembly": "H:\\dropbear\\dropbear_panels\\out\\assembly",
+ "assembly_lod": "H:\\dropbear\\dropbear_panels\\out\\assembly_lod",
+ "seats": false,
+ "colorway": "stealth",
+ "set": "garage",
+ "samples": 72,
+ "res": [
+  3840,
+  2160
+ ],
+ "views": [
+  {
+   "name": "garage_wide",
+   "cam": [
+    4.3,
+    2.2302999999999997,
+    1.2
+   ],
+   "target": [
+    0,
+    -0.0697,
+    1.0
+   ],
+   "lens": 35,
+   "res": [
+    3840,
+    2160
+   ],
+   "tiles": [
+    4,
+    3
+   ]
+  },
+  {
+   "name": "garage_hero",
+   "cam": [
+    3.9,
+    2.2302999999999997,
+    1.35
+   ],
+   "target": [
+    0,
+    -0.0697,
+    1.0
+   ],
+   "lens": 60,
+   "res": [
+    2160,
+    3840
+   ],
+   "tiles": [
+    3,
+    4
+   ]
+  },
+  {
+   "name": "garage_low",
+   "cam": [
+    3.3,
+    -2.5697,
+    0.42
+   ],
+   "target": [
+    0,
+    -0.0697,
+    1.12
+   ],
+   "lens": 30,
+   "res": [
+    3840,
+    2160
+   ],
+   "tiles": [
+    4,
+    3
+   ]
+  },
+  {
+   "name": "garage_torso",
+   "cam": [
+    1.7,
+    0.8303,
+    1.62
+   ],
+   "target": [
+    0.05,
+    -0.0697,
+    1.42
+   ],
+   "lens": 70,
+   "res": [
+    3840,
+    2160
+   ],
+   "tiles": [
+    4,
+    3
+   ]
+  }
+ ],
+ "rest_s": 10,
+ "gpu_resume_c": 56,
+ "tile_rest_s": 5,
+ "save_blend": null
+}

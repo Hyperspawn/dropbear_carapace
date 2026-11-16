@@ -21,7 +21,7 @@ for name in man:
     n = MAXT
     if len(m.faces) > n:
         v, fc = fast_simplification.simplify(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.int32),
-                                             target_reduction=1.0 - n / len(m.faces), agg=4)
+                                             target_reduction=1.0 - n / len(m.faces), agg=(4 if MAXT >= 300000 else 2))
         m = trimesh.Trimesh(v, fc, process=False)
     m.export(f"{dst}/{name}.ply")
 print(len(man), "shells")

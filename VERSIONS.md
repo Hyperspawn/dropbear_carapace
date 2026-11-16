@@ -23,7 +23,8 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.8 "hands"** (current) | 2026-11-16 | 38 | 59 % | 2209 g | 3.02 kg | `versions/mk8/` |
+| **Mk.9 "stealth"** (current) | 2026-11-17 | 38 | 59 % | 2228 g | 3.04 kg | not frozen yet |
+| Mk.8 "hands" | 2026-11-16 | 38 | 59 % | 2209 g | 3.02 kg | `versions/mk8/` |
 | Mk.7 "yoke" | 2026-11-16 | 40 | 60 % | 2371 g | 3.23 kg | `versions/mk7/` |
 | Mk.6 "collar" | 2026-11-16 | 38 | 56 % | 2254 g | 3.09 kg | `versions/mk6/` |
 | Mk.5 "shield" | 2026-11-16 | 34 | 53 % | 2066 g | 2.80 kg | `versions/mk5/` |
@@ -32,7 +33,38 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 | Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
 | Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
 
-## Mk.8 "hands" (2026-11-16, current)
+## Mk.9 "stealth" (2026-11-17, current)
+
+The feedback on Mk.8 was a reference picture: the same robot all in black, satin shells on a dark frame, white light
+lines on shoulder, thigh and toe, a belt ring, full shin and shoe shells, a dark studio with a reflecting floor. Mk.9
+takes from it what the real hardware allows and says what it does not.
+
+- **All-black finish** (`stealth` colourway in `tools/bl_hero.py` and `tools/bl_bind_rig.py`): both shell tones black,
+  differing only in sheen, and the frame darkened: aluminium as black-anodised, steel as black oxide. That is a finish
+  on the real parts (anodising the extrusions, black fasteners, black filament), not new geometry. `bone` and
+  `obsidian` remain.
+- **Light accents.** A shell spec can carry `lights=lines(...)`: a 6 mm wide, 0.6 mm deep channel in the outer face
+  and a strip that sits in it (`out/assembly/<id>_lit.ply`). On the shoulder caps, the outboard face of the thighs
+  and across the toes. As drawn they are white inlay strips; lighting them from behind needs a deeper channel and
+  wiring that are not designed.
+- **Belt line.** The core sleeve's hem comes down 23 mm (`FL`, `RL`; z = 1.278 m, was 1.301 m), with the old hem kept
+  as a panel line.
+- **Studio.** The floor fades into the background a few metres out, so there is no horizon; stills use 56 samples and
+  start only at or below 58 C.
+- **Drafted and dropped: a helmet.** The head's own housing is already a faceted black helmet with the depth camera
+  behind a face plate (236 x 170 x 218 mm). The robot is 1.861 m tall, so it stands 8.5 heads high; a human of that
+  height has a head of about 245 mm (7.5 heads), so the head is human-sized, a little on the small side, which is what
+  the reference shows too. A shell over the housing added 15 mm all round and hid it.
+- **Drafted and dropped: a belt band.** Between the core's hem and the hip blocks the pelvis frame is surrounded by 50
+  to 60 mm of air; a band there has nothing to mount on (no extrusion within reach, no hardware under it).
+- Not attempted: full shoe and full shin wraps as in the reference (the ankle rods, the heel linkage and the knee
+  linkage run where those surfaces would be), covers over the hip blocks (they turn).
+- Measured: 38 shells (21 designs), all watertight; shells 2228 g, kit 3.04 kg; coverage 59 %; 132 mounts. Clearances
+  as Mk.8 (the accent channels are in the outer face only).
+
+Feedback: none yet.
+
+## Mk.8 "hands" (2026-11-16)
 
 The feedback on Mk.7 asked for three things: a complete magnet fitting system, real hands in place of the hand
 covers, and the teaser animation re-rendered with the panelled robot. The torso, leg and upper-arm shells are the
@@ -69,7 +101,16 @@ Mk.7 shapes.
 - Not checked, as before: the neck, anything on real hardware. New: the hand is only as real as the rigged model; how
   it bolts to the wrist motor is not modelled.
 
-Feedback: none yet.
+Feedback (verbatim, 2026-11-17, three messages): "pc keeps getting shut down. pls do it properly." / "lets try to see
+the black panel one. and we gotta use high resolution. can we make the dropbear in the blender seen actually proper.
+like right now its no physics or gravity or contact surface and friction or whatever with and I want you to analyize
+the it as video of dropbear moving around and what seems off in the blender itself like modifiers, damp track
+constraints or etc. or robo ctrl rig etc.. and deeply understand how it is, and how can we optimize it and make many
+more videos of dropbear. showreels etc. with proper panelling. many variants potentially also." / (with the reference
+picture) "Can we refine our paneling for our robot more so that it can look as polished as this. Do whatever it takes
+in terms of analyzing designing, coming up with ideas, logic, existing design refinement, new things, polished. With
+the right proportions of the head from human sizing proportions and everything perfect to be able to attract people.
+with real."
 
 ## Mk.7 "yoke" (2026-11-16)
 

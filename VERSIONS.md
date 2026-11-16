@@ -10,7 +10,10 @@ version; its name is `panelgen.VERSION` and is printed at the top of `out/PARTS.
 2. Before work starts on the next version, freeze the current one: `.venv\Scripts\python tools\snapshot.py mk<N>`.
    That copies the generator, README, this file, the reports of that build and its renders to `versions/mk<N>/`.
    A frozen folder is never edited afterwards (the tool refuses to overwrite one).
-3. STLs and assembly meshes are not frozen (about 1 GB per set). To get an old set back, copy that version's
+3. From Mk.6 on the Blender scene of the robot wearing the set is frozen too (`versions/mk<N>/scene/`, about 0.5 GB).
+   Earlier versions have their renders (and, from Mk.2, their generator) but no scene. `tools\gallery.py` rebuilds
+   `versions/index.html` (every render of every version) and `versions/timeline_*.png` (all versions side by side).
+   STLs and assembly meshes are not frozen (about 1 GB per set). To get an old set back, copy that version's
    `panelgen/` and `tools/` over the live ones (freeze the live version first), then run `tools\build.py`.
 4. Every entry below records what it is, the measured numbers, and the feedback that led to the next one.
 
@@ -19,14 +22,42 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.6 "collar"** (current) | 2026-11-16 | 38 | 56 % | 2254 g | 3.09 kg | `versions/mk6/` |
+| **Mk.7 "yoke"** (current) | 2026-11-16 | 40 | 60 % | 2371 g | 3.23 kg | `versions/mk7/` |
+| Mk.6 "collar" | 2026-11-16 | 38 | 56 % | 2254 g | 3.09 kg | `versions/mk6/` |
 | Mk.5 "shield" | 2026-11-16 | 34 | 53 % | 2066 g | 2.80 kg | `versions/mk5/` |
 | Mk.4 "cuirass" | 2026-11-16 | 34 | 57 % | 2231 g | 2.99 kg | `versions/mk4/` |
 | Mk.3 "facet" | 2026-11-16 | 34 | 66 % | 2659 g | 3.48 kg | `versions/mk3/` |
 | Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
 | Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
 
-## Mk.6 "collar" (2026-11-16, current)
+## Mk.7 "yoke" (2026-11-16, current)
+
+Three refinements to Mk.6, one per point of the feedback, plus the versioning the feedback asked for.
+
+- **Chest plates over the collar struts.** The collar facet of `CH` now stands 22 mm off the front collar struts'
+  faces (it was 7.5 mm), far enough to clear the strut clamps and the sternum strap, and the plate ends in one
+  straight V along the struts' upper edge, from the sternum (z = 1.62 m) out to the top of the shoulder bracket
+  (z = 1.71 m). Struts, clamps and strap are all under the plate; Mk.6 stopped 13 mm short of the struts and was
+  notched round the strap. `CH` is 99 g (was 82 g), prints at 227 mm.
+- **Upper back plate.** New `BU`, left and right: from the top of the back plate (z = 1.592 m) over the rear yoke to
+  the upper edge of the rear collar struts (z = 1.68 m at the spine, 1.74 m at the shoulders), breaking forward onto
+  the plane those struts lie in. Two T-slot mounts on the rear collar strut and one saddle each. The notch `BK` had on
+  the spine is gone.
+- **Rounder arms.** The upper arm, forearm and gauntlet sleeves are twelve-sided with an 8 mm blend (they were
+  eight-sided with a 3 mm blend); the shoulder cap has the same blend. The sleeves grow by 3 to 12 mm in their
+  outside dimensions for it (shoulder cap 164 mm, was 154 mm; forearm cuff 90 mm deep, was 78 mm).
+- **Versioning.** `tools/snapshot.py` now also freezes the Blender scene (kept for Mk.6 and Mk.7). New
+  `tools/gallery.py` writes `versions/index.html` and the side-by-side `versions/timeline_*.png` from the renders,
+  which exist for every version since Mk.1.
+- Measured: 40 shells (21 designs), all watertight, largest print dimension 250 mm. Coverage 60 % (torso zone 62 %,
+  was 52 %; arm 84 %). Torso shells 708 g. 139 mounts, 47 on T-slots. Clearance at rest at least 1.8 mm (torso
+  shells 2.2 mm, on `BU`); through single-limb sweeps at least 3.8 mm (torso shells 15.4 mm).
+- Not checked: the neck. The head moves on its own linkage, which the clearance audit does not sweep, and the two
+  plates now stand close to the neck rods at the sternum and the spine.
+
+Feedback: none yet.
+
+## Mk.6 "collar" (2026-11-16)
 
 Three refinements to Mk.5, one per point of the feedback. Everything else is the Mk.5 set, rebuilt.
 
@@ -49,7 +80,12 @@ Three refinements to Mk.5, one per point of the feedback. Everything else is the
   from the torso sleeve.
 - Generator: a shell spec can set `saddle_spacing` (used on `FI`, which is too small for three mounts 30 mm apart).
 
-Feedback: none yet.
+Feedback (2026-11-16, with two renders marked up): "I really like it. lets keep iterating more. Also, when I said
+versioning. I was thinking of having renders/scenes/etc. for all versions 1-6...10 etc. wouldve been great - but if you
+have not saved any previous now thats okay dw. Anyway, the back plate needs to go up more as marked in img attached.
+and chest also a bit more up to sit flush with the diagonal exals - as marked in img attached. and the arms cover
+looks great but a bit too boxy." Marked: a box over the rear yoke above the back plate, and a line along the top of the
+front collar struts and round the shoulder brackets.
 
 ## Mk.5 "shield" (2026-11-16)
 

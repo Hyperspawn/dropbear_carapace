@@ -1,26 +1,32 @@
-# DROPBEAR / CARAPACE Mk.6
+# DROPBEAR / CARAPACE Mk.7
 
-A body shell for the Dropbear humanoid, designed on top of its structure: 38 magnetic, 3D-printable shells made of
+A body shell for the Dropbear humanoid, designed on top of its structure: 40 magnetic, 3D-printable shells made of
 flat, taut facets that sit a few millimetres off the frame, held by magnets screwed into the T-slots of the robot's
 own 20 x 20 extrusions. Every shell is generated from the robot's real geometry (`dropbear_teleop/assets/dropbear.usd`).
 
 Numbers for the current build (coverage, masses, sizes, clearances) are in [`out/PARTS.md`](out/PARTS.md); where every
 magnet goes on the frame is in [`out/MOUNTS.md`](out/MOUNTS.md).
 
-The history of the set (Mk.1 to Mk.6: what each one was, its numbers, the feedback that led to the next) is in
-[`VERSIONS.md`](VERSIONS.md). Each earlier version is frozen under `versions/mk<N>/` with its generator, reports and
-renders.
+The history of the set (Mk.1 to Mk.7: what each one was, its numbers, the feedback that led to the next) is in
+[`VERSIONS.md`](VERSIONS.md). Each version is frozen under `versions/mk<N>/` with its generator, reports and renders
+(and its Blender scene from Mk.6 on). `versions/index.html` shows every render of every version, and
+`versions/timeline_*.png` puts all versions side by side.
 
-## What changed in Mk.6
+## What changed in Mk.6 and Mk.7
 
-Refinements to Mk.5, from feedback on its renders.
+Refinements to the Mk.5 design, each from a marked-up render.
 
-- **Breastplate up to the collar.** The chest plates carry on past the old rim: above z = 1.58 m they break back
-  26 degrees onto the plane the two collar struts lie in, and end in a V neckline 13 mm under those struts, notched
-  round the sternum bracket. The carry handle that sat there comes off the robot.
-- **Inside of the arms.** The upper arm and the forearm each get a dark inboard shell (`UI`, `FI`), so both are closed
+- **Breastplate over the collar.** The chest plates run up past the old rim, break back about 26 degrees onto the
+  plane the two front collar struts lie in, and end in one straight V along the upper edge of those struts, from the
+  sternum out to the top of the shoulder brackets. Struts, clamps and sternum strap are all under the plate (Mk.6
+  stopped 13 mm short of the struts). The carry handle that sat there comes off the robot.
+- **Upper back plate (Mk.7).** A new pair of plates carries the back plate up over the rear yoke to the upper edge of
+  the rear collar struts, with the same V as the chest.
+- **Inside of the arms.** The upper arm and the forearm each have a dark inboard shell (`UI`, `FI`), so both are closed
   all round. The opening that is left on the front of the elbow is the path of the elbow linkage and of the forearm
-  folding up; it is now cut to that path instead of a generous window.
+  folding up, cut to that path.
+- **Rounder arms (Mk.7).** The arm sleeves are twelve-sided with a broad blend between the flats (they were
+  eight-sided with sharp edges), and the shoulder cap has the same blend.
 - **Greave down to the ankle.** The lower greave ends in a tongue with a flared cuff over the ankle block, which is
   fixed to the shin, and stops where the foot starts to move.
 
@@ -37,7 +43,7 @@ wide and 19 cm deep, a V-shaped truss in front of it and another behind it. Mk.5
   corners of the old box are gone, and the V struts show as a line between plate and core.
 - **Belt blade.** The wide front belt plate is replaced by a narrow white blade that carries the V down the pelvis.
   The hip rocker links either side of it are left open.
-- The back plates and the core sleeve stop at z = 1.592 m; the shoulder motors and the neck stay open.
+- The core sleeve stops at z = 1.592 m; the shoulder motors stay open, and the neck is open from above and the sides.
 
 ## Design rules (since Mk.3)
 
@@ -51,14 +57,14 @@ wide and 19 cm deep, a V-shaped truss in front of it and another behind it. Mk.5
 - **Mounted on the structure.** Wherever a shell passes over an extrusion it is held by a magnet nut in that
   extrusion's slot (see below). Short printed saddles remain only where there is no extrusion under the shell (motor
   stacks: arm, shoulder, hip, calf, flank). The counts of each are in `out/PARTS.md`.
-- **Few parts.** 38 shells (Mk.2 had 54), with seams on facet edges.
+- **Few parts.** 40 shells (Mk.2 had 54), with seams on facet edges.
 - **Tight seams.** 1.2 mm shut-lines.
 
-## Parts (38 shells, 20 designs)
+## Parts (40 shells, 21 designs)
 
 | Zone | Shells |
 |---|---|
-| Torso (10) | Breastplate: `CH` chest plate (left, right), `AB` sternum blade (one piece). Back: `BK` back plate (left, right), `LB` lumbar blade (one piece). Core, dark: `FL` front flank (vented), `RL` rear flank (harness raceway), each left and right |
+| Torso (12) | Breastplate: `CH` chest plate (left, right), `AB` sternum blade (one piece). Back: `BU` upper back plate and `BK` back plate (left, right), `LB` lumbar blade (one piece). Core, dark: `FL` front flank (vented), `RL` rear flank (harness raceway), each left and right |
 | Belt (2) | `PF` belt blade (white), `PB` rear plate over the two rear hip motors (dark): single centre parts |
 | Arm (12) | `SH` shoulder, `UA` upper arm, `UI` upper arm inboard (dark), `FA` forearm cuff, `FI` forearm cuff inboard (dark), `GA` gauntlet over the servo forearm (dark): each left and right |
 | Leg (14) | `HP` hip cap, `TF` thigh front and outboard, `TR` thigh rear (dark), `SFU` / `SFL` greave upper / lower, `SR` calf (dark), `FT` toe: each left and right |
@@ -132,6 +138,7 @@ tools/check.py       clearance audit at rest and through joint motion
 tools/report.py      writes out/PARTS.md and out/MOUNTS.md
 tools/study.py       fast preview renders          tools/hero.py   Cycles renders (thermally throttled)
 tools/snapshot.py    freeze the current set as versions/mk<N>/ (see VERSIONS.md)
+tools/gallery.py     versions/index.html and the side-by-side timeline images of all versions
 out/print/           STLs to print                 out/assembly/   meshes in robot coordinates
 out/renders/         images                        out/scene/      Blender scene
 VERSIONS.md          version history               versions/       frozen earlier versions
@@ -139,7 +146,7 @@ VERSIONS.md          version history               versions/       frozen earlie
 
 Rebuild: `.venv\Scripts\python tools\build.py`, then `tools\coverage.py`, `tools\check.py`, `tools\report.py`,
 `tools\make_lod.py`, `tools\hero.py bone`. A subset rebuild also needs the regions after it in the build order.
-Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`.
+Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`, then `tools\gallery.py`.
 
 ## What this is validated against, and what it is not
 
@@ -168,9 +175,12 @@ Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`.
 - **Heat.** The core sleeve covers the two sides of the battery and power electronics, with vent slots over the front
   power modules; front and back are plates standing off the core with open gaps round them, and the top is open. That
   is more open than Mk.4, but no thermal analysis has been done. Motors are mostly left open in this set.
-- **Open top and open gaps.** The breastplate now screens the neck drivers from the front, but they are open from
-  above, the sides and the back, and fingers, dust and loose cables can reach the truss and the power modules
+- **Open top and open gaps.** The plates now screen the neck drivers from the front and the back, but they are open
+  from above and the sides, and fingers, dust and loose cables can reach the truss and the power modules
   through the gaps between plates and core.
+- **The neck is not swept.** The head moves on its own linkage, which the clearance audit does not move. The chest
+  and upper back plates now stand close to the neck rods at the sternum and the spine: check head travel on the
+  robot before fitting them.
 - **The carry handle is gone.** The chest plates occupy its place, so the robot needs another lifting point. The
   plates hang on magnets: do not lift the robot by them.
 - **Belt blade.** `PF` no longer covers the hip rocker links and the front hip bearings; they are pinch points again.

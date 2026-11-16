@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.6 body shell: region definitions (left side + centreline). World rest coordinates, metres.
+"""DROPBEAR / CARAPACE Mk.7 body shell: region definitions (left side + centreline). World rest coordinates, metres.
 
 Robot faces +X, left is +Y, up +Z.  Sagittal plane y = -0.0697.
 
@@ -26,7 +26,7 @@ ARM_L = [r"^LH_RMD_X8"]
 ARM_R = [r"^RH_RMD_X8"]
 LEG_L = [r"^PG_RMD_X10_V3Rotor", r"^LL_RMD_X10_S2_MIR4__3_Stator", r"^LL_bearingstrap", r"^LL_RMD_X10_S2_MIR4Rotor"]
 LEG_R = [r"^PG_RMD_X10_V3__1", r"^RL_RMD_X10_S2_MIR4__3_Stator", r"^RL_bearingstrap", r"^RL_RMD_X10_S2_MIR4Rotor"]
-PLATE_SHELLS = [r"^(CH|BK)-", r"^(AB|LB)$"]
+PLATE_SHELLS = [r"^(CH|BK|BU)-", r"^(AB|LB)$"]
 TORSO_SHELLS = PLATE_SHELLS + [r"^(FL|RL)-"]
 # the two V trusses (front and rear) with their straps, ribs and the rear instruments: not part of the core sleeve
 TRUSS = [r"^torso_2020_(300|350|150|100)mm", r"^torso_2020_200mm_1$", r"^torso_2020_200mm__(3|4|6)__1$",
@@ -62,9 +62,10 @@ def regions(hw):
     #          as the truss it sits on;
     #   torso  a tight dark sleeve round the core alone, 35 to 50 mm behind the plates, so the lower corners of the
     #          old box are gone and the V struts show between plate and core.
-    # The breastplate runs up to the two collar struts: above z = 1.58 it breaks back 26 degrees onto the plane those
-    # struts lie in, and ends in a V neckline along them.  The carry handle that sat there comes off the robot
-    # (hw.LEGACY_SKINS).  The back plate and the sleeve stop at z = 1.596: shoulder motors and neck stay open.
+    # Both plates run up over the collar struts (the two diagonal extrusions that carry the shoulder yoke, front and
+    # rear): each breaks back about 25 degrees onto the plane its pair of struts lies in, far enough off them to
+    # clear the strut clamps too, and ends along the struts' upper edge.  The carry handle that sat on the chest
+    # comes off the robot (hw.LEGACY_SKINS).  The sleeve stops at z = 1.596: shoulder motors and neck stay open.
     arm_sweeps = [dict(motions=["shoulderL"], bodies=ARM_L, feasible_only=True, spacing=0.0025),
                   dict(motions=["shoulderR"], bodies=ARM_R, feasible_only=True, spacing=0.0025),
                   dict(motions=["shoulderL", "shoulderR"], bodies=[r"^torso_RMD_X10__1_Rotor", r"^torso_RMD_X10Rotot"], spacing=0.002, fill=True),
@@ -79,18 +80,21 @@ def regions(hw):
     torso_ax = dict(p0=(0.005, YC, 1.27), p1=(0.005, YC, 1.625), ref=(1, 0, 0), theta=(-180, 180), r_far=0.40, cell=0.002,
                     symmetric=True, clearance=0.003, fit=TIDY)
     zb = (1.262, 1.596)
-    plate_ax = dict(torso_ax, p1=(0.005, YC, 1.705))
+    plate_ax = dict(torso_ax, p1=(0.005, YC, 1.77))
     add("plate", "world", r_nom=0.17, **plate_ax,
         expose=[r"^handle", r"^RMD_X10.*Stator"],
         window=[r"^voltage_meter", r"^battery_monitor_holder", r"^button_holder", r"^killswitch"], window_margin=0.003, window_depth=0.020,
         sweeps=arm_sweeps, shells=sh_shells,
         form=dict(k=0.003, blocks=[
             dict(mirror=True, box=dict(x=(0.0985, 1.0), z=zb),
-                 planes=[(5, -4.2), (47, -5), (90, -6), dict(az=180, tilt=0, d=-100.0),
-                         # the plane of the two collar struts' front faces, 7.5 mm off them (n.c = 732.5 mm, + 10 + 7.5)
-                         dict(az=0, tilt=22, d=750.0)]),
+                 planes=[(5, -4.2), dict(az=47, tilt=-5, pad=3.0), dict(az=90, tilt=-6, pad=2.5), dict(az=180, tilt=0, d=-100.0),
+                         # the plane of the two front collar struts' faces (n.x = 742.1 mm), clear of their clamps
+                         # and the sternum strap (752.1); the corner and side planes are padded for the same clamps
+                         dict(az=0, tilt=22, d=764.5)]),
             dict(mirror=True, box=dict(x=(-1.0, -0.0865), z=(1.292, 1.596)),
-                 planes=[(176, -2.5), (133, -3), (90, -2), dict(az=0, tilt=0, d=-86.5)])]))
+                 planes=[dict(az=176, tilt=-2.5, pad=3.0), (133, -3), (90, -2), dict(az=0, tilt=0, d=-86.5),
+                         # the plane of the two rear collar struts' faces (n.x = 750.3 mm), clear of their clamps (760.3)
+                         dict(az=180, tilt=22, d=768.0)])]))
     add("torso", "world", r_nom=0.15, **torso_ax,
         expose=[r"^handle", r"^RMD_X10.*Stator"] + TRUSS,
         sweeps=arm_sweeps, shells=sh_shells + [dict(motions=[], parts=PLATE_SHELLS)],
@@ -120,29 +124,31 @@ def regions(hw):
         sweeps=[dict(motions=["shoulderL"], bodies=[r"^world$"], feasible_only=True, spacing=0.003),
                 dict(motions=["shoulderL"], bodies=[r"^torso_RMD_X10__1_Rotor"], spacing=0.002, fill=True, clearance=0.005),
                 dict(motions=["shoulderL"], bodies=[r"^LH_RMD_X8_Pro_MIR8_MIR1__3"], spacing=0.002)],
-        form=dict(k=0.003, blocks=[dict(planes=[(90, 0), (0, 0), (180, 0), (-90, 0), (45, 0), (135, 0), (0, 86), (90, 45), (0, 45),
+        form=dict(k=0.008, blocks=[dict(planes=[(90, 0), (0, 0), (180, 0), (-90, 0), (45, 0), (135, 0), (0, 86), (90, 45), (0, 45),
                                                (180, 45), (45, 50), (135, 50), (0, -42), (180, -42)])]))
-    # upper arm, forearm cuff, gauntlet: eight-sided sleeves round the motor stacks (and the servo forearm), open inboard
-    octa = [(a, 0) for a in (0, 45, 90, 135, 180, -135, -90, -45)]
+    # upper arm, forearm, gauntlet: twelve-sided sleeves round the motor stacks (and the servo forearm) with a broad
+    # blend between the flats, so they read as rounded limbs, not square tubes
+    octa = [(a, 0) for a in range(-150, 181, 30)]
+    ARM_K = 0.008
     add("upper_arm", "LH_RMD_X8_Pro_MIR8_MIR1__3__1", p0=(-0.037, 0.169, 1.30), p1=(-0.037, 0.169, 1.53), ref=(0, 1, 0),
         theta=(-180, 180), r_nom=0.06, r_far=0.22, clearance=0.0025, fit=TIDY,
         sweeps=[dict(motions=["elbowL"], bodies=[r"^LH_bicep", r"^LH_elbow_rear_hanger", r"^LH_6mm_bearing__9"]),
                 dict(motions=["elbowL"], bodies=[r"^LH_6mm_bearing__4", r"^LH_shoulder_ex"]),
                 dict(motions=["shoulderL"], bodies=[r"^LH_RMD_X8_Pro_MIR8_MIR1__1"], spacing=0.002)],
-        shells=[dict(motions=["shoulderL"], parts=[r"^SH-L", r"^(CH|BK|FL|RL)-L", r"^(AB|LB)$"])],
-        form=dict(k=0.003, blocks=[dict(planes=octa)]))
+        shells=[dict(motions=["shoulderL"], parts=[r"^SH-L", r"^(CH|BK|BU|FL|RL)-L", r"^(AB|LB)$"])],
+        form=dict(k=ARM_K, blocks=[dict(planes=octa)]))
     add("forearm", "LH_6mm_bearing__4__1", p0=(-0.035, 0.169, 1.20), p1=(-0.035, 0.169, 1.33), ref=(0, 1, 0),
         theta=(-180, 180), r_nom=0.06, r_far=0.22, clearance=0.0025, fit=TIDY,
         sweeps=[dict(motions=["elbowL"], bodies=[r"^LH_RMD_X8_Pro_MIR8_MIR1__3"]),
                 dict(motions=["elbowL"], bodies=[r"^LH_bicep", r"^LH_elbow", r"^LH_6mm_bearing__9"]),
                 dict(motions=["wristL"], bodies=[r"^LH_shoulder_ex"])],
         shells=[dict(motions=["elbowL"], parts=[r"^U[AI]-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
-        form=dict(k=0.003, blocks=[dict(planes=octa)]))
+        form=dict(k=ARM_K, blocks=[dict(planes=octa)]))
     add("gauntlet", "LH_shoulder_ex_al_interface_1", p0=(-0.035, 0.169, 1.04), p1=(-0.035, 0.169, 1.22), ref=(0, 1, 0),
         theta=(-180, 180), r_nom=0.05, r_far=0.20, clearance=0.0025, fit=TIDY,
         sweeps=[dict(motions=["wristL"], bodies=[r"^LH_6mm_bearing__4"])],
         shells=[dict(motions=["wristL"], parts=[r"^F[AI]-L"]), dict(motions=["shoulderL"], parts=[r"^(FL|RL)-L", r"^(AB|LB)$", r"^P[FB]"])],
-        form=dict(k=0.003, blocks=[dict(planes=octa)]))
+        form=dict(k=ARM_K, blocks=[dict(planes=octa)]))
 
     # ------------------------------------------------------------------ thigh
     # The thigh is two bars that scissor when the knee bends (front A-frame, rear knee crank).  Both shells are cut

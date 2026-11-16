@@ -52,7 +52,7 @@ hw_g = n_m * (MAG_G + DISC_G) + n_t * TNUT_G + n_s * 0.5
 out = [f"# CARAPACE {VERSION} parts list\n"]
 if cov:
     out.append(f"- Coverage: **{cov['body_excl_head_hands'] * 100:.0f} %** of the visible body with head and servo forearms left out "
-               f"(the figure comparable with Mk.4's 57 %, Mk.3's 66 %, Mk.2's 78 % and Mk.1's 37 %); **{cov.get('body_with_servo_forearms', 0) * 100:.0f} %** with the "
+               f"(the figure comparable with Mk.6's 56 %, Mk.5's 53 %, Mk.4's 57 %, Mk.3's 66 %, Mk.2's 78 % and Mk.1's 37 %); **{cov.get('body_with_servo_forearms', 0) * 100:.0f} %** with the "
                f"servo forearms counted, which this set now covers. Ray casting from 36 outside viewpoints (`tools/coverage.py`). Per zone: "
                + ", ".join(f"{z} {cov[z]['coverage'] * 100:.0f} %" for z in ("torso", "pelvis", "arm", "hand", "hip", "thigh", "shin", "foot")) + ".")
 out.append(f"- Shells: **{len(man)}**, total **{tot_mass:.0f} g** in {list(man.values())[0]['material']} at 1.0 mm skin "

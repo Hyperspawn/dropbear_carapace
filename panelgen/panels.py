@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.6 body shell: the shells, as tiles of each region's faceted master surface.
+"""DROPBEAR / CARAPACE Mk.7 body shell: the shells, as tiles of each region's faceted master surface.
 
 Outlines are polygons in region coordinates: (theta in degrees, v in millimetres along the region axis).  Seams run
 along facet edges wherever they can.  Tiles of one region share their edges exactly; the builder pulls each back by
@@ -49,7 +49,8 @@ def specs():
 
     # ================================================================ TORSO
     # theta: 0 = front, +90 = robot left, 180 = back.  v: height above z = 1.27 m in mm.  Everything stops at the rim
-    # (z = 1.592 m); the chest plates carry on up to the collar struts (the carry handle comes off the robot).
+    # (z = 1.592 m); the chest plates and the upper back plates carry on over the collar struts (the carry handle
+    # comes off the robot).
     rim = 322.0
     # --- region "plate": the breastplate on the front truss, the back plate on the rear truss.
     # Edges run 15 mm outside the centre line of the strut underneath, so every strut sits wholly under one plate and
@@ -60,15 +61,18 @@ def specs():
     el_f = (219.0 - 26.0 + 19.8 / 0.19) / (1.7 + 1 / 0.19)   # where the two meet (the elbow of the truss)
     side_f = 57.0                                            # rear edge of the plate's side face
     add(id="CH-*", name="Chest plate", region="plate", mirror=True, tone="A",
-        # top: a V neckline 13 mm under the collar struts, notched round the sternum bracket, level under the shoulder brackets
-        outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (side_f, vee_f(side_f)), (side_f, 362), (48, 366), (40, 376), (21, 346), (0, 303)]),
+        # top: one straight V along the upper edge of the collar struts, from the sternum out to the top of the shoulder bracket
+        outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (side_f, vee_f(side_f)), (side_f, 353 + 1.52 * side_f), (0, 353)]),
         grooves=lines([(4, lam_f(4) + 24), (36, lam_f(36) + 24)]))
     add(id="AB", name="Sternum blade", region="plate", mirror=False, tone="A",
         outline=Polygon([(0, lam_f(0)), (el_f, lam_f(el_f)), (19.8, 26), (-19.8, 26), (-el_f, lam_f(el_f))]),
         grooves=lines([(0, 200), (0, 42)]))
     # Back: the same idea on the rear truss, round the instrument recess.
     add(id="BK-*", name="Back plate", region="plate", mirror=True, tone="A",
-        outline=Polygon([(146, 155), (152, 155), (152, 265), (180, 265), (180, 305), (167, rim), (127, rim), (127, 250), (138.5, 215)]))
+        outline=Polygon([(146, 155), (152, 155), (152, 265), (180, 265), (180, rim), (127, rim), (127, 250), (138.5, 215)]))
+    # upper back: over the rear yoke to the upper edge of the rear collar struts (the same V as the chest)
+    add(id="BU-*", name="Upper back plate", region="plate", mirror=True, tone="A",
+        outline=Polygon([(180, rim), (180, 410), (139, 471), (139, rim)]))
     add(id="LB", name="Lumbar blade", region="plate", mirror=False, tone="A",
         outline=Polygon([(146, 155), (161.5, 26), (198.5, 26), (214, 155)]),
         grooves=lines([(180, 138), (180, 42)]))

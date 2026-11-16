@@ -3,7 +3,8 @@
 usage: python tools/snapshot.py <tag> [--force]        e.g.  python tools/snapshot.py mk4
 
 Copies to versions/<tag>/: the generator (panelgen/, tools/), README.md, VERSIONS.md, the reports of the current build
-(out/PARTS.md, MOUNTS.md, manifest.json, coverage.json, clearance.json) and the renders (out/renders/<colourway>/).
+(out/PARTS.md, MOUNTS.md, manifest.json, coverage.json, clearance.json), the renders (out/renders/<colourway>/) and the
+Blender scene of the robot wearing the set (out/scene/Dropbear_Carapace_*.blend, about 0.5 GB; --no-scene skips it).
 STLs and assembly meshes are not copied (about 1 GB per set): they come back by running the frozen generator.
 Take the snapshot BEFORE starting on the next version; never edit a folder under versions/ afterwards.
 """
@@ -36,7 +37,13 @@ def main():
         if os.path.isdir(d) and not os.path.basename(d).startswith("_"):
             shutil.copytree(d, os.path.join(dst, "renders", os.path.basename(d)))
             n += len(os.listdir(d))
-    print(f"froze {args[0]} -> {dst} ({n} renders)")
+    ns = 0
+    if "--no-scene" not in sys.argv:
+        for f in sorted(glob.glob(os.path.join(ROOT, "out", "scene", "Dropbear_Carapace_*.blend"))):
+            os.makedirs(os.path.join(dst, "scene"), exist_ok=True)
+            shutil.copy2(f, os.path.join(dst, "scene", os.path.basename(f)))
+            ns += 1
+    print(f"froze {args[0]} -> {dst} ({n} renders, {ns} scene)")
 
 
 if __name__ == "__main__":

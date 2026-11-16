@@ -177,6 +177,14 @@ for v in SPEC["views"]:
             break
         time.sleep(8)
     scene.render.filepath = os.path.join(OUT, v["name"] + ".png")
+    # an image viewer holding the previous file open makes the save fail: clear the old file first, wait if it is held
+    for _ in range(6):
+        try:
+            if os.path.exists(scene.render.filepath):
+                os.remove(scene.render.filepath)
+            break
+        except OSError:
+            time.sleep(5)
     bpy.ops.render.render(write_still=True)
     print("RENDERED", v["name"], flush=True)
     time.sleep(SPEC.get("rest_s", 20))

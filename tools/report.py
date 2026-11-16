@@ -2,9 +2,11 @@
 magnet nut goes on the frame) from the manifest and the audits."""
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
-import os, json
+import os, sys, json
 
 ROOT = r"H:\dropbear\dropbear_panels"
+sys.path.insert(0, ROOT)
+from panelgen import VERSION
 man = json.load(open(os.path.join(ROOT, "out", "manifest.json")))["parts"]
 
 
@@ -47,10 +49,10 @@ for name in sorted(man):
 
 n_m = n_t + n_s
 hw_g = n_m * (MAG_G + DISC_G) + n_t * TNUT_G + n_s * 0.5
-out = ["# CARAPACE Mk.3 parts list\n"]
+out = [f"# CARAPACE {VERSION} parts list\n"]
 if cov:
     out.append(f"- Coverage: **{cov['body_excl_head_hands'] * 100:.0f} %** of the visible body with head and servo forearms left out "
-               f"(the figure comparable with Mk.2's 78 % and Mk.1's 37 %); **{cov.get('body_with_servo_forearms', 0) * 100:.0f} %** with the "
+               f"(the figure comparable with Mk.3's 66 %, Mk.2's 78 % and Mk.1's 37 %); **{cov.get('body_with_servo_forearms', 0) * 100:.0f} %** with the "
                f"servo forearms counted, which this set now covers. Ray casting from 36 outside viewpoints (`tools/coverage.py`). Per zone: "
                + ", ".join(f"{z} {cov[z]['coverage'] * 100:.0f} %" for z in ("torso", "pelvis", "arm", "hand", "hip", "thigh", "shin", "foot")) + ".")
 out.append(f"- Shells: **{len(man)}**, total **{tot_mass:.0f} g** in {list(man.values())[0]['material']} at 1.0 mm skin "
@@ -73,7 +75,7 @@ out.append("| ID | Part | Tone | Mass g | Size mm | Fits 256 bed | T-slot mounts
 out.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
 out += rows
 open(os.path.join(ROOT, "out", "PARTS.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
-mo = ["# CARAPACE Mk.3 mount map\n",
+mo = [f"# CARAPACE {VERSION} mount map\n",
       "Left-side and centre shells are listed with the strut names of the CAD; a right-side shell (-R) uses the mirrored strut.",
       "Positions are measured along the slot from the end of the strut; they only need to be within a few millimetres, because",
       "the magnet nut slides in the slot: put the shell on, let each magnet find its cup, then tighten the screw.\n",

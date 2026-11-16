@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.3 body shell: region definitions (left side + centreline). World rest coordinates, metres.
+"""DROPBEAR / CARAPACE Mk.4 body shell: region definitions (left side + centreline). World rest coordinates, metres.
 
 Robot faces +X, left is +Y, up +Z.  Sagittal plane y = -0.0697.
 
@@ -26,7 +26,7 @@ ARM_L = [r"^LH_RMD_X8"]
 ARM_R = [r"^RH_RMD_X8"]
 LEG_L = [r"^PG_RMD_X10_V3Rotor", r"^LL_RMD_X10_S2_MIR4__3_Stator", r"^LL_bearingstrap", r"^LL_RMD_X10_S2_MIR4Rotor"]
 LEG_R = [r"^PG_RMD_X10_V3__1", r"^RL_RMD_X10_S2_MIR4__3_Stator", r"^RL_bearingstrap", r"^RL_RMD_X10_S2_MIR4Rotor"]
-TORSO_SHELLS = [r"^(CH[UL]|FL|BK[UL])"]
+TORSO_SHELLS = [r"^(CH|AB|FL|BK|LB)-"]
 ARM_SHELLS_L = dict(motions=["shoulderL"], parts=[r"^(UA|FA|GA)-L"])
 
 # the arm hanging at the side swings past the hip: leg shells stay under the hand and forearm
@@ -48,13 +48,15 @@ def regions(hw):
         R[name] = Region(hw, name, body, **kw)
 
     # ------------------------------------------------------------------ torso
-    # One convex block round the frame: a shallow keel down the front spine, sides that lean in from the shoulder
-    # motors to the waist, a deck that slopes up to the back with the shoulder rails, chamfered all round.  The carry
-    # handle stands proud, the rear meter / buttons / kill switch sit in a window, the neck comes up through the deck.
-    add("torso", "world", p0=(0.005, YC, 1.27), p1=(0.005, YC, 1.56), ref=(1, 0, 0), theta=(-180, 180), r_nom=0.17, r_far=0.40,
-        cell=0.002, cap=dict(R=0.20, phi=84), symmetric=True, clearance=0.003, fit=TIDY,
-        expose=[r"^handle"],
-        window=[r"^voltage_meter", r"^battery_monitor_holder", r"^button_holder", r"^killswitch"], window_margin=0.008,
+    # A cuirass, not a box: one convex block round the battery core and the front / rear V frames only, open at the
+    # top.  It stops under the handle and the collar struts (z = 1.596), so the shoulder yoke, the shoulder motors and
+    # the neck stay in the open above it.  A shallow keel down the front spine, sides 4 deg off vertical, and bevels
+    # that tuck the lower corners in to the waist where the frame narrows.  The rear meter / buttons / kill switch
+    # sit in a window.
+    add("torso", "world", p0=(0.005, YC, 1.27), p1=(0.005, YC, 1.625), ref=(1, 0, 0), theta=(-180, 180), r_nom=0.17, r_far=0.40,
+        cell=0.002, symmetric=True, clearance=0.003, fit=TIDY,
+        expose=[r"^handle", r"^RMD_X10.*Stator"],
+        window=[r"^voltage_meter", r"^battery_monitor_holder", r"^button_holder", r"^killswitch"], window_margin=0.003, window_depth=0.020,
         sweeps=[dict(motions=["shoulderL"], bodies=ARM_L, feasible_only=True, spacing=0.0025),
                 dict(motions=["shoulderR"], bodies=ARM_R, feasible_only=True, spacing=0.0025),
                 dict(motions=["shoulderL", "shoulderR"], bodies=[r"^torso_RMD_X10__1_Rotor", r"^torso_RMD_X10Rotot"], spacing=0.002, fill=True),
@@ -66,9 +68,8 @@ def regions(hw):
                 dict(motions=["hipL"], bodies=[r"^PG_RMD_X10_S2_MIR4__2"] + LEG_L, spacing=0.003),
                 dict(motions=["hipR"], bodies=[r"^PG_RMD_X10_S2_MIR4__1"] + LEG_R, spacing=0.003)],
         shells=[dict(motions=["shoulderL"], parts=[r"^SH-L"]), dict(motions=["shoulderR"], parts=[r"^SH-R"])],
-        form=dict(k=0.003, blocks=[dict(mirror=True, box=dict(z=(1.292, 2.0)),
-                                        planes=[(12, -5), (50, -4), (90, -7), (130, -4), (168, -5),
-                                                (0, 75), (0, 38), (90, 42), (180, 50), (48, 40), (132, 46)])]))
+        form=dict(k=0.003, blocks=[dict(mirror=True, box=dict(z=(1.292, 1.596)),
+                                        planes=[(9, -3.5), (45, -6), (40, -30), (90, -4), (135, -4), (140, -22), (171, -2.5)])]))
 
     # ------------------------------------------------------------------ pelvis
     # Two plates on the pelvis frame: a front plate over the hip bearings and a flat plate over the two rear hip
@@ -102,19 +103,19 @@ def regions(hw):
         sweeps=[dict(motions=["elbowL"], bodies=[r"^LH_bicep", r"^LH_elbow_rear_hanger", r"^LH_6mm_bearing__9"]),
                 dict(motions=["elbowL"], bodies=[r"^LH_6mm_bearing__4", r"^LH_shoulder_ex"]),
                 dict(motions=["shoulderL"], bodies=[r"^LH_RMD_X8_Pro_MIR8_MIR1__1"], spacing=0.002)],
-        shells=[dict(motions=["shoulderL"], parts=[r"^SH-L", r"^(CH[UL]|FL|BK[UL])-L"])],
+        shells=[dict(motions=["shoulderL"], parts=[r"^SH-L", r"^(CH|AB|FL|BK|LB)-L"])],
         form=dict(k=0.003, blocks=[dict(planes=octa)]))
     add("forearm", "LH_6mm_bearing__4__1", p0=(-0.035, 0.169, 1.20), p1=(-0.035, 0.169, 1.33), ref=(0, 1, 0),
         theta=(-180, 180), r_nom=0.06, r_far=0.22, clearance=0.0025, fit=TIDY,
         sweeps=[dict(motions=["elbowL"], bodies=[r"^LH_RMD_X8_Pro_MIR8_MIR1__3"]),
                 dict(motions=["elbowL"], bodies=[r"^LH_bicep", r"^LH_elbow", r"^LH_6mm_bearing__9"]),
                 dict(motions=["wristL"], bodies=[r"^LH_shoulder_ex"])],
-        shells=[dict(motions=["elbowL"], parts=[r"^UA-L"]), dict(motions=["shoulderL"], parts=[r"^(CHL|FL|BKL)-L", r"^P[FB]"])],
+        shells=[dict(motions=["elbowL"], parts=[r"^UA-L"]), dict(motions=["shoulderL"], parts=[r"^(AB|FL|LB)-L", r"^P[FB]"])],
         form=dict(k=0.003, blocks=[dict(planes=octa)]))
     add("gauntlet", "LH_shoulder_ex_al_interface_1", p0=(-0.035, 0.169, 1.04), p1=(-0.035, 0.169, 1.22), ref=(0, 1, 0),
         theta=(-180, 180), r_nom=0.05, r_far=0.20, clearance=0.0025, fit=TIDY,
         sweeps=[dict(motions=["wristL"], bodies=[r"^LH_6mm_bearing__4"])],
-        shells=[dict(motions=["wristL"], parts=[r"^FA-L"]), dict(motions=["shoulderL"], parts=[r"^(CHL|FL|BKL)-L", r"^P[FB]"])],
+        shells=[dict(motions=["wristL"], parts=[r"^FA-L"]), dict(motions=["shoulderL"], parts=[r"^(AB|FL|LB)-L", r"^P[FB]"])],
         form=dict(k=0.003, blocks=[dict(planes=octa)]))
 
     # ------------------------------------------------------------------ thigh

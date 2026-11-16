@@ -1,4 +1,4 @@
-"""DROPBEAR / CARAPACE Mk.3 body shell: the shells, as tiles of each region's faceted master surface.
+"""DROPBEAR / CARAPACE Mk.4 body shell: the shells, as tiles of each region's faceted master surface.
 
 Outlines are polygons in region coordinates: (theta in degrees, v in millimetres along the region axis).  Seams run
 along facet edges wherever they can.  Tiles of one region share their edges exactly; the builder pulls each back by
@@ -48,33 +48,31 @@ def specs():
         S.append(kw)
 
     # ================================================================ TORSO
-    # theta: 0 = front, +90 = robot left, 180 = back.  v: 0 at z = 1.27 m, 290 at the shoulder line (z = 1.56 m), then
-    # up over the top chamfers onto the deck (502 = the collar opening round the neck).
+    # theta: 0 = front, +90 = robot left, 180 = back.  v: height above z = 1.27 m in mm.  The cuirass stops at the rim
+    # (z = 1.592 m), under the handle and the collar struts: the shoulder yoke and the neck stay open above it.
     hem = [(0, 26), (51, 31), (128, 31), (180, 26)]            # waist
-    row = [(0, 235), (56, 248), (124, 252), (180, 246)]        # lower | upper shells
-    col = 502.0                                                # collar
-    s_f = [(51, 0), (56, 248)]                                 # seam along the front chamfer edge
-    s_r = [(128, 0), (124, 252)]                               # seam along the rear chamfer edge
-
-    def th_at(sm, v):
-        return seam(sm, v, v)[0][0]
-
-    f0, f1 = th_at(s_f, 31), th_at(s_f, 248)
-    r0, r1 = th_at(s_r, 31), th_at(s_r, 252)
-    add(id="CHU-*", name="Chest shell (wraps over the shoulder line to the collar)", region="torso", mirror=True, tone="A",
-        outline=Polygon(cut_line(row, 0, 90) + [(90, col), (0, col)]),
-        grooves=lines([(4, 280), (30, 298), (50, 348)]))
-    add(id="CHL-*", name="Abdomen shell", region="torso", mirror=True, tone="A",
-        outline=Polygon(cut_line(hem, 0, f0) + [(f1, 248)] + cut_line(row, 0, f1)[::-1][1:]))
-    add(id="FL-*", name="Flank shell", region="torso", mirror=True, tone="B",
-        outline=Polygon([(f0, 31), (r0, 31), (r1, 252), (f1, 248)]),
+    rim = 322.0
+    s_f, s_r = 52.5, 120.0                                     # seams on the front and rear corner edges
+    arch_f = [(0, 200), (s_f, 140)]                            # chest | abdomen: an arch that peaks on the sternum
+    arch_r = [(s_r, 128), (180, 147)]                          # back | lumbar, passing under the instrument recess
+    # the rim is notched where the frame comes up through it: on the sternum, on the corner struts, on the spine
+    arm = [(77, rim), (79, 306), (85, 289), (91, 280), (108, 280), (114.5, 289), (121, 303), (129, rim)]   # armhole
+    arm_f = [p for p in arm if p[0] < s_r] + [(s_r, 301)]
+    arm_r = [(s_r, 301)] + [p for p in arm if p[0] > s_r]
+    add(id="CH-*", name="Chest plate", region="torso", mirror=True, tone="A",
+        outline=Polygon(arch_f + [(s_f, 304), (43, rim), (13, rim), (0, 303)]),
+        grooves=lines([(6, 214), (47, 167)]))
+    add(id="AB-*", name="Abdomen plate", region="torso", mirror=True, tone="B",
+        outline=Polygon(cut_line(hem, 0, s_f) + arch_f[::-1]))
+    add(id="FL-*", name="Flank shell (scooped under the shoulder motor)", region="torso", mirror=True, tone="B",
+        outline=Polygon(cut_line(hem, s_f, s_r) + arm_f[::-1] + [(62, rim), (s_f, 304)]),
         slots=vents(76, 104, 130, 5, 13, slant=7))
-    add(id="BKU-*", name="Back shell, upper (wraps over the shoulder line to the collar)", region="torso", mirror=True, tone="A",
-        outline=Polygon(cut_line(row, 90, 180) + [(180, col), (90, col)]),
-        raceway=L((163, 280), (163, 375)), slots=vents(134, 152, 310, 4, 13, slant=-5))
-    add(id="BKL-*", name="Back shell, lower", region="torso", mirror=True, tone="A",
-        outline=Polygon([(r0, 31)] + cut_line(hem, r0, 180)[1:] + cut_line(row, r1, 180)[::-1]),
-        raceway=L((163, 40), (163, 150)))
+    add(id="BK-*", name="Back plate (wraps the instrument recess)", region="torso", mirror=True, tone="A",
+        outline=Polygon(cut_line(arch_r, s_r, 150) + [(150, 265), (180, 265), (180, 305), (167, rim)] + arm_r[::-1]),
+        raceway=L((173, 272), (173, 300)), slots=vents(124, 138, 190, 4, 13, slant=-5))
+    add(id="LB-*", name="Lumbar plate", region="torso", mirror=True, tone="B",
+        outline=Polygon(cut_line(hem, s_r, 180) + arch_r[::-1]),
+        raceway=L((163, 40), (163, 132)))
 
     # ================================================================ BELT (pelvis)
     # theta as the torso.  v: 0 at z = 1.125 m .. 185 at z = 1.31 m.

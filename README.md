@@ -1,4 +1,4 @@
-# DROPBEAR / CARAPACE Mk.3
+# DROPBEAR / CARAPACE Mk.4
 
 A body shell for the Dropbear humanoid, designed on top of its structure: 34 magnetic, 3D-printable shells made of
 flat, taut facets that sit a few millimetres off the frame, held by magnets screwed into the T-slots of the robot's
@@ -7,36 +7,49 @@ own 20 x 20 extrusions. Every shell is generated from the robot's real geometry 
 Numbers for the current build (coverage, masses, sizes, clearances) are in [`out/PARTS.md`](out/PARTS.md); where every
 magnet goes on the frame is in [`out/MOUNTS.md`](out/MOUNTS.md).
 
-Earlier sets are retired and kept for comparison: Mk.1 (34 small blades, renders in `out/renders/_mk1_blades`) and Mk.2
-(54 inflated wrap shells on tall glued towers, generator and renders in `_mk2/` and `out/renders/_mk2_wrap`).
+The history of the set (Mk.1 to Mk.4: what each one was, its numbers, the feedback that led to the next) is in
+[`VERSIONS.md`](VERSIONS.md). Each earlier version is frozen under `versions/mk<N>/` with its generator, reports and
+renders.
 
-## What changed from Mk.2
+## What changed in Mk.4 (torso only)
+
+- **A cuirass, not a box.** The torso shell stops under the carry handle and the collar struts (z = 1.592 m), about
+  17 cm lower than in Mk.3. The shoulder yoke, the shoulder motors and the neck are left open above it.
+- **Tight to the core.** It encloses the battery core and the front and rear V frames only: sides 4 degrees off
+  vertical, a shallow keel down the front, lower corners bevelled in to the waist where the frame narrows.
+- **Two tones.** White chest and back plates over a dark abdomen, flanks and lumbar; the chest / abdomen seam is an arch
+  that peaks on the sternum.
+- **A rim that follows the frame.** It is notched on the sternum, at the corner struts and on the spine, and scooped
+  under the shoulder motors.
+- Arms, legs and belt are unchanged from Mk.3.
+
+## Design rules (since Mk.3)
 
 - **Flat faces instead of balloons.** Each link's surface is a handful of planes, each parallel to a face of that link's
   structure (an extrusion face, a motor face) and pushed out only until it clears the hardware it encloses, with the
   edges between them blended to a small radius. No fitted free-form envelope, so no bulges: the rear of the pelvis is a
-  flat plate, the thigh is a flat front that tapers from hip to knee, the torso is a keeled wedge.
+  flat plate, the thigh is a flat front that tapers from hip to knee.
 - **Mechanism stays outside.** The ankle tie rods, the calf motor cranks and their encoders, the elbow linkage and the
   knee linkage are not wrapped. The shin is a slim keel on the extrusion with a pod round the two calf motors; the rods
   run outside it.
 - **Mounted on the structure.** Wherever a shell passes over an extrusion it is held by a magnet nut in that
   extrusion's slot (see below). Short printed saddles remain only where there is no extrusion under the shell (motor
   stacks: arm, shoulder, hip, calf, flank). The counts of each are in `out/PARTS.md`.
-- **Fewer parts.** 34 shells instead of 54, with seams on facet edges.
-- **Tight seams.** 1.2 mm shut-lines instead of 2 mm.
+- **Few parts.** 34 shells (Mk.2 had 54), with seams on facet edges.
+- **Tight seams.** 1.2 mm shut-lines.
 
 ## Parts (34 shells, 18 designs)
 
 | Zone | Shells |
 |---|---|
-| Torso (10) | `CHU` chest (wraps over the shoulder line to the collar), `CHL` abdomen, `FL` flank (dark, vented), `BKU` upper back (wraps over to the collar, vented), `BKL` lower back: each left and right |
+| Torso (10) | `CH` chest plate, `AB` abdomen plate (dark), `FL` flank (dark, vented, scooped under the shoulder motor), `BK` back plate (vented, wraps the instrument recess), `LB` lumbar plate (dark): each left and right |
 | Belt (2) | `PF` front plate, `PB` rear plate over the two rear hip motors (single centre parts, dark) |
 | Arm (8) | `SH` shoulder, `UA` upper arm, `FA` forearm cuff, `GA` gauntlet over the servo forearm (dark): each left and right |
 | Leg (14) | `HP` hip cap, `TF` thigh front and outboard, `TR` thigh rear (dark), `SFU` / `SFL` greave upper / lower, `SR` calf (dark), `FT` toe: each left and right |
 
 The left side is designed; the right side is its mirror image about the robot's sagittal plane. Every shell fits a
-256 mm cube; the print frame of each STL is already turned to the orientation with the smallest longest side (the
-shells that wrap over an edge, `CHU` and `BKU`, only fit that way). If the bed is larger, `SFU` + `SFL` can be one part.
+256 mm cube; the print frame of each STL is already turned to the orientation with the smallest longest side. If the
+bed is larger, `SFU` + `SFL` can be one part.
 
 ## MagNut mount
 
@@ -75,9 +88,10 @@ shell rides the front A-frame and the rear shell rides the knee crank, both cut 
 
 ## Wire harness
 
-Raceways (twin rails for a 9 mm bundle, a tie-down window every ~42 mm) are moulded into the inner face of the back
-shells either side of the spine (`BKU`, `BKL`) and down the outboard side of the thigh (`TF`). Shells stop short of
-every joint, leaving the service loop at the joint free.
+Raceways (twin rails for a 9 mm bundle, a tie-down window every ~42 mm) are moulded into the inner face of the lumbar
+and back plates either side of the spine (`LB`, `BK`) and down the outboard side of the thigh (`TF`). Between `LB` and
+`BK` the harness crosses the open instrument recess on the frame. Shells stop short of every joint, leaving the
+service loop at the joint free.
 
 ## Printing
 
@@ -101,20 +115,24 @@ tools/coverage.py    how much of the visible robot is shell (36 outside viewpoin
 tools/check.py       clearance audit at rest and through joint motion
 tools/report.py      writes out/PARTS.md and out/MOUNTS.md
 tools/study.py       fast preview renders          tools/hero.py   Cycles renders (thermally throttled)
+tools/snapshot.py    freeze the current set as versions/mk<N>/ (see VERSIONS.md)
 out/print/           STLs to print                 out/assembly/   meshes in robot coordinates
 out/renders/         images                        out/scene/      Blender scene
+VERSIONS.md          version history               versions/       frozen earlier versions
 ```
 
 Rebuild: `.venv\Scripts\python tools\build.py`, then `tools\coverage.py`, `tools\check.py`, `tools\report.py`,
 `tools\make_lod.py`, `tools\hero.py bone`. A subset rebuild also needs the regions after it in the build order.
+Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`.
 
 ## What this is validated against, and what it is not
 
-- **Coverage is lower than Mk.2, on purpose and by measurement.** See `out/PARTS.md` for the figure. Mk.2 measured 78 %
-  by wrapping everything, including the rods and linkages; this set leaves the joints and the rod mechanisms open and
-  sits tight. What is still bare: the hips and pelvis blocks, the knee linkage, the sides of the calf motors where the
-  cranks turn, the ankle and heel, the neck. Covering more of that means shells over moving mechanism, which is where
-  the bulk in Mk.2 came from.
+- **Coverage is lower than Mk.2 and Mk.3, on purpose and by measurement.** See `out/PARTS.md` for the figure. Mk.2
+  measured 78 % by wrapping everything, including the rods and linkages; Mk.3 measured 66 % with a torso block up to
+  the collar. This set leaves the joints, the rod mechanisms and everything above the chest rim open. What is bare:
+  the shoulder yoke, the two shoulder motors and the neck, the hips and pelvis blocks, the knee linkage, the sides of
+  the calf motors where the cranks turn, the ankle and heel. Covering more of that means shells over moving mechanism
+  or a taller torso, which is where the bulk came from.
 - **Fit is to the CAD in the USD (plant 45586414), not to the physical robot.** Nothing here has been printed or
   test-fitted. Print one shell with its mounts first (`SFU` is small and sits on the shin extrusion).
 - **The installed actuators differ from the CAD** at hip pitch and knee (CEM-60 fitted, X10-S2 modelled) and the
@@ -129,8 +147,10 @@ Rebuild: `.venv\Scripts\python tools\build.py`, then `tools\coverage.py`, `tools
   moved first.
 - **Magnets.** Holding force, the glue bond of the strike discs and of the saddles are untested. A 12 x 3 mm ring
   magnet on a 1 mm disc holds much less than its catalogue pull. Add a lanyard on the leg shells for the first walks.
-- **Heat.** The torso shells enclose the electronics, with vent slots on the flanks and upper back only; no thermal
-  analysis has been done. Motors are mostly left open in this set, which is better than Mk.2 in that respect.
+- **Heat.** The torso shells surround the battery and power electronics on four sides, open at the top and at the rear
+  instrument recess, with vent slots on the flanks and back plates; no thermal analysis has been done. Motors are
+  mostly left open in this set.
+- **Open top.** Nothing covers the neck drivers and the wiring above the chest rim: dust and fingers can reach them.
 - **Mass.** The kit's weight is in `out/PARTS.md`. None of it is in the simulation plant yet, so walking policies
   trained on the bare robot have not seen it.
 - **Bed size** is assumed to be 256 x 256 x 256 mm.

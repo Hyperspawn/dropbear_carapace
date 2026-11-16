@@ -44,7 +44,7 @@ class Region:
     def __init__(self, hw, name, body, p0, p1, ref, theta, r_nom, r_far=0.35, cell=0.001, world=True,
                  expose=None, clearance=0.003, skin=0.0010, sweeps=None, fit=None, extra_core=None, ignore=None,
                  cap=None, shells=None, window=None, window_margin=0.006, symmetric=False, form=None, r_min=0.012,
-                 rigid=None):
+                 rigid=None, window_depth=None):
         """p0,p1: axis end points (world rest coords if world=True); ref: direction of theta=0; theta: (deg0,deg1).
         cap: dict(R=metres, phi=degrees) closes the p1 end.  shells: sweeps of other regions' finished shells.
         form: faceted master surface, dict(blocks=[dict(planes=[...], box=..., mirror=bool, both=bool)], k=metres).
@@ -84,6 +84,9 @@ class Region:
         self.ignore = ignore or []
         self.window = window or []            # parts that must stay visible / reachable: always an aperture
         self.window_margin = window_margin
+        # the region is unwrapped radially, so a window part that reaches deep inside throws a wide shadow on the
+        # skin: with window_depth only what lies within that depth of the skin opens the window
+        self.window_depth = window_depth
         self.symmetric = symmetric            # shells are mirrored left/right: clear the hardware of both sides
         self.clearance, self.skin = clearance, skin
         self.sweeps = sweeps or []            # hardware: dict(motions=[...], bodies=[regex], mode='cut'|'cover', wide=bool)
@@ -592,7 +595,11 @@ class Region:
         if self.void is not None:
             cut |= self.void                                                        # the form ends here
         if self.rho_window is not None:
-            cut |= self._grow(np.nan_to_num(self.rho_window, nan=-1.0) > 0.03, self.window_margin)
+            w = np.nan_to_num(self.rho_window, nan=-1.0)
+            near = w > 0.03
+            if self.window_depth is not None:
+                near &= w > self.rho_m - self.window_depth
+            cut |= self._grow(near, self.window_margin)
         self.cut_hw = cut
         # swept neighbours: anything inside the band [rho_m - skin - clr, rho_m + clr] cuts.  Neighbours that wear
         # shells of their own get a wider running gap; finished shells of other regions are avoided exactly.

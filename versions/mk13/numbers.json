@@ -1,0 +1,76 @@
+{
+ "tag": "mk13",
+ "name": "APEX",
+ "shells": 38,
+ "mass_g": 2216,
+ "mounts": 132,
+ "tslot": 47,
+ "saddles": 85,
+ "under3": [],
+ "not_watertight": [],
+ "open_area": {},
+ "lit": [
+  "CH-L",
+  "CH-R",
+  "FT-L",
+  "FT-R",
+  "SFL-L",
+  "SFL-R",
+  "SFU-L",
+  "SFU-R",
+  "SH-L",
+  "SH-R",
+  "TF-L",
+  "TF-R",
+  "UA-L",
+  "UA-R"
+ ],
+ "failed": [],
+ "build_s": 201,
+ "regions": {
+  "shoulder": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "plate": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 39
+  },
+  "torso": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 1
+  },
+  "pelvis": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 4
+  },
+  "upper_arm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "forearm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_front": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_rear": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "hip": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 26
+  },
+  "shin": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 12
+  },
+  "foot": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  }
+ }
+}

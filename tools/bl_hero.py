@@ -39,14 +39,14 @@ CW = {
                   S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.030, 0.033, 0.040), coat=dict(A=0.0)),
     # EXO: matte black lattice shells over a bronze-anodised frame, cyan light lines
     "exo": dict(A=((0.012, 0.012, 0.014), 0.50, 0.0), B=((0.010, 0.010, 0.012), 0.24, 0.0), C=((0.20, 0.85, 1.0), 0.3, 0.0),
-                S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=30.0, coat=dict(A=0.0),
+                S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=6.0, coat=dict(A=0.0),   # 30 burnt the cyan out to white
                 hw={"HW | aluminium": ((0.50, 0.24, 0.08), 0.30, 1.0), "HW | steel": ((0.20, 0.20, 0.21), 0.30, 1.0),
                     "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.020, 0.020, 0.022), 0.34, 0.9),
                     "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.50, 0.24, 0.08), 0.32, 1.0),
                     "HW | hand accent": ((0.20, 0.85, 1.0), 0.4, 0.0)}),
     # APEX: piano-black body shells under clear coat, satin titanium keel and cuffs, one ember light line
     "apex": dict(A=((0.006, 0.006, 0.007), 0.10, 0.0), B=((0.36, 0.35, 0.34), 0.27, 1.0), C=((1.0, 0.20, 0.03), 0.3, 0.0),
-                 S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=28.0, coat=dict(A=1.0),
+                 S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=7.0, coat=dict(A=1.0),    # low enough to stay red
                  hw={"HW | aluminium": ((0.020, 0.021, 0.024), 0.36, 1.0), "HW | steel": ((0.22, 0.225, 0.235), 0.28, 1.0),
                      "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.010, 0.010, 0.012), 0.36, 0.85),
                      "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.36, 0.35, 0.34), 0.28, 1.0),

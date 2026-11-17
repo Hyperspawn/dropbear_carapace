@@ -1,0 +1,338 @@
+{
+ "SH-L": {
+  "static_mm": 3.1,
+  "static_vs": "hw:LH_RMD_X8_Pro_MIR8_MIR1__1__1",
+  "dynamic_mm": 6.3,
+  "dynamic_vs": "hw:torso_RMD_X10__1_Rotor_1",
+  "dynamic_motion": "shoulderL",
+  "dynamic_pose": 159
+ },
+ "SH-R": {
+  "static_mm": 3.0,
+  "static_vs": "hw:RH_RMD_X8_Pro_MIR8_MIR1__1__1",
+  "dynamic_mm": 6.3,
+  "dynamic_vs": "hw:torso_RMD_X10Rotot_1",
+  "dynamic_motion": "shoulderR",
+  "dynamic_pose": 159
+ },
+ "CH-L": {
+  "static_mm": 3.8,
+  "static_vs": "hw:world",
+  "dynamic_mm": 10.7,
+  "dynamic_vs": "hw:LH_shoulder_ex_al_interface_1",
+  "dynamic_motion": "elbowL",
+  "dynamic_pose": 11
+ },
+ "CH-R": {
+  "static_mm": 3.8,
+  "static_vs": "hw:world",
+  "dynamic_mm": 0.4,
+  "dynamic_vs": "hw:RH_shoulder_ex_al_interface_1",
+  "dynamic_motion": "elbowR",
+  "dynamic_pose": 10
+ },
+ "AB": {
+  "static_mm": 5.1,
+  "static_vs": "hw:world",
+  "dynamic_mm": 10.7,
+  "dynamic_vs": "hw:RH_shoulder_ex_al_interface_1",
+  "dynamic_motion": "elbowR",
+  "dynamic_pose": 9
+ },
+ "BK-L": {
+  "static_mm": 3.4,
+  "static_vs": "hw:world",
+  "dynamic_mm": 23.7,
+  "dynamic_vs": "panel:SH-L",
+  "dynamic_motion": "shoulderL",
+  "dynamic_pose": 280
+ },
+ "BK-R": {
+  "static_mm": 3.4,
+  "static_vs": "hw:world",
+  "dynamic_mm": 24.3,
+  "dynamic_vs": "panel:SH-R",
+  "dynamic_motion": "shoulderR",
+  "dynamic_pose": 284
+ },
+ "BU-L": {
+  "static_mm": 2.1,
+  "static_vs": "hw:world"
+ },
+ "BU-R": {
+  "static_mm": 2.1,
+  "static_vs": "hw:world"
+ },
+ "LB": {
+  "static_mm": 5.1,
+  "static_vs": "hw:world"
+ },
+ "FL-L": {
+  "static_mm": 4.8,
+  "static_vs": "hw:world",
+  "dynamic_mm": 28.5,
+  "dynamic_vs": "hw:LH_shoulder_ex_al_interface_1",
+  "dynamic_motion": "elbowL",
+  "dynamic_pose": 12
+ },
+ "FL-R": {
+  "static_mm": 4.9,
+  "static_vs": "hw:world"
+ },
+ "RL-L": {
+  "static_mm": 4.5,
+  "static_vs": "hw:world",
+  "dynamic_mm": 22.8,
+  "dynamic_vs": "panel:SH-L",
+  "dynamic_motion": "shoulderL",
+  "dynamic_pose": 350
+ },
+ "RL-R": {
+  "static_mm": 5.2,
+  "static_vs": "hw:world",
+  "dynamic_mm": 23.8,
+  "dynamic_vs": "panel:SH-R",
+  "dynamic_motion": "shoulderR",
+  "dynamic_pose": 354
+ },
+ "PF": {
+  "static_mm": 2.5,
+  "static_vs": "hw:world",
+  "dynamic_mm": 22.4,
+  "dynamic_vs": "hw:LL_bearingstrap_inner_thigh_1",
+  "dynamic_motion": "hipL",
+  "dynamic_pose": 117
+ },
+ "PB": {
+  "static_mm": 2.0,
+  "static_vs": "hw:world",
+  "dynamic_mm": 7.1,
+  "dynamic_vs": "hw:PG_RMD_X10_S2_MIR4__1_Rotor_1",
+  "dynamic_motion": "hipR",
+  "dynamic_pose": 261
+ },
+ "UA-L": {
+  "static_mm": 2.7,
+  "static_vs": "hw:LH_RMD_X8_Pro_MIR8_MIR1__3__1",
+  "dynamic_mm": 5.7,
+  "dynamic_vs": "panel:FA-L",
+  "dynamic_motion": "elbowL",
+  "dynamic_pose": 3
+ },
+ "UA-R": {
+  "static_mm": 2.7,
+  "static_vs": "hw:RH_RMD_X8_Pro_MIR8_MIR1__3__1",
+  "dynamic_mm": 5.0,
+  "dynamic_vs": "panel:FA-R",
+  "dynamic_motion": "elbowR",
+  "dynamic_pose": 3
+ },
+ "UI-L": {
+  "static_mm": 2.6,
+  "static_vs": "hw:LH_RMD_X8_Pro_MIR8_MIR1__3__1",
+  "dynamic_mm": 5.8,
+  "dynamic_vs": "panel:FI-L",
+  "dynamic_motion": "elbowL",
+  "dynamic_pose": 4
+ },
+ "UI-R": {
+  "static_mm": 2.6,
+  "static_vs": "hw:RH_RMD_X8_Pro_MIR8_MIR1__3__1",
+  "dynamic_mm": 5.2,
+  "dynamic_vs": "panel:FI-R",
+  "dynamic_motion": "elbowR",
+  "dynamic_pose": 4
+ },
+ "FA-L": {
+  "static_mm": 2.5,
+  "static_vs": "hw:LH_6mm_bearing__4__1",
+  "dynamic_mm": 5.7,
+  "dynamic_vs": "panel:UA-L",
+  "dynamic_motion": "elbowL",
+  "dynamic_pose": 3
+ },
+ "FA-R": {
+  "static_mm": 2.5,
+  "static_vs": "hw:RH_6mm_bearing__4__1",
+  "dynamic_mm": 5.0,
+  "dynamic_vs": "panel:UA-R",
+  "dynamic_motion": "elbowR",
+  "dynamic_pose": 3
+ },
+ "FI-L": {
+  "static_mm": 2.3,
+  "static_vs": "hw:LH_6mm_bearing__4__1",
+  "cross_mm": 26.9,
+  "cross_vs": "hw:PG_RMD_X10_S2_MIR4__2_Rotor_1",
+  "cross_motion": "hipL",
+  "cross_pose": 162,
+  "dynamic_mm": 5.8,
+  "dynamic_vs": "panel:UI-L",
+  "dynamic_motion": "elbowL",
+  "dynamic_pose": 4
+ },
+ "FI-R": {
+  "static_mm": 2.3,
+  "static_vs": "hw:RH_6mm_bearing__4__1",
+  "cross_mm": 28.7,
+  "cross_vs": "hw:PG_RMD_X10_S2_MIR4__1_Rotor_1",
+  "cross_motion": "hipR",
+  "cross_pose": 90,
+  "dynamic_mm": 5.2,
+  "dynamic_vs": "panel:UI-R",
+  "dynamic_motion": "elbowR",
+  "dynamic_pose": 4
+ },
+ "TF-L": {
+  "static_mm": 4.3,
+  "static_vs": "hw:LL_bearingstrap_1",
+  "dynamic_mm": 5.8,
+  "dynamic_vs": "hw:LL_RMD_X10_S2_MIR4Rotor_1",
+  "dynamic_motion": "kneeL",
+  "dynamic_pose": 1,
+  "cross_mm": 1.1,
+  "cross_vs": "panel:TF-R",
+  "cross_motion": "hipL",
+  "cross_pose": 79
+ },
+ "TF-R": {
+  "static_mm": 3.8,
+  "static_vs": "hw:RL_bearingstrap_inner_thigh_1",
+  "cross_mm": 0.1,
+  "cross_vs": "hw:RH_shoulder_ex_al_interface_1",
+  "cross_motion": "hipR",
+  "cross_pose": 86,
+  "dynamic_mm": 5.7,
+  "dynamic_vs": "hw:RL_RMD_X10_S2_MIR4Rotor_1",
+  "dynamic_motion": "kneeR",
+  "dynamic_pose": 4
+ },
+ "TR-L": {
+  "static_mm": 3.0,
+  "static_vs": "hw:LL_RMD_X10_S2_MIR4Rotor_1",
+  "dynamic_mm": 6.7,
+  "dynamic_vs": "hw:LL_RMD_X10_S2_MIR4__3_Stator_1",
+  "dynamic_motion": "kneeL",
+  "dynamic_pose": 2,
+  "cross_mm": 8.9,
+  "cross_vs": "hw:RL_RMD_X10_S2_MIR4__3_Stator_1",
+  "cross_motion": "hipL",
+  "cross_pose": 52
+ },
+ "TR-R": {
+  "static_mm": 3.0,
+  "static_vs": "hw:RL_RMD_X10_S2_MIR4Rotor_1",
+  "cross_mm": 8.8,
+  "cross_vs": "hw:LL_RMD_X10_S2_MIR4__3_Stator_1",
+  "cross_motion": "hipR",
+  "cross_pose": 223,
+  "dynamic_mm": 6.4,
+  "dynamic_vs": "hw:RL_RMD_X10_S2_MIR4__3_Stator_1",
+  "dynamic_motion": "kneeR",
+  "dynamic_pose": 12
+ },
+ "HP-L": {
+  "static_mm": 3.6,
+  "static_vs": "hw:LL_RMD_X10_S2_MIR4__3_Stator_1",
+  "dynamic_mm": 8.0,
+  "dynamic_vs": "hw:PG_RMD_X10_S2_MIR4__2_Rotor_1",
+  "dynamic_motion": "hipL",
+  "dynamic_pose": 126,
+  "cross_mm": 0.1,
+  "cross_vs": "hw:LH_shoulder_ex_al_interface_1",
+  "cross_motion": "hipL",
+  "cross_pose": 104
+ },
+ "HP-R": {
+  "static_mm": 3.6,
+  "static_vs": "hw:RL_RMD_X10_S2_MIR4__3_Stator_1",
+  "dynamic_mm": 8.1,
+  "dynamic_vs": "hw:PG_RMD_X10_S2_MIR4__1_Rotor_1",
+  "dynamic_motion": "hipR",
+  "dynamic_pose": 135,
+  "cross_mm": 0.0,
+  "cross_vs": "hw:RH_shoulder_ex_al_interface_1",
+  "cross_motion": "hipR",
+  "cross_pose": 167
+ },
+ "SFU-L": {
+  "static_mm": 4.6,
+  "static_vs": "hw:LL_double_bracket_10deg_MIR_MIR_MIR_1",
+  "dynamic_mm": 7.5,
+  "dynamic_vs": "hw:LL_290mm_tie_rod_v1_1",
+  "dynamic_motion": "kneeL",
+  "dynamic_pose": 4
+ },
+ "SFU-R": {
+  "static_mm": 4.6,
+  "static_vs": "hw:RL_double_bracket_10deg_MIR_MIR_MIR_1",
+  "dynamic_mm": 7.9,
+  "dynamic_vs": "hw:RL_calf_motor_driver_ext_1",
+  "dynamic_motion": "ankleR",
+  "dynamic_pose": 35
+ },
+ "SFL-L": {
+  "static_mm": 4.1,
+  "static_vs": "hw:LL_double_bracket_10deg_MIR_MIR_MIR_1",
+  "dynamic_mm": 6.1,
+  "dynamic_vs": "hw:LL_210mm_tie_rod_v1_1",
+  "dynamic_motion": "kneeL",
+  "dynamic_pose": 5
+ },
+ "SFL-R": {
+  "static_mm": 4.6,
+  "static_vs": "hw:RL_double_bracket_10deg_MIR_MIR_MIR_1",
+  "dynamic_mm": 4.4,
+  "dynamic_vs": "hw:RL_210mm_tie_rod_v1_1",
+  "dynamic_motion": "ankleR",
+  "dynamic_pose": 68
+ },
+ "SR-L": {
+  "static_mm": 5.2,
+  "static_vs": "hw:LL_double_bracket_10deg_MIR_MIR_MIR_1",
+  "dynamic_mm": 4.6,
+  "dynamic_vs": "hw:LL_290mm_tie_rod_v1_1",
+  "dynamic_motion": "kneeL",
+  "dynamic_pose": 4,
+  "cross_mm": 4.1,
+  "cross_vs": "hw:RL_290mm_tie_rod_v1_1",
+  "cross_motion": "hipL",
+  "cross_pose": 49
+ },
+ "SR-R": {
+  "static_mm": 5.2,
+  "static_vs": "hw:RL_double_bracket_10deg_MIR_MIR_MIR_1",
+  "cross_mm": 4.2,
+  "cross_vs": "hw:LL_290mm_tie_rod_v1_1",
+  "cross_motion": "hipR",
+  "cross_pose": 220,
+  "dynamic_mm": 3.9,
+  "dynamic_vs": "hw:RL_290mm_tie_rod_v1_1",
+  "dynamic_motion": "ankleR",
+  "dynamic_pose": 53
+ },
+ "FT-L": {
+  "static_mm": 2.3,
+  "static_vs": "hw:LL_skateboard_bearing_left_2",
+  "dynamic_mm": 23.3,
+  "dynamic_vs": "hw:LL_basis_left_1",
+  "dynamic_motion": "ankleL",
+  "dynamic_pose": 35,
+  "cross_mm": 0.2,
+  "cross_vs": "hw:RL_skateboard_bearing_left_2",
+  "cross_motion": "hipL",
+  "cross_pose": 79
+ },
+ "FT-R": {
+  "static_mm": 2.8,
+  "static_vs": "hw:RL_skateboard_bearing_left_2",
+  "cross_mm": 0.4,
+  "cross_vs": "hw:LL_skateboard_bearing_left_2",
+  "cross_motion": "hipR",
+  "cross_pose": 196,
+  "dynamic_mm": 16.7,
+  "dynamic_vs": "hw:RL_basis_left_1",
+  "dynamic_motion": "ankleR",
+  "dynamic_pose": 44
+ }
+}

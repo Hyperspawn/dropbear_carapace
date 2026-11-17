@@ -12,7 +12,7 @@ from .kin import inv
 from .panel import Panel
 from .mounts import build_saddle, POT_D, POT_H
 
-OUT = r"H:\dropbear\dropbear_panels\out"
+OUT = os.environ.get("CARAPACE_OUT") or r"H:\dropbear\dropbear_panels\out"     # CARAPACE_OUT: a scratch folder for trial builds
 DENSITY = {"PLA": 1.24, "PETG": 1.27, "PLA-CF": 1.29, "ASA": 1.07}
 DRAFT = dict(res=1.0, wres=0.5)
 

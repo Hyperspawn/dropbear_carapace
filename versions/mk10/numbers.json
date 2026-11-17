@@ -1,0 +1,67 @@
+{
+ "tag": "mk10",
+ "name": "GHOST",
+ "shells": 38,
+ "mass_g": 2268,
+ "mounts": 134,
+ "tslot": 47,
+ "saddles": 87,
+ "under3": [],
+ "not_watertight": [],
+ "open_area": {},
+ "lit": [
+  "AB",
+  "FT-L",
+  "FT-R",
+  "SH-L",
+  "SH-R"
+ ],
+ "failed": [],
+ "build_s": 207,
+ "regions": {
+  "shoulder": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "plate": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 40
+  },
+  "torso": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 1
+  },
+  "pelvis": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 3
+  },
+  "upper_arm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "forearm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_front": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_rear": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "hip": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 26
+  },
+  "shin": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 12
+  },
+  "foot": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  }
+ }
+}

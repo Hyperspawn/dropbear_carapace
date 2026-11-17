@@ -1,0 +1,54 @@
+hardware trees 90 6s
+panels 38
+rest-contact body pairs 151
+kneeL: 12/13 poses  9s
+ankleL: 73/81 poses  13s
+hipL: 73/270 poses  73s
+elbowL: 12/13 poses  3s
+wristL: 17/25 poses  1s
+shoulderL: 368/370 poses  50s
+kneeR: 13/13 poses  7s
+ankleR: 79/81 poses  11s
+hipR: 90/270 poses  65s
+elbowR: 10/12 poses  3s
+wristR: 22/25 poses  1s
+shoulderR: 368/370 poses  46s
+panel    static  vs                               moving  vs                                        cross  vs
+AB          5.1  hw:world                           11.2  hw:RH_shoulder_ex_al_interfa elbowR         nan   
+BK-L        3.8  hw:world                           26.3  panel:UI-L shoulderL                        nan   
+BK-R        3.8  hw:world                           26.4  panel:UI-R shoulderR                        nan   
+BU-L        2.8  hw:world                            nan                                              nan   
+BU-R        2.8  hw:world                            nan                                              nan   
+CH-L        3.3  hw:world                           12.5  hw:LH_shoulder_ex_al_interfa elbowL         nan   
+CH-R        3.5  hw:world                            0.1  hw:RH_shoulder_ex_al_interfa elbowR         nan   
+FA-L        2.6  hw:LH_6mm_bearing__4__1             5.9  panel:UA-L elbowL                           nan   
+FA-R        2.3  hw:RH_6mm_bearing__4__1             5.3  panel:UA-R elbowR                           nan   
+FI-L        2.3  hw:LH_6mm_bearing__4__1             6.6  panel:UI-L elbowL                          26.9  hw:PG_RMD_X10_S2_MIR4__2_Rotor hipL
+FI-R        2.2  hw:RH_6mm_bearing__4__1             5.8  panel:UI-R elbowR                          28.7  hw:PG_RMD_X10_S2_MIR4__1_Rotor hipR
+FL-L        5.1  hw:world                           28.1  hw:LH_shoulder_ex_al_interfa elbowL         nan   
+FL-R        5.1  hw:world                           29.0  hw:RH_bicep_motor_mate_1 shoulderR          nan   
+FT-L        3.3  hw:LL_skateboard_bearing_left_2    11.8  hw:LL_basis_left_1 ankleL                   0.2  hw:RL_skateboard_bearing_left_ hipL
+FT-R        3.3  hw:RL_skateboard_bearing_left_2    12.1  hw:RL_double_bracket_10deg_M ankleR         0.2  hw:LL_skateboard_bearing_left_ hipR
+HP-L        4.0  hw:LL_RMD_X10_S2_MIR4__3_Stator_    7.6  hw:PG_RMD_X10_S2_MIR4__2_Rot hipL           0.1  hw:LH_shoulder_ex_al_interface hipL
+HP-R        4.0  hw:RH_shoulder_ex_al_interface_1    7.8  hw:PG_RMD_X10_S2_MIR4__1_Rot hipR           0.1  hw:RH_shoulder_ex_al_interface hipR
+LB          5.1  hw:world                            nan                                              nan   
+PB          2.0  hw:world                            6.5  hw:PG_RMD_X10_S2_MIR4__1_Rot hipR           nan   
+PF          1.9  hw:world                           23.6  hw:LL_bearingstrap_inner_thi hipL           nan   
+RL-L        4.4  hw:world                           23.0  panel:SH-L shoulderL                        nan   
+RL-R        5.1  hw:world                           23.0  panel:SH-R shoulderR                        nan   
+SFL-L       4.9  hw:LL_double_bracket_10deg_MIR_M    4.9  hw:LL_calf_motor_driver_ext_ ankleL         nan   
+SFL-R       4.8  hw:RL_double_bracket_10deg_MIR_M    5.3  hw:RL_210mm_tie_rod_v1_1 ankleR             nan   
+SFU-L       4.3  hw:LL_double_bracket_10deg_MIR_M    8.0  hw:LL_calf_motor_driver_ext_ ankleL         nan   
+SFU-R       4.3  hw:RL_double_bracket_10deg_MIR_M    8.0  hw:RL_calf_motor_driver_ext_ ankleR         nan   
+SH-L        3.1  hw:LH_RMD_X8_Pro_MIR8_MIR1__1__1    7.2  hw:torso_RMD_X10__1_Rotor_1 shoulderL       nan   
+SH-R        3.2  hw:RH_RMD_X8_Pro_MIR8_MIR1__1__1    7.5  hw:torso_RMD_X10Rotot_1 shoulderR           nan   
+SR-L        4.7  hw:LL_double_bracket_10deg_MIR_M    4.4  hw:LL_290mm_tie_rod_v1_1 kneeL              5.2  hw:RL_290mm_tie_rod_v1_1 hipL
+SR-R        4.8  hw:RL_double_bracket_10deg_MIR_M    4.5  hw:RL_290mm_tie_rod_v1_1 ankleR             5.1  hw:LL_290mm_tie_rod_v1_1 hipR
+TF-L        3.7  hw:LL_bearingstrap_inner_thigh_1    6.4  hw:LL_RMD_X10_S2_MIR4Rotor_1 kneeL          0.3  panel:TF-R hipR
+TF-R        3.6  hw:RL_bearingstrap_inner_thigh_1    6.3  hw:RL_RMD_X10_S2_MIR4Rotor_1 kneeR          0.1  hw:RH_shoulder_ex_al_interface hipR
+TR-L        3.8  hw:LL_RMD_X10_S2_MIR4Rotor_1        6.1  hw:LL_RMD_X10_S2_MIR4__3_Sta kneeL          6.2  hw:RL_RMD_X10_S2_MIR4__3_Stato hipL
+TR-R        4.0  hw:RL_RMD_X10_S2_MIR4Rotor_1        6.0  hw:RL_RMD_X10_S2_MIR4__3_Sta kneeR          6.4  hw:LL_RMD_X10_S2_MIR4__3_Stato hipR
+UA-L        2.6  hw:LH_RMD_X8_Pro_MIR8_MIR1__3__1    5.9  panel:FA-L elbowL                           nan   
+UA-R        2.6  hw:RH_RMD_X8_Pro_MIR8_MIR1__3__1    5.3  panel:FA-R elbowR                           nan   
+UI-L        2.6  hw:LH_RMD_X8_Pro_MIR8_MIR1__3__1    6.6  panel:FI-L elbowL                           nan   
+UI-R        2.6  hw:RH_RMD_X8_Pro_MIR8_MIR1__3__1    5.8  panel:FI-R elbowR                           nan   

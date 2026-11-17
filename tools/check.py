@@ -17,7 +17,8 @@ from panelgen.kin import inv
 ROOT = r"H:\dropbear\dropbear_panels"
 hw = Hardware()
 rb = hw.rb
-man = json.load(open(os.path.join(ROOT, "out", "manifest.json")))
+SRC = os.environ.get("CARAPACE_STAGE") or os.path.join(ROOT, "out")     # CARAPACE_STAGE: audit a staged version (out/stage/<tag>)
+man = json.load(open(os.path.join(SRC, "manifest.json")))
 fast = len(sys.argv) > 1 and sys.argv[1] == "fast"
 rng = np.random.default_rng(3)
 
@@ -36,7 +37,7 @@ print("hardware trees", len(trees), "%.0fs" % (time.time() - t0), flush=True)
 # ---------------------------------------------------------------- panels (body-local samples)
 panels = {}
 for name, part in man["parts"].items():
-    f = os.path.join(ROOT, "out", "assembly", name + ".ply")
+    f = os.path.join(SRC, "assembly", name + ".ply")
     m = trimesh.load(f, process=False)
     body = part["body"]
     Ti = inv(rb.T_rest[body])
@@ -217,7 +218,7 @@ for mname in motions:
                 report[n].update(cross_mm=round(dx * 1000, 1), cross_vs=vx, cross_motion=mname, cross_pose=k)
     print(f"{mname}: {used}/{len(poses)} poses  {time.time() - t1:.0f}s", flush=True)
 
-json.dump(report, open(os.path.join(ROOT, "out", "clearance.json"), "w"), indent=1)
+json.dump(report, open(os.path.join(SRC, "clearance.json"), "w"), indent=1)
 print(f"{'panel':8s} {'static':>6s}  vs{'':30s} {'moving':>6s}  vs{'':38s} {'cross':>6s}  vs")
 for n, r in sorted(report.items()):
     print(f"{n:8s} {r['static_mm']:6.1f}  {str(r['static_vs'])[:32]:32s} {r.get('dynamic_mm', float('nan')):6.1f}  "

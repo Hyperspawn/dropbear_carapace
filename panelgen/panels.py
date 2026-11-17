@@ -139,4 +139,5 @@ def specs():
     add(id="FT-*", name="Toe shell", region="foot", mirror=True, tone="A",
         outline=P((-98, 132), (-40, 150), (0, 166), (40, 150), (98, 132), (98, 330), (-98, 330)),
         lights=lines([(-46, 296), (46, 296)]))
-    return S
+    from .variants import apply_specs                # Mk.10 on: the design language of the version being built
+    return apply_specs(S)

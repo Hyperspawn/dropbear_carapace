@@ -26,6 +26,31 @@ CW = {
                         "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.010, 0.010, 0.012), 0.36, 0.85),
                         "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.33, 0.34, 0.36), 0.32, 1.0),
                         "HW | hand accent": ((0.75, 0.52, 0.05), 0.4, 0.0)}),
+    # ---- Mk.10 to Mk.13: one finish per design language (panelgen/variants.py)
+    # GHOST: satin white ceramic shells on a graphite frame, warm white light
+    "ghost": dict(A=((0.70, 0.69, 0.66), 0.32, 0.0), B=((0.040, 0.042, 0.047), 0.50, 0.0), C=((1.0, 0.80, 0.55), 0.3, 0.0),
+                  S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=16.0, coat=dict(A=0.5), exposure=-0.4,
+                  hw={"HW | aluminium": ((0.060, 0.062, 0.067), 0.40, 1.0), "HW | steel": ((0.30, 0.31, 0.32), 0.30, 1.0),
+                      "HW | printed structure": ((0.030, 0.031, 0.034), 0.60, 0.0), "HW | actuator": ((0.014, 0.014, 0.016), 0.40, 0.85),
+                      "HW | hand housing": ((0.60, 0.59, 0.57), 0.36, 0.0), "HW | hand fingers": ((0.40, 0.41, 0.43), 0.32, 1.0),
+                      "HW | hand accent": ((0.90, 0.55, 0.10), 0.4, 0.0)}),
+    # FORGE: tungsten-grey coated shells, matte black seconds, signal-orange inlays (paint, not light), raw frame
+    "forge": dict(A=((0.16, 0.165, 0.17), 0.36, 0.55), B=((0.018, 0.019, 0.021), 0.55, 0.0), C=((1.0, 0.27, 0.02), 0.35, 0.0),
+                  S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.030, 0.033, 0.040), coat=dict(A=0.0)),
+    # EXO: matte black lattice shells over a bronze-anodised frame, cyan light lines
+    "exo": dict(A=((0.012, 0.012, 0.014), 0.50, 0.0), B=((0.010, 0.010, 0.012), 0.24, 0.0), C=((0.20, 0.85, 1.0), 0.3, 0.0),
+                S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=30.0, coat=dict(A=0.0),
+                hw={"HW | aluminium": ((0.50, 0.24, 0.08), 0.30, 1.0), "HW | steel": ((0.20, 0.20, 0.21), 0.30, 1.0),
+                    "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.020, 0.020, 0.022), 0.34, 0.9),
+                    "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.50, 0.24, 0.08), 0.32, 1.0),
+                    "HW | hand accent": ((0.20, 0.85, 1.0), 0.4, 0.0)}),
+    # APEX: piano-black body shells under clear coat, satin titanium keel and cuffs, one ember light line
+    "apex": dict(A=((0.006, 0.006, 0.007), 0.10, 0.0), B=((0.36, 0.35, 0.34), 0.27, 1.0), C=((1.0, 0.20, 0.03), 0.3, 0.0),
+                 S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=28.0, coat=dict(A=1.0),
+                 hw={"HW | aluminium": ((0.020, 0.021, 0.024), 0.36, 1.0), "HW | steel": ((0.22, 0.225, 0.235), 0.28, 1.0),
+                     "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.010, 0.010, 0.012), 0.36, 0.85),
+                     "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.36, 0.35, 0.34), 0.28, 1.0),
+                     "HW | hand accent": ((1.0, 0.20, 0.03), 0.4, 0.0)}),
 }[SPEC.get("colorway", "bone")]
 for _name, (_c, _r, _m) in CW.get("hw", {}).items():
     _mm = bpy.data.materials.get(_name)
@@ -48,7 +73,7 @@ def mat(name, color, rough, metal, coat=0.0):
     return m
 
 
-MATS = {k: mat("PANEL | " + k, *CW[k], coat=(0.25 if k == "A" else 0.0)) for k in ("A", "B", "C", "S")}
+MATS = {k: mat("PANEL | " + k, *CW[k], coat=CW.get("coat", {}).get(k, 0.25 if k == "A" else 0.0)) for k in ("A", "B", "C", "S")}
 if CW.get("emit"):                       # light accents: the accent tone glows
     _p = MATS["C"].node_tree.nodes["Principled BSDF"]
     _p.inputs["Emission Color"].default_value = (*CW["C"][0], 1)
@@ -177,6 +202,7 @@ except Exception as e:
 scene.render.threads_mode = 'FIXED'
 scene.render.threads = 10
 scene.view_settings.view_transform = 'AgX'
+scene.view_settings.exposure = CW.get("exposure", 0.0)       # light shells need less exposure than black ones
 try:
     scene.view_settings.look = 'AgX - Medium High Contrast'
 except Exception:

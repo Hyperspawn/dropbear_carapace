@@ -23,7 +23,11 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.9 "stealth"** (current) | 2026-11-17 | 38 | 59 % | 2228 g | 3.04 kg | not frozen yet |
+| **Mk.13 "APEX"** (current) | 2026-11-17 | MK13_ROW |
+| Mk.12 "EXO" | 2026-11-17 | MK12_ROW |
+| Mk.11 "FORGE" | 2026-11-17 | MK11_ROW |
+| Mk.10 "GHOST" | 2026-11-17 | MK10_ROW |
+| Mk.9 "stealth" | 2026-11-17 | 38 | 59 % | 2228 g | 3.04 kg | `versions/mk9/` |
 | Mk.8 "hands" | 2026-11-16 | 38 | 59 % | 2209 g | 3.02 kg | `versions/mk8/` |
 | Mk.7 "yoke" | 2026-11-16 | 40 | 60 % | 2371 g | 3.23 kg | `versions/mk7/` |
 | Mk.6 "collar" | 2026-11-16 | 38 | 56 % | 2254 g | 3.09 kg | `versions/mk6/` |
@@ -33,7 +37,43 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 | Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
 | Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
 
-## Mk.9 "stealth" (2026-11-17, current)
+## Mk.10 to Mk.13: four design languages (2026-11-17)
+
+The feedback on Mk.9, with a brief listing twenty disciplines of humanoid exterior design
+(`docs/reference/humanoid_design_disciplines.md`): "no dont lock yet. i want you to make 4 more versions of super high
+quality production level dropbears. You are your own. Any choice any decisions. Any shapes, and cuts, any and all."
+
+Mk.9 settled where shells can sit: the frame's struts carry the magnets and the swept joints set the cut lines. These
+four keep that and each apply one design language to every shell, so nothing on the robot is an exception. The rules
+live in `panelgen/variants.py` (one function per version); `tools/mk.py` builds, pictures and freezes a version in one
+go and keeps its shells in `out/stage/<tag>/` so more pictures can be made later without rebuilding. A design-control
+sheet per version, written from a two-specialist review with every finding checked against the code, is in
+`docs/versions/<tag>.md`.
+
+- **Mk.10 "GHOST", minimal consumer.** One soft radius family: 12 mm outline corners (8 on small shells), 2.2 mm
+  rolled edges, 7 to 13 mm blends between the facets of every region. No drawn lines at all: every groove is gone,
+  only real shut-lines remain. Light is information: a status bar on the sternum, a bar on each shoulder, one across
+  each toe. Finish: satin white shells with clear coat on a graphite frame, warm white light.
+- **Mk.11 "FORGE", precision industrial.** Chamfers, not radii: every convex outline corner is cut by an 8 mm flat
+  (5 on small shells) and eased 1.2 mm (`corner="chamfer"`, new in `panel.py`), edges roll 1.1 mm, the facets of
+  shoulders, arms and hips meet hard (2.5 mm blend). Every shell carries a border line 6 mm inside its own edge
+  (`inset_groove`, new; dropped wherever a trimmed edge comes closer than the line). Colour is function: orange
+  inlays at the shoulder, thigh and toe and along the chest's datum line. Finish: tungsten-grey coated shells, matte
+  black seconds, raw aluminium frame.
+- **Mk.12 "EXO", exposed cybernetic.** Closed skin only where something needs it (chest, shoulders, greaves, toes,
+  and round every magnet, raceway, line and edge). Thighs, calves, upper arms, rear flanks and the rear belt plate
+  open into a honeycomb graded from solid at the rim to about 80 % open, so the mechanism reads through. Light lines
+  on the chest V, thigh, shin keel and toe. Finish: matte black lattice over a bronze-anodised frame, cyan light.
+- **Mk.13 "APEX", flagship.** Two materials with one job each: gloss black shells are the body; satin titanium is
+  the keel (sternum blade, belt blade, lumbar blade), the forearm cuffs and the flanks. The keel is raised 2.2 mm
+  along the centre line front and back (`relief`). One light line runs shoulder, upper arm, thigh, greave, toe on
+  each side, plus the chest V. 8 mm corners, a fine border line on the large body shells only.
+
+Not done for these four: nothing printed; coverage not re-measured (outlines are Mk.9's, so it is close to 59 %, lower
+for EXO where the skin is open); lights are still inlay channels without wiring; the head and hands are untouched.
+The clearance audit per version is in `out/stage/<tag>/clearance.json` when it has been run.
+
+## Mk.9 "stealth" (2026-11-17)
 
 The feedback on Mk.8 was a reference picture: the same robot all in black, satin shells on a dark frame, white light
 lines on shoulder, thigh and toe, a belt ring, full shin and shoe shells, a dark studio with a reflecting floor. Mk.9

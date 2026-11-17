@@ -209,4 +209,5 @@ def regions(hw):
     # shell over it was drafted for Mk.9 and dropped: it only made the head 15 mm bulkier all round.  A separate belt
     # band was dropped too: the waist between the core's hem and the hip blocks is 50 to 60 mm of air round the pelvis
     # frame, with nothing to mount a band on; the core sleeve's hem comes down as the belt instead (FL, RL).
-    return R
+    from .variants import tune_regions               # Mk.10 on: each version sets the blend between the flats
+    return tune_regions(R)

@@ -26,18 +26,27 @@ def main():
     ign = shutil.ignore_patterns("__pycache__", "*.pyc")
     for d in ("panelgen", "tools"):
         shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d), ignore=ign)
-    for f in ("README.md", "VERSIONS.md", "out/PARTS.md", "out/MOUNTS.md", "out/ASSEMBLY.md", "out/manifest.json", "data/rig_fit.json", "out/coverage.json", "out/clearance.json"):
+    # with --renders= (tools/mk.py) the reports in out/ may still describe an earlier build: only the manifest of this
+    # build is frozen; tools/mk.py adds the version's own numbers.json and build log
+    lean = any(a.startswith("--renders=") for a in sys.argv)
+    files = ("README.md", "VERSIONS.md", "out/manifest.json", "data/rig_fit.json") if lean else             ("README.md", "VERSIONS.md", "out/PARTS.md", "out/MOUNTS.md", "out/ASSEMBLY.md", "out/manifest.json", "data/rig_fit.json", "out/coverage.json", "out/clearance.json")
+    for f in files:
         src = os.path.join(ROOT, f)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(dst, os.path.basename(f)))
         else:
             print("missing, not copied:", f)
     n = 0
+    # --renders=a,b freezes only those render folders (and no mount pictures or teaser files): for a version whose
+    # pictures live in their own folder, as tools/mk.py makes them
+    keep = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--renders=")), None)
     for d in sorted(glob.glob(os.path.join(ROOT, "out", "renders", "*"))):
+        if keep is not None and os.path.basename(d) not in keep:
+            continue
         if os.path.isdir(d) and not os.path.basename(d).startswith("_"):
             shutil.copytree(d, os.path.join(dst, "renders", os.path.basename(d)))
             n += len(os.listdir(d))
-    for d, name in (("out/fit", "fit"), ("out/teaser", "teaser")):          # mount pictures; the teaser's mp4 files (not its frames)
+    for d, name in ((("out/fit", "fit"), ("out/teaser", "teaser")) if keep is None else ()):   # mount pictures; the teaser's mp4 files (not its frames)
         srcd = os.path.join(ROOT, d)
         if os.path.isdir(srcd):
             os.makedirs(os.path.join(dst, name), exist_ok=True)

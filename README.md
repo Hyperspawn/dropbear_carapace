@@ -8,7 +8,17 @@ Numbers for the current build (coverage, masses, sizes, clearances) are in [`out
 magnet goes on the frame is in [`out/MOUNTS.md`](out/MOUNTS.md); how to fit the set, with the buy list and the hold test, is
 in [`out/ASSEMBLY.md`](out/ASSEMBLY.md).
 
-The history of the set (Mk.1 to Mk.9: what each one was, its numbers, the feedback that led to the next) is in
+**Mk.10 to Mk.13 (2026-11-17) are four design languages on the Mk.9 shell set**: GHOST (soft, line-free, satin
+white), FORGE (chamfered, hard-faceted, border-lined, tungsten grey with orange inlays), EXO (graded honeycomb over a
+bronze frame, cyan light lines) and APEX (gloss black with a raised titanium keel and one light line from shoulder to
+toe). Their rules are in [`panelgen/variants.py`](panelgen/variants.py); `tools/mk.py` builds, pictures and freezes
+one; a design-control sheet for each is in `docs/versions/`; their shells are kept in `out/stage/<tag>/`. The live
+build in `out/` is the last one built. `out/PARTS.md`, `out/MOUNTS.md` and `out/ASSEMBLY.md` describe Mk.9 until
+`tools/report.py` (with `tools/coverage.py` and `tools/check.py`) is run again for the live build. Magnet positions
+are chosen afresh in every build (Mk.10 has 134 mounts where Mk.9 has 132), so each version's list is in its own
+manifest: `out/stage/<tag>/manifest.json`.
+
+The history of the set (Mk.1 to Mk.13: what each one was, its numbers, the feedback that led to the next) is in
 [`VERSIONS.md`](VERSIONS.md). Each version is frozen under `versions/mk<N>/` with its generator, reports and renders
 (and its Blender scene from Mk.6 on). `versions/index.html` shows every render of every version, and
 `versions/timeline_*.png` puts all versions side by side.

@@ -192,7 +192,21 @@ class Panel:
                              (np.linalg.norm(np.gradient(self.S, axis=ax), axis=2) + 1e-12))
         self.rcurv = (MM / np.maximum(kap, 1e-3)).astype(np.float32)
         # geometry in design millimetres
-        self.outline = rounded(self.cv(self.outline_rg).buffer(-o["gap"] / 2, join_style="mitre"), o["corner_r"])
+        g0 = self.cv(self.outline_rg).buffer(-o["gap"] / 2, join_style="mitre")
+        if o.get("corner") == "chamfer":
+            # chamfer language (Mk.11): every convex corner is cut by a flat of corner_r, then eased by 1.2 mm
+            c = o["corner_r"]
+            g1 = g0.buffer(-c, join_style="mitre").buffer(c, join_style="bevel")
+            self.outline = rounded(g1 if (not g1.is_empty and g1.geom_type == "Polygon") else g0, 1.2)
+        else:
+            self.outline = rounded(g0, o["corner_r"])
+        # border line: a groove a fixed distance inside the shell's own edge (cut in build(), where it is dropped
+        # wherever a trimmed edge comes closer than the line's inset)
+        self.inset_ring = None
+        if o.get("inset_groove"):
+            ring = self.outline.buffer(-o["inset_groove"], join_style="mitre" if o.get("corner") == "chamfer" else "round")
+            if not ring.is_empty:
+                self.inset_ring = ring.boundary
         self.windows = [(self.cv(g), st) for g, st in self.windows_rg]
         self.grooves = self.cv(self.grooves_rg) if self.grooves_rg is not None else None
         self.lights = self.cv(self.lights_rg) if self.lights_rg is not None else None
@@ -401,6 +415,10 @@ class Panel:
             d_site = np.minimum(d_site, self._dist3(*self._nearest(sx, sy)))
         d_race = dist_lines(self.raceway, X, Y) if self.raceway is not None else np.full(X.shape, BIG, np.float32)
         d_groove = dist_lines(self.grooves, X, Y) if self.grooves is not None else np.full(X.shape, BIG, np.float32)
+        if self.inset_ring is not None:
+            d_ring = dist_lines(self.inset_ring, X, Y)
+            d_ring = np.where(d2 > -(o["inset_groove"] - 2.0), BIG, d_ring).astype(np.float32)
+            d_groove = np.minimum(d_groove, d_ring)
         self.d_groove = d_groove
         d_light = dist_lines(self.lights, X, Y) if self.lights is not None else np.full(X.shape, BIG, np.float32)
 
@@ -452,7 +470,7 @@ class Panel:
             self.open_area = float((h2 < 0).mean())
 
         # --- outer-face grooves (panel lines)
-        if self.grooves is not None:
+        if self.grooves is not None or self.inset_ring is not None:
             g2 = d_groove - o["groove_w"] / 2
             fg = np.maximum(g2[:, :, None], -(wl + o["groove_d"]))
             f = smax(f, -fg, 0.25)

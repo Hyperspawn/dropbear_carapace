@@ -1,0 +1,86 @@
+{
+ "tag": "mk12",
+ "name": "EXO",
+ "shells": 38,
+ "mass_g": 2069,
+ "mounts": 132,
+ "tslot": 47,
+ "saddles": 85,
+ "under3": [],
+ "not_watertight": [],
+ "open_area": {
+  "RL-L": 0.107,
+  "RL-R": 0.107,
+  "PB": 0.204,
+  "UA-L": 0.19,
+  "UA-R": 0.19,
+  "UI-L": 0.25,
+  "UI-R": 0.25,
+  "TF-L": 0.28,
+  "TF-R": 0.28,
+  "TR-L": 0.277,
+  "TR-R": 0.277,
+  "SR-L": 0.177,
+  "SR-R": 0.177
+ },
+ "lit": [
+  "CH-L",
+  "CH-R",
+  "FT-L",
+  "FT-R",
+  "SFU-L",
+  "SFU-R",
+  "SH-L",
+  "SH-R",
+  "TF-L",
+  "TF-R"
+ ],
+ "failed": [],
+ "build_s": 181,
+ "regions": {
+  "shoulder": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "plate": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 39
+  },
+  "torso": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 1
+  },
+  "pelvis": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 4
+  },
+  "upper_arm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "forearm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_front": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_rear": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "hip": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 26
+  },
+  "shin": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 12
+  },
+  "foot": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  }
+ }
+}

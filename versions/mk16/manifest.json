@@ -1,0 +1,4216 @@
+{
+ "parts": {
+  "SH-L": {
+   "id": "SH-L",
+   "name": "Shoulder shell",
+   "region": "shoulder",
+   "body": "LH_RMD_X8_Pro_MIR8_MIR1__1__1",
+   "tone": "A",
+   "volume_cm3": 76.1,
+   "mass_g": 98.2,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    195.0,
+    159.9,
+    124.7
+   ],
+   "watertight": true,
+   "tris": 349998,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5008807985907222,
+     "height_mm": 6.889856162827889,
+     "ok": true,
+     "volume_cm3": 2.967651728618086,
+     "watertight": true,
+     "site": [
+      173.18634033203125,
+      18.93687629699707
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14542024504865106,
+      0.1246267622409003,
+      1.6152590553346995
+     ],
+     "n_world": [
+      -0.9082755688360608,
+      -0.4163207697144731,
+      -0.041312242059599345
+     ],
+     "file": "SH-L_seat1",
+     "mag_file": "SH-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.43041691133294185,
+     "height_mm": 6.996042981106969,
+     "ok": true,
+     "volume_cm3": 2.887562189456637,
+     "watertight": true,
+     "site": [
+      -88.58174133300781,
+      16.94352149963379
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.030430708873206258,
+      0.2099069807434314,
+      1.6097874070928622
+     ],
+     "n_world": [
+      0.9201674049831591,
+      0.3868859111446217,
+      0.060025180151739736
+     ],
+     "file": "SH-L_seat2",
+     "mag_file": "SH-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 1.0,
+     "height_mm": 6.047665402977425,
+     "ok": true,
+     "volume_cm3": 1.4371594807991976,
+     "watertight": true,
+     "site": [
+      41.579185485839844,
+      36.8770751953125
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.0794236684478944,
+      0.22768708945408858,
+      1.6312106813756877
+     ],
+     "n_world": [
+      -0.010103078684972575,
+      0.9724940706529237,
+      0.23268849916005369
+     ],
+     "file": "SH-L_seat3",
+     "mag_file": "SH-L_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5560775102759835,
+     "height_mm": 5.225747876285905,
+     "ok": true,
+     "volume_cm3": 2.381860589073518,
+     "watertight": true,
+     "site": [
+      106.65965270996094,
+      -4.983388900756836
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14254426890146887,
+      0.20206910358803018,
+      1.5873008308938736
+     ],
+     "n_world": [
+      -0.9542813668468391,
+      0.16836502535622971,
+      -0.24696530734473648
+     ],
+     "file": "SH-L_seat4",
+     "mag_file": "SH-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "SH-R": {
+   "id": "SH-R",
+   "name": "Shoulder shell",
+   "region": "shoulder",
+   "body": "RH_RMD_X8_Pro_MIR8_MIR1__1__1",
+   "tone": "A",
+   "volume_cm3": 76.1,
+   "mass_g": 98.2,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    195.0,
+    159.9,
+    124.7
+   ],
+   "watertight": true,
+   "tris": 349998,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5008807985907222,
+     "height_mm": 6.889856162827889,
+     "ok": true,
+     "volume_cm3": 2.967651728618086,
+     "watertight": true,
+     "site": [
+      173.18634033203125,
+      18.93687629699707
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14542024504865106,
+      -0.26402676224090027,
+      1.6152590553346995
+     ],
+     "n_world": [
+      -0.9082755688360608,
+      0.4163207697144731,
+      -0.041312242059599345
+     ],
+     "file": "SH-R_seat1",
+     "mag_file": "SH-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.43041691133294185,
+     "height_mm": 6.996042981106969,
+     "ok": true,
+     "volume_cm3": 2.887562189456637,
+     "watertight": true,
+     "site": [
+      -88.58174133300781,
+      16.94352149963379
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.030430708873206258,
+      -0.34930698074343136,
+      1.6097874070928622
+     ],
+     "n_world": [
+      0.9201674049831591,
+      -0.3868859111446217,
+      0.060025180151739736
+     ],
+     "file": "SH-R_seat2",
+     "mag_file": "SH-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 1.0,
+     "height_mm": 6.047665402977425,
+     "ok": true,
+     "volume_cm3": 1.4371594807991976,
+     "watertight": true,
+     "site": [
+      41.579185485839844,
+      36.8770751953125
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.0794236684478944,
+      -0.3670870894540886,
+      1.6312106813756877
+     ],
+     "n_world": [
+      -0.010103078684972575,
+      -0.9724940706529237,
+      0.23268849916005369
+     ],
+     "file": "SH-R_seat3",
+     "mag_file": "SH-R_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5560775102759835,
+     "height_mm": 5.225747876285905,
+     "ok": true,
+     "volume_cm3": 2.381860589073518,
+     "watertight": true,
+     "site": [
+      106.65965270996094,
+      -4.983388900756836
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14254426890146887,
+      -0.3414691035880302,
+      1.5873008308938736
+     ],
+     "n_world": [
+      -0.9542813668468391,
+      -0.16836502535622971,
+      -0.24696530734473648
+     ],
+     "file": "SH-R_seat4",
+     "mag_file": "SH-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "CH-L": {
+   "id": "CH-L",
+   "name": "Chest plate",
+   "region": "plate",
+   "body": "world",
+   "tone": "A",
+   "volume_cm3": 75.9,
+   "mass_g": 97.9,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    181.4,
+    223.5,
+    183.6
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 4,
+   "saddles": 0,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_100mm__3__1",
+     "strut_body": "world",
+     "along_mm": 56.0,
+     "face": 2,
+     "standoff_mm": 20.0,
+     "site": [
+      -17.15625762939453,
+      -95.40672302246094
+     ],
+     "q_world": [
+      0.13555081494894117,
+      -0.006658386641487836,
+      1.4735981084706202
+     ],
+     "n_world": [
+      0.9555692245569903,
+      -1.6680503587829243e-06,
+      -0.2947667842155396
+     ],
+     "mag_file": "CH-L_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm__1__1",
+     "strut_body": "world",
+     "along_mm": 56.0,
+     "face": 0,
+     "standoff_mm": 22.5,
+     "site": [
+      11.171516418457031,
+      93.40867614746094
+     ],
+     "q_world": [
+      0.13444516115872376,
+      0.024731923205636122,
+      1.6482073541406919
+     ],
+     "n_world": [
+      0.9268754964851892,
+      1.9589218848211775e-07,
+      0.37536890390027805
+     ],
+     "mag_file": "CH-L_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_200mm_1",
+     "strut_body": "world",
+     "along_mm": 80.0,
+     "face": 1,
+     "standoff_mm": 29.5,
+     "site": [
+      40.69623947143555,
+      -3.4965813159942627
+     ],
+     "q_world": [
+      0.12507614711261777,
+      0.0645903579790519,
+      1.5593293160583774
+     ],
+     "n_world": [
+      1.0,
+      2.4117708092572844e-11,
+      -3.572813229040685e-12
+     ],
+     "mag_file": "CH-L_mag3"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_100mm__4__1",
+     "strut_body": "world",
+     "along_mm": 44.0,
+     "face": 3,
+     "standoff_mm": 23.0,
+     "site": [
+      -14.363377571105957,
+      -19.480953216552734
+     ],
+     "q_world": [
+      0.13722254602347794,
+      -0.006258093156590239,
+      1.5459721140106282
+     ],
+     "n_world": [
+      0.97622414494958,
+      0.19428028026621239,
+      -0.09613319674880323
+     ],
+     "mag_file": "CH-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "CH-R": {
+   "id": "CH-R",
+   "name": "Chest plate",
+   "region": "plate",
+   "body": "world",
+   "tone": "A",
+   "volume_cm3": 75.9,
+   "mass_g": 97.9,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    181.4,
+    223.5,
+    183.6
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 4,
+   "saddles": 0,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_100mm__3__1",
+     "strut_body": "world",
+     "along_mm": 56.0,
+     "face": 2,
+     "standoff_mm": 20.0,
+     "site": [
+      -17.15625762939453,
+      -95.40672302246094
+     ],
+     "q_world": [
+      0.13555081494894117,
+      -0.13274161335851217,
+      1.4735981084706202
+     ],
+     "n_world": [
+      0.9555692245569903,
+      1.6680503587829243e-06,
+      -0.2947667842155396
+     ],
+     "mag_file": "CH-R_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm__1__1",
+     "strut_body": "world",
+     "along_mm": 56.0,
+     "face": 0,
+     "standoff_mm": 22.5,
+     "site": [
+      11.171516418457031,
+      93.40867614746094
+     ],
+     "q_world": [
+      0.13444516115872376,
+      -0.16413192320563613,
+      1.6482073541406919
+     ],
+     "n_world": [
+      0.9268754964851892,
+      -1.9589218848211775e-07,
+      0.37536890390027805
+     ],
+     "mag_file": "CH-R_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_200mm_1",
+     "strut_body": "world",
+     "along_mm": 80.0,
+     "face": 1,
+     "standoff_mm": 29.5,
+     "site": [
+      40.69623947143555,
+      -3.4965813159942627
+     ],
+     "q_world": [
+      0.12507614711261777,
+      -0.2039903579790519,
+      1.5593293160583774
+     ],
+     "n_world": [
+      1.0,
+      -2.4117708092572844e-11,
+      -3.572813229040685e-12
+     ],
+     "mag_file": "CH-R_mag3"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_100mm__4__1",
+     "strut_body": "world",
+     "along_mm": 44.0,
+     "face": 3,
+     "standoff_mm": 23.0,
+     "site": [
+      -14.363377571105957,
+      -19.480953216552734
+     ],
+     "q_world": [
+      0.13722254602347794,
+      -0.13314190684340976,
+      1.5459721140106282
+     ],
+     "n_world": [
+      0.97622414494958,
+      -0.19428028026621239,
+      -0.09613319674880323
+     ],
+     "mag_file": "CH-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "AB": {
+   "id": "AB",
+   "name": "Sternum blade",
+   "region": "plate",
+   "body": "world",
+   "tone": "B",
+   "volume_cm3": 59.7,
+   "mass_g": 77.1,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    246.6,
+    191.0,
+    28.6
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 4,
+   "saddles": 0,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_300mm_1",
+     "strut_body": "world",
+     "along_mm": 128.0,
+     "face": 0,
+     "standoff_mm": 17.0,
+     "site": [
+      0.0,
+      79.30657196044922
+     ],
+     "q_world": [
+      0.14135169858853558,
+      -0.06972038574868127,
+      1.4731822726788504
+     ],
+     "n_world": [
+      0.9961946980856949,
+      6.147690515939354e-08,
+      -0.08715574281679545
+     ],
+     "mag_file": "AB_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm_1",
+     "strut_body": "world",
+     "along_mm": 50.0,
+     "face": 1,
+     "standoff_mm": 23.5,
+     "site": [
+      58.48698043823242,
+      -57.3600959777832
+     ],
+     "q_world": [
+      0.12208514534985596,
+      -0.01587622298817504,
+      1.335970217513969
+     ],
+     "n_world": [
+      0.9993908270434371,
+      -0.017449866949039192,
+      -0.03022378144600309
+     ],
+     "mag_file": "AB_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm__2__1",
+     "strut_body": "world",
+     "along_mm": 62.0,
+     "face": 2,
+     "standoff_mm": 23.0,
+     "site": [
+      -76.35800170898438,
+      -24.44038963317871
+     ],
+     "q_world": [
+      0.12341004256175644,
+      -0.14255188388374332,
+      1.3688599163820703
+     ],
+     "n_world": [
+      0.9993907924207812,
+      0.01745059623522051,
+      -0.03022450521676375
+     ],
+     "mag_file": "AB_mag3"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_300mm_1",
+     "strut_body": "world",
+     "along_mm": 206.0,
+     "face": 0,
+     "standoff_mm": 18.0,
+     "site": [
+      0.0,
+      1.4963504076004028
+     ],
+     "q_world": [
+      0.13455355064882582,
+      -0.06972039025531887,
+      1.395479086228166
+     ],
+     "n_world": [
+      0.9961946980856949,
+      6.147690515939354e-08,
+      -0.08715574281679545
+     ],
+     "mag_file": "AB_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "BK-L": {
+   "id": "BK-L",
+   "name": "Back plate",
+   "region": "plate",
+   "body": "world",
+   "tone": "A",
+   "volume_cm3": 27.6,
+   "mass_g": 35.5,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    165.0,
+    166.0,
+    28.0
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6100998238402818,
+     "height_mm": 6.676508140219134,
+     "ok": true,
+     "volume_cm3": 2.2869180555087514,
+     "watertight": true,
+     "site": [
+      65.77826690673828,
+      68.30918884277344
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14699286509504095,
+      -0.056281410420715425,
+      1.5770365008807745
+     ],
+     "n_world": [
+      -0.9988127062691735,
+      0.021254832143837016,
+      -0.043713207734091396
+     ],
+     "file": "BK-L_seat1",
+     "mag_file": "BK-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6834997064004698,
+     "height_mm": 14.896835392739408,
+     "ok": true,
+     "volume_cm3": 4.23583289940948,
+     "watertight": true,
+     "site": [
+      -31.422740936279297,
+      6.481894016265869
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.1387164033482269,
+      0.041362139161741175,
+      1.5152089449346533
+     ],
+     "n_world": [
+      -0.9965652287797704,
+      0.07031132089413035,
+      -0.04366361235299371
+     ],
+     "file": "BK-L_seat2",
+     "mag_file": "BK-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6100998238402818,
+     "height_mm": 6.909818024265794,
+     "ok": true,
+     "volume_cm3": 2.8230615266089973,
+     "watertight": true,
+     "site": [
+      33.936561584472656,
+      46.3704719543457
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.1449019955734201,
+      -0.027354825685341158,
+      1.5550975279642731
+     ],
+     "n_world": [
+      -0.9976430185202865,
+      0.05283644404349457,
+      -0.04366431282090078
+     ],
+     "file": "BK-L_seat3",
+     "mag_file": "BK-L_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "BK-R": {
+   "id": "BK-R",
+   "name": "Back plate",
+   "region": "plate",
+   "body": "world",
+   "tone": "A",
+   "volume_cm3": 27.6,
+   "mass_g": 35.5,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    165.0,
+    166.0,
+    28.0
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6100998238402818,
+     "height_mm": 6.676508140219134,
+     "ok": true,
+     "volume_cm3": 2.2869180555087514,
+     "watertight": true,
+     "site": [
+      65.77826690673828,
+      68.30918884277344
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14699286509504095,
+      -0.08311858957928457,
+      1.5770365008807745
+     ],
+     "n_world": [
+      -0.9988127062691735,
+      -0.021254832143837016,
+      -0.043713207734091396
+     ],
+     "file": "BK-R_seat1",
+     "mag_file": "BK-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6834997064004698,
+     "height_mm": 14.896835392739408,
+     "ok": true,
+     "volume_cm3": 4.23583289940948,
+     "watertight": true,
+     "site": [
+      -31.422740936279297,
+      6.481894016265869
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.1387164033482269,
+      -0.18076213916174116,
+      1.5152089449346533
+     ],
+     "n_world": [
+      -0.9965652287797704,
+      -0.07031132089413035,
+      -0.04366361235299371
+     ],
+     "file": "BK-R_seat2",
+     "mag_file": "BK-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6100998238402818,
+     "height_mm": 6.909818024265794,
+     "ok": true,
+     "volume_cm3": 2.8230615266089973,
+     "watertight": true,
+     "site": [
+      33.936561584472656,
+      46.3704719543457
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.1449019955734201,
+      -0.11204517431465884,
+      1.5550975279642731
+     ],
+     "n_world": [
+      -0.9976430185202865,
+      -0.05283644404349457,
+      -0.04366431282090078
+     ],
+     "file": "BK-R_seat3",
+     "mag_file": "BK-R_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "BU-L": {
+   "id": "BU-L",
+   "name": "Upper back plate",
+   "region": "plate",
+   "body": "world",
+   "tone": "A",
+   "volume_cm3": 31.8,
+   "mass_g": 41.1,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.9,
+    143.6,
+    34.9
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 2,
+   "saddles": 1,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm__4__1",
+     "strut_body": "world",
+     "along_mm": 50.0,
+     "face": 2,
+     "standoff_mm": 18.0,
+     "site": [
+      -43.32080078125,
+      50.25
+     ],
+     "q_world": [
+      -0.1184015810515415,
+      0.02999448343904591,
+      1.7097791203348545
+     ],
+     "n_world": [
+      -0.9268750377891456,
+      6.55652412528962e-07,
+      0.3753700365278768
+     ],
+     "mag_file": "BU-L_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm__4__1",
+     "strut_body": "world",
+     "along_mm": 110.0,
+     "face": 2,
+     "standoff_mm": 18.0,
+     "site": [
+      8.983576774597168,
+      23.25
+     ],
+     "q_world": [
+      -0.1292235634897487,
+      -0.022625152983589848,
+      1.6830572461704782
+     ],
+     "n_world": [
+      -0.9268750377891456,
+      6.55652412528962e-07,
+      0.3753700365278768
+     ],
+     "mag_file": "BU-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.998825601879037,
+     "height_mm": 5.983907391902838,
+     "ok": true,
+     "volume_cm3": 1.811222460179502,
+     "watertight": true,
+     "site": [
+      37.331748962402344,
+      -60.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14808130956881033,
+      -0.04880036922431186,
+      1.6064765746576788
+     ],
+     "n_world": [
+      -0.9985430740476248,
+      0.0316682816653714,
+      -0.04357204955364302
+     ],
+     "file": "BU-L_seat3",
+     "mag_file": "BU-L_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "BU-R": {
+   "id": "BU-R",
+   "name": "Upper back plate",
+   "region": "plate",
+   "body": "world",
+   "tone": "A",
+   "volume_cm3": 31.8,
+   "mass_g": 41.1,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.9,
+    143.6,
+    34.9
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 2,
+   "saddles": 1,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm__4__1",
+     "strut_body": "world",
+     "along_mm": 50.0,
+     "face": 2,
+     "standoff_mm": 18.0,
+     "site": [
+      -43.32080078125,
+      50.25
+     ],
+     "q_world": [
+      -0.1184015810515415,
+      -0.1693944834390459,
+      1.7097791203348545
+     ],
+     "n_world": [
+      -0.9268750377891456,
+      -6.55652412528962e-07,
+      0.3753700365278768
+     ],
+     "mag_file": "BU-R_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_150mm__4__1",
+     "strut_body": "world",
+     "along_mm": 110.0,
+     "face": 2,
+     "standoff_mm": 18.0,
+     "site": [
+      8.983576774597168,
+      23.25
+     ],
+     "q_world": [
+      -0.1292235634897487,
+      -0.11677484701641015,
+      1.6830572461704782
+     ],
+     "n_world": [
+      -0.9268750377891456,
+      -6.55652412528962e-07,
+      0.3753700365278768
+     ],
+     "mag_file": "BU-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.998825601879037,
+     "height_mm": 5.983907391902838,
+     "ok": true,
+     "volume_cm3": 1.811222460179502,
+     "watertight": true,
+     "site": [
+      37.331748962402344,
+      -60.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.14808130956881033,
+      -0.09059963077568814,
+      1.6064765746576788
+     ],
+     "n_world": [
+      -0.9985430740476248,
+      -0.0316682816653714,
+      -0.04357204955364302
+     ],
+     "file": "BU-R_seat3",
+     "mag_file": "BU-R_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "LB": {
+   "id": "LB",
+   "name": "Lumbar blade",
+   "region": "plate",
+   "body": "world",
+   "tone": "B",
+   "volume_cm3": 46.1,
+   "mass_g": 59.5,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    186.2,
+    128.0,
+    33.9
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 3,
+   "saddles": 0,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_200mm__3__1",
+     "strut_body": "world",
+     "along_mm": 86.0,
+     "face": 1,
+     "standoff_mm": 29.5,
+     "site": [
+      -70.19468688964844,
+      47.25
+     ],
+     "q_world": [
+      -0.11255162415938483,
+      0.0007996580735174409,
+      1.4082238190997205
+     ],
+     "n_world": [
+      -0.9999694039584571,
+      2.4847711307582863e-07,
+      -0.007822477031343776
+     ],
+     "mag_file": "LB_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_200mm__6__1",
+     "strut_body": "world",
+     "along_mm": 86.0,
+     "face": 0,
+     "standoff_mm": 29.5,
+     "site": [
+      70.19468688964844,
+      47.25
+     ],
+     "q_world": [
+      -0.11255162412090684,
+      -0.1402404276656621,
+      1.4082237860448383
+     ],
+     "n_world": [
+      -0.9999694047743379,
+      6.841955836966134e-08,
+      -0.007822372737960302
+     ],
+     "mag_file": "LB_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "torso_2020_350mm_1",
+     "strut_body": "world",
+     "along_mm": 68.0,
+     "face": 2,
+     "standoff_mm": 31.0,
+     "site": [
+      0.0,
+      15.25
+     ],
+     "q_world": [
+      -0.11296738402188031,
+      -0.06971980328153639,
+      1.3786682205785323
+     ],
+     "n_world": [
+      -0.996194714861832,
+      7.941466328366867e-08,
+      -0.08715555106444654
+     ],
+     "mag_file": "LB_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FL-L": {
+   "id": "FL-L",
+   "name": "Flank, front (wraps the lower front corner of the core)",
+   "region": "torso",
+   "body": "world",
+   "tone": "B",
+   "volume_cm3": 50.3,
+   "mass_g": 64.9,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    166.4,
+    241.7,
+    46.7
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6928948913681738,
+     "height_mm": 5.751770839740079,
+     "ok": true,
+     "volume_cm3": 2.382804399755367,
+     "watertight": true,
+     "site": [
+      -56.65048599243164,
+      -112.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.0976388938552982,
+      0.03040928242978263,
+      1.302883573588291
+     ],
+     "n_world": [
+      0.9925440875226301,
+      0.0017438162815464277,
+      -0.12184107467138301
+     ],
+     "file": "FL-L_seat1",
+     "mag_file": "FL-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6048150322959484,
+     "height_mm": 6.668727191226087,
+     "ok": true,
+     "volume_cm3": 2.753505089896959,
+     "watertight": true,
+     "site": [
+      -17.016685485839844,
+      -30.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.08780578854448247,
+      0.06915884729131609,
+      1.3846130397345107
+     ],
+     "n_world": [
+      0.6679277781880296,
+      0.7409378516091115,
+      -0.06981533355976226
+     ],
+     "file": "FL-L_seat2",
+     "mag_file": "FL-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6177334116265414,
+     "height_mm": 3.4734636057253816,
+     "ok": true,
+     "volume_cm3": 1.9431587000118893,
+     "watertight": true,
+     "site": [
+      -23.909521102905273,
+      -74.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.09104130161844559,
+      0.06205272103138922,
+      1.3406181664260028
+     ],
+     "n_world": [
+      0.6750855466815358,
+      0.7343275755589859,
+      -0.07080123576976903
+     ],
+     "file": "FL-L_seat3",
+     "mag_file": "FL-L_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FL-R": {
+   "id": "FL-R",
+   "name": "Flank, front (wraps the lower front corner of the core)",
+   "region": "torso",
+   "body": "world",
+   "tone": "B",
+   "volume_cm3": 50.3,
+   "mass_g": 64.9,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    166.4,
+    241.7,
+    46.7
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6928948913681738,
+     "height_mm": 5.751770839740079,
+     "ok": true,
+     "volume_cm3": 2.382804399755367,
+     "watertight": true,
+     "site": [
+      -56.65048599243164,
+      -112.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.0976388938552982,
+      -0.16980928242978263,
+      1.302883573588291
+     ],
+     "n_world": [
+      0.9925440875226301,
+      -0.0017438162815464277,
+      -0.12184107467138301
+     ],
+     "file": "FL-R_seat1",
+     "mag_file": "FL-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6048150322959484,
+     "height_mm": 6.668727191226087,
+     "ok": true,
+     "volume_cm3": 2.753505089896959,
+     "watertight": true,
+     "site": [
+      -17.016685485839844,
+      -30.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.08780578854448247,
+      -0.20855884729131607,
+      1.3846130397345107
+     ],
+     "n_world": [
+      0.6679277781880296,
+      -0.7409378516091115,
+      -0.06981533355976226
+     ],
+     "file": "FL-R_seat2",
+     "mag_file": "FL-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6177334116265414,
+     "height_mm": 3.4734636057253816,
+     "ok": true,
+     "volume_cm3": 1.9431587000118893,
+     "watertight": true,
+     "site": [
+      -23.909521102905273,
+      -74.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.09104130161844559,
+      -0.20145272103138923,
+      1.3406181664260028
+     ],
+     "n_world": [
+      0.6750855466815358,
+      -0.7343275755589859,
+      -0.07080123576976903
+     ],
+     "file": "FL-R_seat3",
+     "mag_file": "FL-R_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "RL-L": {
+   "id": "RL-L",
+   "name": "Flank, rear",
+   "region": "torso",
+   "body": "world",
+   "tone": "B",
+   "volume_cm3": 59.3,
+   "mass_g": 76.5,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    133.7,
+    235.1,
+    96.5
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6928948913681738,
+     "height_mm": 7.2832533677951865,
+     "ok": true,
+     "volume_cm3": 2.679365928481731,
+     "watertight": true,
+     "site": [
+      58.11051559448242,
+      -72.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.08411307560744298,
+      0.04615720333859516,
+      1.3427935460044704
+     ],
+     "n_world": [
+      -0.9945183493315595,
+      5.420986578506164e-07,
+      -0.10452807778279964
+     ],
+     "file": "RL-L_seat1",
+     "mag_file": "RL-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 0.8831473869641808,
+     "contact": 0.7134468584850264,
+     "height_mm": 15.48723950410429,
+     "ok": true,
+     "volume_cm3": 4.5046065929946595,
+     "watertight": true,
+     "site": [
+      54.60195541381836,
+      -12.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.09041925846093528,
+      0.058779053981236944,
+      1.4027935441530275
+     ],
+     "n_world": [
+      -0.9945187664690729,
+      1.7616233796745427e-05,
+      -0.10452772173606675
+     ],
+     "file": "RL-L_seat2",
+     "mag_file": "RL-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5913094539048738,
+     "height_mm": 11.238489505721104,
+     "ok": true,
+     "volume_cm3": 3.5120858886422424,
+     "watertight": true,
+     "site": [
+      58.11051559448242,
+      -42.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.0872661974019119,
+      0.0500317650546046,
+      1.3727935459282061
+     ],
+     "n_world": [
+      -0.9945184669286782,
+      1.6910935375928478e-06,
+      -0.10452806311657684
+     ],
+     "file": "RL-L_seat3",
+     "mag_file": "RL-L_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 150.0,
+   "tie_points": 3
+  },
+  "RL-R": {
+   "id": "RL-R",
+   "name": "Flank, rear",
+   "region": "torso",
+   "body": "world",
+   "tone": "B",
+   "volume_cm3": 59.3,
+   "mass_g": 76.5,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    133.7,
+    235.1,
+    96.5
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6928948913681738,
+     "height_mm": 7.2832533677951865,
+     "ok": true,
+     "volume_cm3": 2.679365928481731,
+     "watertight": true,
+     "site": [
+      58.11051559448242,
+      -72.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.08411307560744298,
+      -0.18555720333859516,
+      1.3427935460044704
+     ],
+     "n_world": [
+      -0.9945183493315595,
+      -5.420986578506164e-07,
+      -0.10452807778279964
+     ],
+     "file": "RL-R_seat1",
+     "mag_file": "RL-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 0.8831473869641808,
+     "contact": 0.7134468584850264,
+     "height_mm": 15.48723950410429,
+     "ok": true,
+     "volume_cm3": 4.5046065929946595,
+     "watertight": true,
+     "site": [
+      54.60195541381836,
+      -12.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.09041925846093528,
+      -0.19817905398123695,
+      1.4027935441530275
+     ],
+     "n_world": [
+      -0.9945187664690729,
+      -1.7616233796745427e-05,
+      -0.10452772173606675
+     ],
+     "file": "RL-R_seat2",
+     "mag_file": "RL-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5913094539048738,
+     "height_mm": 11.238489505721104,
+     "ok": true,
+     "volume_cm3": 3.5120858886422424,
+     "watertight": true,
+     "site": [
+      58.11051559448242,
+      -42.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.0872661974019119,
+      -0.1894317650546046,
+      1.3727935459282061
+     ],
+     "n_world": [
+      -0.9945184669286782,
+      -1.6910935375928478e-06,
+      -0.10452806311657684
+     ],
+     "file": "RL-R_seat3",
+     "mag_file": "RL-R_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 150.0,
+   "tie_points": 3
+  },
+  "PF": {
+   "id": "PF",
+   "name": "Belt blade (carries the breastplate's V down the pelvis)",
+   "region": "pelvis",
+   "body": "world",
+   "tone": "B",
+   "volume_cm3": 26.1,
+   "mass_g": 33.6,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    115.3,
+    129.7,
+    25.3
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 2,
+   "saddles": 1,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "pelvicgirdle_100m__1__1",
+     "strut_body": "world",
+     "along_mm": 80.0,
+     "face": 0,
+     "standoff_mm": 16.5,
+     "site": [
+      -29.919055938720703,
+      -30.25
+     ],
+     "q_world": [
+      0.1266680231690407,
+      -0.099720297306776,
+      1.1976704597473145
+     ],
+     "n_world": [
+      1.0,
+      2.5493073130210355e-33,
+      -3.061615857326511e-17
+     ],
+     "mag_file": "PF_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "pelvicgirdle_100m__1__1",
+     "strut_body": "world",
+     "along_mm": 20.0,
+     "face": 0,
+     "standoff_mm": 16.5,
+     "site": [
+      29.451570510864258,
+      -30.25
+     ],
+     "q_world": [
+      0.1266680231690407,
+      -0.03972029730677602,
+      1.1976704597473145
+     ],
+     "n_world": [
+      1.0,
+      2.5493073130210355e-33,
+      -3.061615857326511e-17
+     ],
+     "mag_file": "PF_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.9559600704638873,
+     "height_mm": 5.4165704360874205,
+     "ok": true,
+     "volume_cm3": 1.6884325079903544,
+     "watertight": true,
+     "site": [
+      -0.467485249042511,
+      49.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.14021525570381588,
+      -0.07016655287155402,
+      1.277185304428538
+     ],
+     "n_world": [
+      0.999763157531708,
+      -7.42304774560099e-08,
+      0.021565190830067964
+     ],
+     "file": "PF_seat3",
+     "mag_file": "PF_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "PB": {
+   "id": "PB",
+   "name": "Belt, rear plate (over the two rear hip motors)",
+   "region": "pelvis",
+   "body": "world",
+   "tone": "A",
+   "volume_cm3": 63.5,
+   "mass_g": 82.0,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    182.6,
+    157.6,
+    182.6
+   ],
+   "watertight": true,
+   "tris": 349998,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.4321785085143864,
+     "height_mm": 2.7510457189140585,
+     "ok": true,
+     "volume_cm3": 1.9672320952785252,
+     "watertight": true,
+     "site": [
+      79.04240417480469,
+      -65.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.1648467550478217,
+      -0.14151044805844984,
+      1.1547522014117126
+     ],
+     "n_world": [
+      -0.7063877196989793,
+      -0.2177315238662566,
+      -0.6735002714831867
+     ],
+     "file": "PB_seat1",
+     "mag_file": "PB_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.3106283029947152,
+     "height_mm": 11.889781741572786,
+     "ok": true,
+     "volume_cm3": 3.727909253306302,
+     "watertight": true,
+     "site": [
+      -50.34112548828125,
+      -59.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.1732979488160315,
+      -0.022611519418513568,
+      1.1605937508698019
+     ],
+     "n_world": [
+      -0.7657798487092689,
+      0.0093841767065997,
+      -0.6430290134234737
+     ],
+     "file": "PB_seat2",
+     "mag_file": "PB_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.4873752201996477,
+     "height_mm": 26.486891027520844,
+     "ok": true,
+     "volume_cm3": 7.576134907003477,
+     "watertight": true,
+     "site": [
+      -94.07640075683594,
+      54.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.175706469044172,
+      0.02463849570248736,
+      1.2686536733834495
+     ],
+     "n_world": [
+      -0.8191230557876429,
+      0.2823761872551907,
+      0.4992935801058813
+     ],
+     "file": "PB_seat3",
+     "mag_file": "PB_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5049911920140928,
+     "height_mm": 26.62750516524781,
+     "ok": true,
+     "volume_cm3": 7.613738243713974,
+     "watertight": true,
+     "site": [
+      93.6208267211914,
+      54.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.17588382561662497,
+      -0.16366882292715465,
+      1.2685668739509768
+     ],
+     "n_world": [
+      -0.8150874445825704,
+      -0.26340881481435285,
+      0.5159857786583083
+     ],
+     "file": "PB_seat4",
+     "mag_file": "PB_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "UA-L": {
+   "id": "UA-L",
+   "name": "Upper-arm shell",
+   "region": "upper_arm",
+   "body": "LH_RMD_X8_Pro_MIR8_MIR1__3__1",
+   "tone": "A",
+   "volume_cm3": 62.0,
+   "mass_g": 80.0,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.1,
+    196.8,
+    86.8
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5478567234292425,
+     "height_mm": 9.335489055423189,
+     "ok": true,
+     "volume_cm3": 2.7126596598877697,
+     "watertight": true,
+     "site": [
+      -66.20585632324219,
+      5.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.0225100758127329,
+      0.22008852106698062,
+      1.4122500000000002
+     ],
+     "n_world": [
+      0.9989604403457137,
+      0.04549905193711854,
+      -2.121592605919857e-16
+     ],
+     "file": "UA-L_seat1",
+     "mag_file": "UA-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6523781561949501,
+     "height_mm": 6.8519673175194455,
+     "ok": true,
+     "volume_cm3": 2.374471812831433,
+     "watertight": true,
+     "site": [
+      5.685267448425293,
+      49.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.04413209360126794,
+      0.2580063050655046,
+      1.45625
+     ],
+     "n_world": [
+      -0.031662636891939475,
+      0.9994943711024028,
+      9.21019046441521e-15
+     ],
+     "file": "UA-L_seat2",
+     "mag_file": "UA-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 0.7357604227833235,
+     "contact": 0.5719318849089842,
+     "height_mm": 7.09623947818532,
+     "ok": true,
+     "volume_cm3": 2.623805838842234,
+     "watertight": true,
+     "site": [
+      -3.117727279663086,
+      -40.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.03301314844702228,
+      0.25815850835047616,
+      1.36625
+     ],
+     "n_world": [
+      0.002994618642944884,
+      0.9999912732799102,
+      9.214775003772444e-15
+     ],
+     "file": "UA-L_seat3",
+     "mag_file": "UA-L_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7169700528479155,
+     "height_mm": 15.433609042825152,
+     "ok": true,
+     "volume_cm3": 4.03565707517028,
+     "watertight": true,
+     "site": [
+      65.83906555175781,
+      21.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.09395298773734934,
+      0.21838454422513215,
+      1.42825
+     ],
+     "n_world": [
+      -0.9968747167139262,
+      0.07894597264774621,
+      2.7848509572516205e-14
+     ],
+     "file": "UA-L_seat4",
+     "mag_file": "UA-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "UA-R": {
+   "id": "UA-R",
+   "name": "Upper-arm shell",
+   "region": "upper_arm",
+   "body": "RH_RMD_X8_Pro_MIR8_MIR1__3__1",
+   "tone": "A",
+   "volume_cm3": 62.0,
+   "mass_g": 80.0,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.1,
+    196.8,
+    86.8
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5478567234292425,
+     "height_mm": 9.335489055423189,
+     "ok": true,
+     "volume_cm3": 2.7126596598877697,
+     "watertight": true,
+     "site": [
+      -66.20585632324219,
+      5.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.0225100758127329,
+      -0.3594885210669806,
+      1.4122500000000002
+     ],
+     "n_world": [
+      0.9989604403457137,
+      -0.04549905193711854,
+      -2.121592605919857e-16
+     ],
+     "file": "UA-R_seat1",
+     "mag_file": "UA-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6523781561949501,
+     "height_mm": 6.8519673175194455,
+     "ok": true,
+     "volume_cm3": 2.374471812831433,
+     "watertight": true,
+     "site": [
+      5.685267448425293,
+      49.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.04413209360126794,
+      -0.39740630506550456,
+      1.45625
+     ],
+     "n_world": [
+      -0.031662636891939475,
+      -0.9994943711024028,
+      9.21019046441521e-15
+     ],
+     "file": "UA-R_seat2",
+     "mag_file": "UA-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 0.7357604227833235,
+     "contact": 0.5719318849089842,
+     "height_mm": 7.09623947818532,
+     "ok": true,
+     "volume_cm3": 2.623805838842234,
+     "watertight": true,
+     "site": [
+      -3.117727279663086,
+      -40.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.03301314844702228,
+      -0.3975585083504761,
+      1.36625
+     ],
+     "n_world": [
+      0.002994618642944884,
+      -0.9999912732799102,
+      9.214775003772444e-15
+     ],
+     "file": "UA-R_seat3",
+     "mag_file": "UA-R_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7169700528479155,
+     "height_mm": 15.433609042825152,
+     "ok": true,
+     "volume_cm3": 4.03565707517028,
+     "watertight": true,
+     "site": [
+      65.83906555175781,
+      21.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.09395298773734934,
+      -0.3577845442251322,
+      1.42825
+     ],
+     "n_world": [
+      -0.9968747167139262,
+      -0.07894597264774621,
+      2.7848509572516205e-14
+     ],
+     "file": "UA-R_seat4",
+     "mag_file": "UA-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "UI-L": {
+   "id": "UI-L",
+   "name": "Upper-arm shell, inboard",
+   "region": "upper_arm",
+   "body": "LH_RMD_X8_Pro_MIR8_MIR1__3__1",
+   "tone": "B",
+   "volume_cm3": 15.8,
+   "mass_g": 20.4,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    77.1,
+    138.4,
+    18.7
+   ],
+   "watertight": true,
+   "tris": 287232,
+   "magnets": 2,
+   "tslot": 0,
+   "saddles": 2,
+   "mounts_requested": 2,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 0.9970640046975925,
+     "contact": 0.7075748678802114,
+     "height_mm": 29.09155485785225,
+     "ok": true,
+     "volume_cm3": 7.8419778733456456,
+     "watertight": true,
+     "site": [
+      -5.414614677429199,
+      -64.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.041258757896918685,
+      0.13711198259500926,
+      1.3422500000000002
+     ],
+     "n_world": [
+      -0.11824611492037641,
+      -0.9929789615013099,
+      -2.2599762828052832e-15
+     ],
+     "file": "UI-L_seat1",
+     "mag_file": "UI-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7128596594245449,
+     "height_mm": 29.713980467718642,
+     "ok": true,
+     "volume_cm3": 8.107678488874631,
+     "watertight": true,
+     "site": [
+      1.2495265007019043,
+      -30.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.03574497344543209,
+      0.1367167894696228,
+      1.3762500000000002
+     ],
+     "n_world": [
+      -0.023737093666923607,
+      -0.9997129403034748,
+      -2.2753081614857373e-15
+     ],
+     "file": "UI-L_seat2",
+     "mag_file": "UI-L_mag2"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "UI-R": {
+   "id": "UI-R",
+   "name": "Upper-arm shell, inboard",
+   "region": "upper_arm",
+   "body": "RH_RMD_X8_Pro_MIR8_MIR1__3__1",
+   "tone": "B",
+   "volume_cm3": 15.8,
+   "mass_g": 20.4,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    77.1,
+    138.4,
+    18.7
+   ],
+   "watertight": true,
+   "tris": 287232,
+   "magnets": 2,
+   "tslot": 0,
+   "saddles": 2,
+   "mounts_requested": 2,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 0.9970640046975925,
+     "contact": 0.7075748678802114,
+     "height_mm": 29.09155485785225,
+     "ok": true,
+     "volume_cm3": 7.8419778733456456,
+     "watertight": true,
+     "site": [
+      -5.414614677429199,
+      -64.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.041258757896918685,
+      -0.27651198259500925,
+      1.3422500000000002
+     ],
+     "n_world": [
+      -0.11824611492037641,
+      0.9929789615013099,
+      -2.2599762828052832e-15
+     ],
+     "file": "UI-R_seat1",
+     "mag_file": "UI-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7128596594245449,
+     "height_mm": 29.713980467718642,
+     "ok": true,
+     "volume_cm3": 8.107678488874631,
+     "watertight": true,
+     "site": [
+      1.2495265007019043,
+      -30.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.03574497344543209,
+      -0.2761167894696228,
+      1.3762500000000002
+     ],
+     "n_world": [
+      -0.023737093666923607,
+      0.9997129403034748,
+      -2.2753081614857373e-15
+     ],
+     "file": "UI-R_seat2",
+     "mag_file": "UI-R_mag2"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FA-L": {
+   "id": "FA-L",
+   "name": "Forearm cuff",
+   "region": "forearm",
+   "body": "LH_6mm_bearing__4__1",
+   "tone": "B",
+   "volume_cm3": 21.7,
+   "mass_g": 27.9,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    109.8,
+    110.8,
+    104.1
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5484439224897241,
+     "height_mm": 4.779516993126455,
+     "ok": true,
+     "volume_cm3": 2.183983778202074,
+     "watertight": true,
+     "site": [
+      -12.622132301330566,
+      26.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.02096994292716107,
+      0.23587870900922253,
+      1.28825
+     ],
+     "n_world": [
+      0.17232434195737445,
+      0.9850360782003919,
+      -4.593159426250049e-15
+     ],
+     "file": "FA-L_seat1",
+     "mag_file": "FA-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.8620082207868467,
+     "height_mm": 5.172477163601657,
+     "ok": true,
+     "volume_cm3": 1.801847328449523,
+     "watertight": true,
+     "site": [
+      59.039005279541016,
+      -17.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.08520144148755338,
+      0.20710029577585828,
+      1.2442499999999999
+     ],
+     "n_world": [
+      -0.9832669927086761,
+      0.18214796977645176,
+      4.145612574969735e-16
+     ],
+     "file": "FA-L_seat2",
+     "mag_file": "FA-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7187316500293599,
+     "height_mm": 5.34064679431999,
+     "ok": true,
+     "volume_cm3": 1.9727572424355808,
+     "watertight": true,
+     "site": [
+      16.693788528442383,
+      -7.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.054004419311043106,
+      0.23581402618282482,
+      1.2542499999999999
+     ],
+     "n_world": [
+      -0.17881041529431832,
+      0.9838794344265253,
+      -4.587767426266065e-15
+     ],
+     "file": "FA-L_seat3",
+     "mag_file": "FA-L_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FA-R": {
+   "id": "FA-R",
+   "name": "Forearm cuff",
+   "region": "forearm",
+   "body": "RH_6mm_bearing__4__1",
+   "tone": "B",
+   "volume_cm3": 21.7,
+   "mass_g": 27.9,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    109.8,
+    110.8,
+    104.1
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5484439224897241,
+     "height_mm": 4.779516993126455,
+     "ok": true,
+     "volume_cm3": 2.183983778202074,
+     "watertight": true,
+     "site": [
+      -12.622132301330566,
+      26.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.02096994292716107,
+      -0.37527870900922256,
+      1.28825
+     ],
+     "n_world": [
+      0.17232434195737445,
+      -0.9850360782003919,
+      -4.593159426250049e-15
+     ],
+     "file": "FA-R_seat1",
+     "mag_file": "FA-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.8620082207868467,
+     "height_mm": 5.172477163601657,
+     "ok": true,
+     "volume_cm3": 1.801847328449523,
+     "watertight": true,
+     "site": [
+      59.039005279541016,
+      -17.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.08520144148755338,
+      -0.3465002957758583,
+      1.2442499999999999
+     ],
+     "n_world": [
+      -0.9832669927086761,
+      -0.18214796977645176,
+      4.145612574969735e-16
+     ],
+     "file": "FA-R_seat2",
+     "mag_file": "FA-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7187316500293599,
+     "height_mm": 5.34064679431999,
+     "ok": true,
+     "volume_cm3": 1.9727572424355808,
+     "watertight": true,
+     "site": [
+      16.693788528442383,
+      -7.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.054004419311043106,
+      -0.37521402618282484,
+      1.2542499999999999
+     ],
+     "n_world": [
+      -0.17881041529431832,
+      -0.9838794344265253,
+      -4.587767426266065e-15
+     ],
+     "file": "FA-R_seat3",
+     "mag_file": "FA-R_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FI-L": {
+   "id": "FI-L",
+   "name": "Forearm cuff, inboard",
+   "region": "forearm",
+   "body": "LH_6mm_bearing__4__1",
+   "tone": "B",
+   "volume_cm3": 6.7,
+   "mass_g": 8.7,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    77.3,
+    69.6,
+    18.8
+   ],
+   "watertight": true,
+   "tris": 123220,
+   "magnets": 1,
+   "tslot": 0,
+   "saddles": 1,
+   "mounts_requested": 1,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6177334116265414,
+     "height_mm": 16.466739125178396,
+     "ok": true,
+     "volume_cm3": 4.812932307666076,
+     "watertight": true,
+     "site": [
+      -5.90085506439209,
+      24.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.039956017428585865,
+      0.13700558370640264,
+      1.28625
+     ],
+     "n_world": [
+      -0.09134874488197388,
+      -0.9958139952376461,
+      -9.176279182734529e-15
+     ],
+     "file": "FI-L_seat1",
+     "mag_file": "FI-L_mag1"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FI-R": {
+   "id": "FI-R",
+   "name": "Forearm cuff, inboard",
+   "region": "forearm",
+   "body": "RH_6mm_bearing__4__1",
+   "tone": "B",
+   "volume_cm3": 6.7,
+   "mass_g": 8.7,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    77.3,
+    69.6,
+    18.8
+   ],
+   "watertight": true,
+   "tris": 123220,
+   "magnets": 1,
+   "tslot": 0,
+   "saddles": 1,
+   "mounts_requested": 1,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6177334116265414,
+     "height_mm": 16.466739125178396,
+     "ok": true,
+     "volume_cm3": 4.812932307666076,
+     "watertight": true,
+     "site": [
+      -5.90085506439209,
+      24.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.039956017428585865,
+      -0.27640558370640267,
+      1.28625
+     ],
+     "n_world": [
+      -0.09134874488197388,
+      0.9958139952376461,
+      -9.176279182734529e-15
+     ],
+     "file": "FI-R_seat1",
+     "mag_file": "FI-R_mag1"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "TF-L": {
+   "id": "TF-L",
+   "name": "Thigh shell, front and outboard",
+   "region": "thigh_front",
+   "body": "LL_bearingstrap_1",
+   "tone": "A",
+   "volume_cm3": 116.5,
+   "mass_g": 150.3,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    169.5,
+    245.3,
+    127.0
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 4,
+   "saddles": 0,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_150mm__1___1__1",
+     "strut_body": "LL_bearingstrap_inner_thigh_1",
+     "along_mm": 56.0,
+     "face": 3,
+     "standoff_mm": 27.0,
+     "site": [
+      -85.8772964477539,
+      104.25
+     ],
+     "q_world": [
+      0.09155573410429074,
+      -0.0256525035779296,
+      1.029132110371747
+     ],
+     "n_world": [
+      -0.002387680725736869,
+      -0.9848064431394604,
+      -0.17363919065624792
+     ],
+     "mag_file": "TF-L_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__2__1",
+     "strut_body": "LL_bearingstrap_1",
+     "along_mm": 248.0,
+     "face": 1,
+     "standoff_mm": 17.0,
+     "site": [
+      37.201908111572266,
+      -101.75
+     ],
+     "q_world": [
+      0.09032595578334471,
+      0.055654845445923376,
+      0.8198810433279958
+     ],
+     "n_world": [
+      7.900858956461663e-14,
+      0.9848077880460289,
+      -0.17364797898014203
+     ],
+     "mag_file": "TF-L_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__2__1",
+     "strut_body": "LL_bearingstrap_1",
+     "along_mm": 38.0,
+     "face": 1,
+     "standoff_mm": 17.0,
+     "site": [
+      54.93365478515625,
+      105.25
+     ],
+     "q_world": [
+      0.09179196608748262,
+      0.09212003244511222,
+      1.026685639386455
+     ],
+     "n_world": [
+      7.900858956461663e-14,
+      0.9848077880460289,
+      -0.17364797898014203
+     ],
+     "mag_file": "TF-L_mag3"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_100mm__12__1",
+     "strut_body": "LL_bearingstrap_inner_thigh_1",
+     "along_mm": 20.0,
+     "face": 1,
+     "standoff_mm": 17.0,
+     "site": [
+      -37.89727020263672,
+      -1.75
+     ],
+     "q_world": [
+      0.10083095759966086,
+      0.0039797091399984275,
+      0.9185342395049545
+     ],
+     "n_world": [
+      0.9999756305433068,
+      -0.0012123432052459535,
+      -0.006875212248981138
+     ],
+     "mag_file": "TF-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 194.0,
+   "tie_points": 4
+  },
+  "TF-R": {
+   "id": "TF-R",
+   "name": "Thigh shell, front and outboard",
+   "region": "thigh_front",
+   "body": "RL_bearingstrap_1",
+   "tone": "A",
+   "volume_cm3": 116.5,
+   "mass_g": 150.3,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    169.5,
+    245.3,
+    127.0
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 4,
+   "saddles": 0,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_150mm__1___1__1",
+     "strut_body": "RL_bearingstrap_inner_thigh_1",
+     "along_mm": 56.0,
+     "face": 3,
+     "standoff_mm": 27.0,
+     "site": [
+      -85.8772964477539,
+      104.25
+     ],
+     "q_world": [
+      0.09155573410429074,
+      -0.1137474964220704,
+      1.029132110371747
+     ],
+     "n_world": [
+      -0.002387680725736869,
+      0.9848064431394604,
+      -0.17363919065624792
+     ],
+     "mag_file": "TF-R_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__2__1",
+     "strut_body": "RL_bearingstrap_1",
+     "along_mm": 248.0,
+     "face": 1,
+     "standoff_mm": 17.0,
+     "site": [
+      37.201908111572266,
+      -101.75
+     ],
+     "q_world": [
+      0.09032595578334471,
+      -0.19505484544592339,
+      0.8198810433279958
+     ],
+     "n_world": [
+      7.900858956461663e-14,
+      -0.9848077880460289,
+      -0.17364797898014203
+     ],
+     "mag_file": "TF-R_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__2__1",
+     "strut_body": "RL_bearingstrap_1",
+     "along_mm": 38.0,
+     "face": 1,
+     "standoff_mm": 17.0,
+     "site": [
+      54.93365478515625,
+      105.25
+     ],
+     "q_world": [
+      0.09179196608748262,
+      -0.2315200324451122,
+      1.026685639386455
+     ],
+     "n_world": [
+      7.900858956461663e-14,
+      -0.9848077880460289,
+      -0.17364797898014203
+     ],
+     "mag_file": "TF-R_mag3"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_100mm__12__1",
+     "strut_body": "RL_bearingstrap_inner_thigh_1",
+     "along_mm": 20.0,
+     "face": 1,
+     "standoff_mm": 17.0,
+     "site": [
+      -37.89727020263672,
+      -1.75
+     ],
+     "q_world": [
+      0.10083095759966086,
+      -0.14337970913999842,
+      0.9185342395049545
+     ],
+     "n_world": [
+      0.9999756305433068,
+      0.0012123432052459535,
+      -0.006875212248981138
+     ],
+     "mag_file": "TF-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 194.0,
+   "tie_points": 4
+  },
+  "TR-L": {
+   "id": "TR-L",
+   "name": "Thigh shell, rear",
+   "region": "thigh_rear",
+   "body": "LL_RMD_X10_S2_MIR4Rotor_1",
+   "tone": "B",
+   "volume_cm3": 60.9,
+   "mass_g": 78.6,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.8,
+    191.1,
+    96.2
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 2,
+   "saddles": 2,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__1__1",
+     "strut_body": "LL_RMD_X10_S2_MIR4Rotor_1",
+     "along_mm": 68.0,
+     "face": 3,
+     "standoff_mm": 17.0,
+     "site": [
+      -60.07988739013672,
+      -69.25
+     ],
+     "q_world": [
+      -0.015533893773852168,
+      0.05030063851213429,
+      0.7895118193561582
+     ],
+     "n_world": [
+      -1.764993547149621e-08,
+      0.9848078330015293,
+      -0.17364772402433412
+     ],
+     "mag_file": "TR-L_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__1__1",
+     "strut_body": "LL_RMD_X10_S2_MIR4Rotor_1",
+     "along_mm": 146.0,
+     "face": 3,
+     "standoff_mm": 17.0,
+     "site": [
+      -69.02034759521484,
+      7.75
+     ],
+     "q_world": [
+      -0.02083908648866134,
+      0.06381379555595607,
+      0.8661489481969997
+     ],
+     "n_world": [
+      -1.764993547149621e-08,
+      0.9848078330015293,
+      -0.17364772402433412
+     ],
+     "mag_file": "TR-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.44333529066353494,
+     "height_mm": 9.17787963687433,
+     "ok": true,
+     "volume_cm3": 3.332498368106453,
+     "watertight": true,
+     "site": [
+      -55.78846740722656,
+      69.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.04352640779109109,
+      0.077669839936012,
+      0.9253349446640818
+     ],
+     "n_world": [
+      -0.6909819122239768,
+      0.7121989559401846,
+      -0.12372501010478278
+     ],
+     "file": "TR-L_seat3",
+     "mag_file": "TR-L_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.630064591896653,
+     "height_mm": 4.09452539930328,
+     "ok": true,
+     "volume_cm3": 2.28503643204775,
+     "watertight": true,
+     "site": [
+      -48.63610076904297,
+      -30.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.03843852496234303,
+      0.06492808842237482,
+      0.8256372915044908
+     ],
+     "n_world": [
+      -0.6096394055361474,
+      0.7809143078662594,
+      -0.13602857554697237
+     ],
+     "file": "TR-L_seat4",
+     "mag_file": "TR-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "TR-R": {
+   "id": "TR-R",
+   "name": "Thigh shell, rear",
+   "region": "thigh_rear",
+   "body": "RL_RMD_X10_S2_MIR4Rotor_1",
+   "tone": "B",
+   "volume_cm3": 60.9,
+   "mass_g": 78.6,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.8,
+    191.1,
+    96.2
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 2,
+   "saddles": 2,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__1__1",
+     "strut_body": "RL_RMD_X10_S2_MIR4Rotor_1",
+     "along_mm": 68.0,
+     "face": 3,
+     "standoff_mm": 17.0,
+     "site": [
+      -60.07988739013672,
+      -69.25
+     ],
+     "q_world": [
+      -0.015533893773852168,
+      -0.18970063851213428,
+      0.7895118193561582
+     ],
+     "n_world": [
+      -1.764993547149621e-08,
+      -0.9848078330015293,
+      -0.17364772402433412
+     ],
+     "mag_file": "TR-R_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_2020_300mm__1__1",
+     "strut_body": "RL_RMD_X10_S2_MIR4Rotor_1",
+     "along_mm": 146.0,
+     "face": 3,
+     "standoff_mm": 17.0,
+     "site": [
+      -69.02034759521484,
+      7.75
+     ],
+     "q_world": [
+      -0.02083908648866134,
+      -0.20321379555595606,
+      0.8661489481969997
+     ],
+     "n_world": [
+      -1.764993547149621e-08,
+      -0.9848078330015293,
+      -0.17364772402433412
+     ],
+     "mag_file": "TR-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.44333529066353494,
+     "height_mm": 9.17787963687433,
+     "ok": true,
+     "volume_cm3": 3.332498368106453,
+     "watertight": true,
+     "site": [
+      -55.78846740722656,
+      69.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.04352640779109109,
+      -0.21706983993601198,
+      0.9253349446640818
+     ],
+     "n_world": [
+      -0.6909819122239768,
+      -0.7121989559401846,
+      -0.12372501010478278
+     ],
+     "file": "TR-R_seat3",
+     "mag_file": "TR-R_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.630064591896653,
+     "height_mm": 4.09452539930328,
+     "ok": true,
+     "volume_cm3": 2.28503643204775,
+     "watertight": true,
+     "site": [
+      -48.63610076904297,
+      -30.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.03843852496234303,
+      -0.20432808842237482,
+      0.8256372915044908
+     ],
+     "n_world": [
+      -0.6096394055361474,
+      -0.7809143078662594,
+      -0.13602857554697237
+     ],
+     "file": "TR-R_seat4",
+     "mag_file": "TR-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "HP-L": {
+   "id": "HP-L",
+   "name": "Hip cap",
+   "region": "hip",
+   "body": "LL_RMD_X10_S2_MIR4__3_Stator_1",
+   "tone": "A",
+   "volume_cm3": 24.5,
+   "mass_g": 31.6,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    119.0,
+    130.4,
+    89.6
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7756899588960657,
+     "height_mm": 13.954058926532387,
+     "ok": true,
+     "volume_cm3": 3.829987245109601,
+     "watertight": true,
+     "site": [
+      -19.973787307739258,
+      -57.77846145629883
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.009222962442378878,
+      0.09244745104272513,
+      1.0837607941594802
+     ],
+     "n_world": [
+      -0.00027408025686526913,
+      0.9977528426580428,
+      0.06693210853666948
+     ],
+     "file": "HP-L_seat1",
+     "mag_file": "HP-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5901350557839108,
+     "height_mm": 14.102050268419623,
+     "ok": true,
+     "volume_cm3": 4.0280951532247045,
+     "watertight": true,
+     "site": [
+      26.461000442504883,
+      72.1135025024414
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.10313014268327066,
+      0.0486240175242107,
+      1.113817802586467
+     ],
+     "n_world": [
+      0.9397721371676158,
+      0.0002991573355782956,
+      0.3417429662265315
+     ],
+     "file": "HP-L_seat2",
+     "mag_file": "HP-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6177334116265414,
+     "height_mm": 11.737628209443633,
+     "ok": true,
+     "volume_cm3": 3.942865704635101,
+     "watertight": true,
+     "site": [
+      37.38683319091797,
+      6.168351173400879
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.07230184788371424,
+      0.08903619071919522,
+      1.146773640195772
+     ],
+     "n_world": [
+      0.5237120874884782,
+      0.5268410612445835,
+      0.6694447458820971
+     ],
+     "file": "HP-L_seat3",
+     "mag_file": "HP-L_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.9359953024075162,
+     "height_mm": 24.062240484025324,
+     "ok": true,
+     "volume_cm3": 6.1838532082670294,
+     "watertight": true,
+     "site": [
+      -99.18607330322266,
+      20.15671730041504
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.08232918222979406,
+      0.02699755502719875,
+      1.051282055795607
+     ],
+     "n_world": [
+      0.4846684518292935,
+      7.028607260428643e-06,
+      -0.8746908887420065
+     ],
+     "file": "HP-L_seat4",
+     "mag_file": "HP-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "HP-R": {
+   "id": "HP-R",
+   "name": "Hip cap",
+   "region": "hip",
+   "body": "RL_RMD_X10_S2_MIR4__3_Stator_1",
+   "tone": "A",
+   "volume_cm3": 24.5,
+   "mass_g": 31.6,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    119.0,
+    130.4,
+    89.6
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.7756899588960657,
+     "height_mm": 13.954058926532387,
+     "ok": true,
+     "volume_cm3": 3.829987245109601,
+     "watertight": true,
+     "site": [
+      -19.973787307739258,
+      -57.77846145629883
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.009222962442378878,
+      -0.23184745104272514,
+      1.0837607941594802
+     ],
+     "n_world": [
+      -0.00027408025686526913,
+      -0.9977528426580428,
+      0.06693210853666948
+     ],
+     "file": "HP-R_seat1",
+     "mag_file": "HP-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.5901350557839108,
+     "height_mm": 14.102050268419623,
+     "ok": true,
+     "volume_cm3": 4.0280951532247045,
+     "watertight": true,
+     "site": [
+      26.461000442504883,
+      72.1135025024414
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.10313014268327066,
+      -0.1880240175242107,
+      1.113817802586467
+     ],
+     "n_world": [
+      0.9397721371676158,
+      -0.0002991573355782956,
+      0.3417429662265315
+     ],
+     "file": "HP-R_seat2",
+     "mag_file": "HP-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6177334116265414,
+     "height_mm": 11.737628209443633,
+     "ok": true,
+     "volume_cm3": 3.942865704635101,
+     "watertight": true,
+     "site": [
+      37.38683319091797,
+      6.168351173400879
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.07230184788371424,
+      -0.22843619071919521,
+      1.146773640195772
+     ],
+     "n_world": [
+      0.5237120874884782,
+      -0.5268410612445835,
+      0.6694447458820971
+     ],
+     "file": "HP-R_seat3",
+     "mag_file": "HP-R_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.9359953024075162,
+     "height_mm": 24.062240484025324,
+     "ok": true,
+     "volume_cm3": 6.1838532082670294,
+     "watertight": true,
+     "site": [
+      -99.18607330322266,
+      20.15671730041504
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.08232918222979406,
+      -0.16639755502719875,
+      1.051282055795607
+     ],
+     "n_world": [
+      0.4846684518292935,
+      -7.028607260428643e-06,
+      -0.8746908887420065
+     ],
+     "file": "HP-R_seat4",
+     "mag_file": "HP-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "SFU-L": {
+   "id": "SFU-L",
+   "name": "Greave, upper",
+   "region": "shin",
+   "body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+   "tone": "A",
+   "volume_cm3": 35.3,
+   "mass_g": 45.6,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    106.2,
+    172.8,
+    60.4
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 3,
+   "saddles": 0,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 194.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -24.013996124267578,
+      -68.25
+     ],
+     "q_world": [
+      0.09074848624767848,
+      0.014078117930518264,
+      0.44636130598529705
+     ],
+     "n_world": [
+      0.9997014897419916,
+      0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFU-L_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 86.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -24.013996124267578,
+      39.75
+     ],
+     "q_world": [
+      0.0881498982938939,
+      0.014072584158315842,
+      0.5543300390056666
+     ],
+     "n_world": [
+      0.9997014897419916,
+      0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFU-L_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 140.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -24.013996124267578,
+      -14.25
+     ],
+     "q_world": [
+      0.08944919227078618,
+      0.014075351044417055,
+      0.5003456724954818
+     ],
+     "n_world": [
+      0.9997014897419916,
+      0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFU-L_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "SFU-R": {
+   "id": "SFU-R",
+   "name": "Greave, upper",
+   "region": "shin",
+   "body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+   "tone": "A",
+   "volume_cm3": 35.3,
+   "mass_g": 45.6,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    106.2,
+    172.8,
+    60.4
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 3,
+   "tslot": 3,
+   "saddles": 0,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 194.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -24.013996124267578,
+      -68.25
+     ],
+     "q_world": [
+      0.09074848624767848,
+      -0.15347811793051827,
+      0.44636130598529705
+     ],
+     "n_world": [
+      0.9997014897419916,
+      -0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFU-R_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 86.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -24.013996124267578,
+      39.75
+     ],
+     "q_world": [
+      0.0881498982938939,
+      -0.15347258415831583,
+      0.5543300390056666
+     ],
+     "n_world": [
+      0.9997014897419916,
+      -0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFU-R_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 140.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -24.013996124267578,
+      -14.25
+     ],
+     "q_world": [
+      0.08944919227078618,
+      -0.15347535104441706,
+      0.5003456724954818
+     ],
+     "n_world": [
+      0.9997014897419916,
+      -0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFU-R_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "SFL-L": {
+   "id": "SFL-L",
+   "name": "Greave, lower",
+   "region": "shin",
+   "body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+   "tone": "A",
+   "volume_cm3": 29.0,
+   "mass_g": 37.4,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    108.5,
+    205.1,
+    79.6
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 3,
+   "saddles": 1,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 332.0,
+     "face": 0,
+     "standoff_mm": 11.0,
+     "site": [
+      -25.225200653076172,
+      -51.25
+     ],
+     "q_world": [
+      0.09406890418862546,
+      0.0140851888616658,
+      0.3084012582370471
+     ],
+     "n_world": [
+      0.9997014897419916,
+      0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFL-L_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 230.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -25.225200653076172,
+      50.75
+     ],
+     "q_world": [
+      0.09161468223227334,
+      0.014079962521252407,
+      0.41037172831184054
+     ],
+     "n_world": [
+      0.9997014897419916,
+      0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFL-L_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 284.0,
+     "face": 0,
+     "standoff_mm": 9.5,
+     "site": [
+      -25.225200653076172,
+      -3.25
+     ],
+     "q_world": [
+      0.09291397620916564,
+      0.014082729407353611,
+      0.35638736180165576
+     ],
+     "n_world": [
+      0.9997014897419916,
+      0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFL-L_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 1.0,
+     "height_mm": 3.167711379078088,
+     "ok": true,
+     "volume_cm3": 0.8831733967308169,
+     "watertight": true,
+     "site": [
+      -3.4398000240325928,
+      24.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.09571017111114122,
+      0.034767973668928295,
+      0.3841107137019955
+     ],
+     "n_world": [
+      0.9967490619083764,
+      0.07591890386977318,
+      0.026785826539340227
+     ],
+     "file": "SFL-L_seat4",
+     "mag_file": "SFL-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "SFL-R": {
+   "id": "SFL-R",
+   "name": "Greave, lower",
+   "region": "shin",
+   "body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+   "tone": "A",
+   "volume_cm3": 29.0,
+   "mass_g": 37.4,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    108.5,
+    205.1,
+    79.6
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 3,
+   "saddles": 1,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 332.0,
+     "face": 0,
+     "standoff_mm": 11.0,
+     "site": [
+      -25.225200653076172,
+      -51.25
+     ],
+     "q_world": [
+      0.09406890418862546,
+      -0.1534851888616658,
+      0.3084012582370471
+     ],
+     "n_world": [
+      0.9997014897419916,
+      -0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFL-R_mag1"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 230.0,
+     "face": 0,
+     "standoff_mm": 9.0,
+     "site": [
+      -25.225200653076172,
+      50.75
+     ],
+     "q_world": [
+      0.09161468223227334,
+      -0.1534799625212524,
+      0.41037172831184054
+     ],
+     "n_world": [
+      0.9997014897419916,
+      -0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFL-R_mag2"
+    },
+    {
+     "kind": "tslot",
+     "ok": true,
+     "strut": "leftleg_400mmexal_MIR2_MIR3_1",
+     "strut_body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+     "along_mm": 284.0,
+     "face": 0,
+     "standoff_mm": 9.5,
+     "site": [
+      -25.225200653076172,
+      -3.25
+     ],
+     "q_world": [
+      0.09291397620916564,
+      -0.1534827294073536,
+      0.35638736180165576
+     ],
+     "n_world": [
+      0.9997014897419916,
+      -0.004242601603281205,
+      0.024061000379848412
+     ],
+     "mag_file": "SFL-R_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 1.0,
+     "height_mm": 3.167711379078088,
+     "ok": true,
+     "volume_cm3": 0.8831733967308169,
+     "watertight": true,
+     "site": [
+      -3.4398000240325928,
+      24.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.09571017111114122,
+      -0.17416797366892828,
+      0.3841107137019955
+     ],
+     "n_world": [
+      0.9967490619083764,
+      -0.07591890386977318,
+      0.026785826539340227
+     ],
+     "file": "SFL-R_seat4",
+     "mag_file": "SFL-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "SR-L": {
+   "id": "SR-L",
+   "name": "Calf shell",
+   "region": "shin",
+   "body": "LL_double_bracket_10deg_MIR_MIR_MIR_1",
+   "tone": "B",
+   "volume_cm3": 66.6,
+   "mass_g": 86.0,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.9,
+    246.8,
+    93.0
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 0.47798003523194366,
+     "contact": 0.4709336465061656,
+     "height_mm": 4.354734234897763,
+     "ok": true,
+     "volume_cm3": 2.180813644484552,
+     "watertight": true,
+     "site": [
+      -57.28544235229492,
+      -109.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.015869166589604355,
+      0.051141201656644465,
+      0.3646351669015464
+     ],
+     "n_world": [
+      -0.7590233499651813,
+      0.009211771693251061,
+      -0.6509936349127745
+     ],
+     "file": "SR-L_seat1",
+     "mag_file": "SR-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6112742219612448,
+     "height_mm": 4.595188516019645,
+     "ok": true,
+     "volume_cm3": 1.9835673941868182,
+     "watertight": true,
+     "site": [
+      -13.91476058959961,
+      4.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.023912904069932434,
+      -0.00025350501726183194,
+      0.475249990816883
+     ],
+     "n_world": [
+      -0.999956098321867,
+      -0.008888807849901897,
+      1.7659840410224215e-06
+     ],
+     "file": "SR-L_seat2",
+     "mag_file": "SR-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.998825601879037,
+     "height_mm": 7.758651339430825,
+     "ok": true,
+     "volume_cm3": 2.060125366468531,
+     "watertight": true,
+     "site": [
+      -96.31906127929688,
+      48.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.018879507614923283,
+      0.06897487358982825,
+      0.5192499996861951
+     ],
+     "n_world": [
+      -1.6744993350870324e-05,
+      0.9999952831597075,
+      6.03470983462362e-08
+     ],
+     "file": "SR-L_seat3",
+     "mag_file": "SR-L_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 1.0,
+     "height_mm": 6.404851511596508,
+     "ok": true,
+     "volume_cm3": 1.3026472424695212,
+     "watertight": true,
+     "site": [
+      29.455921173095703,
+      -81.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.005968621853701242,
+      -0.03020632610764821,
+      0.38925000087706835
+     ],
+     "n_world": [
+      -0.001021949804908005,
+      -0.9999952712992859,
+      -1.6866697896689153e-07
+     ],
+     "file": "SR-L_seat4",
+     "mag_file": "SR-L_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "SR-R": {
+   "id": "SR-R",
+   "name": "Calf shell",
+   "region": "shin",
+   "body": "RL_double_bracket_10deg_MIR_MIR_MIR_1",
+   "tone": "B",
+   "volume_cm3": 66.6,
+   "mass_g": 86.0,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    131.9,
+    246.8,
+    93.0
+   ],
+   "watertight": true,
+   "tris": 350000,
+   "magnets": 4,
+   "tslot": 0,
+   "saddles": 4,
+   "mounts_requested": 4,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 0.47798003523194366,
+     "contact": 0.4709336465061656,
+     "height_mm": 4.354734234897763,
+     "ok": true,
+     "volume_cm3": 2.180813644484552,
+     "watertight": true,
+     "site": [
+      -57.28544235229492,
+      -109.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.015869166589604355,
+      -0.19054120165664445,
+      0.3646351669015464
+     ],
+     "n_world": [
+      -0.7590233499651813,
+      -0.009211771693251061,
+      -0.6509936349127745
+     ],
+     "file": "SR-R_seat1",
+     "mag_file": "SR-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6112742219612448,
+     "height_mm": 4.595188516019645,
+     "ok": true,
+     "volume_cm3": 1.9835673941868182,
+     "watertight": true,
+     "site": [
+      -13.91476058959961,
+      4.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      -0.023912904069932434,
+      -0.13914649498273818,
+      0.475249990816883
+     ],
+     "n_world": [
+      -0.999956098321867,
+      0.008888807849901897,
+      1.7659840410224215e-06
+     ],
+     "file": "SR-R_seat2",
+     "mag_file": "SR-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.998825601879037,
+     "height_mm": 7.758651339430825,
+     "ok": true,
+     "volume_cm3": 2.060125366468531,
+     "watertight": true,
+     "site": [
+      -96.31906127929688,
+      48.25
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.018879507614923283,
+      -0.20837487358982826,
+      0.5192499996861951
+     ],
+     "n_world": [
+      -1.6744993350870324e-05,
+      -0.9999952831597075,
+      6.03470983462362e-08
+     ],
+     "file": "SR-R_seat3",
+     "mag_file": "SR-R_mag3"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 1.0,
+     "height_mm": 6.404851511596508,
+     "ok": true,
+     "volume_cm3": 1.3026472424695212,
+     "watertight": true,
+     "site": [
+      29.455921173095703,
+      -81.75
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.005968621853701242,
+      -0.1091936738923518,
+      0.38925000087706835
+     ],
+     "n_world": [
+      -0.001021949804908005,
+      0.9999952712992859,
+      -1.6866697896689153e-07
+     ],
+     "file": "SR-R_seat4",
+     "mag_file": "SR-R_mag4"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FT-L": {
+   "id": "FT-L",
+   "name": "Toe shell",
+   "region": "foot",
+   "body": "LL_skateboard_bearing_left_2",
+   "tone": "A",
+   "volume_cm3": 28.0,
+   "mass_g": 36.2,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    113.6,
+    177.0,
+    49.4
+   ],
+   "watertight": true,
+   "tris": 349998,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.8901937756899589,
+     "height_mm": 6.020435191332258,
+     "ok": true,
+     "volume_cm3": 1.9452588334745615,
+     "watertight": true,
+     "site": [
+      66.31299591064453,
+      72.83262634277344
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.26957050515112224,
+      -0.018097822173325062,
+      0.16268065885565736
+     ],
+     "n_world": [
+      0.7681928215040977,
+      -0.58328797612093,
+      0.26389751365246394
+     ],
+     "file": "FT-L_seat1",
+     "mag_file": "FT-L_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6946564885496184,
+     "height_mm": 4.390785579654641,
+     "ok": true,
+     "volume_cm3": 1.896418527990779,
+     "watertight": true,
+     "site": [
+      -46.21814727783203,
+      54.87477111816406
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.2550006692394058,
+      0.05298251668192793,
+      0.1809303823481665
+     ],
+     "n_world": [
+      0.5038609498610076,
+      0.31656169150628594,
+      0.8036812126604895
+     ],
+     "file": "FT-L_seat2",
+     "mag_file": "FT-L_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 0.9213153258954786,
+     "contact": 0.904286553141515,
+     "height_mm": 4.518625210704568,
+     "ok": true,
+     "volume_cm3": 1.5891929463593226,
+     "watertight": true,
+     "site": [
+      9.31670093536377,
+      54.87477111816406
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.24702638075889993,
+      0.008684027810351064,
+      0.18475273674010262
+     ],
+     "n_world": [
+      0.1508962861729958,
+      -1.78220592894629e-05,
+      0.9885421911143364
+     ],
+     "file": "FT-L_seat3",
+     "mag_file": "FT-L_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  },
+  "FT-R": {
+   "id": "FT-R",
+   "name": "Toe shell",
+   "region": "foot",
+   "body": "RL_skateboard_bearing_left_2",
+   "tone": "A",
+   "volume_cm3": 28.0,
+   "mass_g": 36.2,
+   "material": "PLA-CF",
+   "bbox_mm": [
+    113.6,
+    177.0,
+    49.4
+   ],
+   "watertight": true,
+   "tris": 349998,
+   "magnets": 3,
+   "tslot": 0,
+   "saddles": 3,
+   "mounts_requested": 3,
+   "seats": [
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.8901937756899589,
+     "height_mm": 6.020435191332258,
+     "ok": true,
+     "volume_cm3": 1.9452588334745615,
+     "watertight": true,
+     "site": [
+      66.31299591064453,
+      72.83262634277344
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.26957050515112224,
+      -0.12130217782667493,
+      0.16268065885565736
+     ],
+     "n_world": [
+      0.7681928215040977,
+      0.58328797612093,
+      0.26389751365246394
+     ],
+     "file": "FT-R_seat1",
+     "mag_file": "FT-R_mag1"
+    },
+    {
+     "kind": "saddle",
+     "support": 1.0,
+     "contact": 0.6946564885496184,
+     "height_mm": 4.390785579654641,
+     "ok": true,
+     "volume_cm3": 1.896418527990779,
+     "watertight": true,
+     "site": [
+      -46.21814727783203,
+      54.87477111816406
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.2550006692394058,
+      -0.19238251668192793,
+      0.1809303823481665
+     ],
+     "n_world": [
+      0.5038609498610076,
+      -0.31656169150628594,
+      0.8036812126604895
+     ],
+     "file": "FT-R_seat2",
+     "mag_file": "FT-R_mag2"
+    },
+    {
+     "kind": "saddle",
+     "support": 0.9213153258954786,
+     "contact": 0.904286553141515,
+     "height_mm": 4.518625210704568,
+     "ok": true,
+     "volume_cm3": 1.5891929463593226,
+     "watertight": true,
+     "site": [
+      9.31670093536377,
+      54.87477111816406
+     ],
+     "standoff_mm": 5.2,
+     "q_world": [
+      0.24702638075889993,
+      -0.14808402781035107,
+      0.18475273674010262
+     ],
+     "n_world": [
+      0.1508962861729958,
+      1.78220592894629e-05,
+      0.9885421911143364
+     ],
+     "file": "FT-R_seat3",
+     "mag_file": "FT-R_mag3"
+    }
+   ],
+   "draft": false,
+   "open_area": 0.0,
+   "raceway_mm": 0,
+   "tie_points": 0
+  }
+ }
+}

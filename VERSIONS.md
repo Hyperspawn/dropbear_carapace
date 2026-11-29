@@ -23,7 +23,8 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.15 "APEX / final hardware"** (current) | 2026-11-29 | 38 | not re-measured | 2323 g | about 3.14 kg | `versions/mk15/` |
+| **Mk.16 "APEX / ankle B out"** (current) | 2026-11-30 | 38 | not re-measured | 2286 g | about 3.11 kg | `versions/mk16/` |
+| Mk.15 "APEX / final hardware" | 2026-11-29 | 38 | not re-measured | 2323 g | about 3.14 kg | `versions/mk15/` |
 | Mk.14 "APEX / final actuators" | 2026-11-29 | 38 | not re-measured | 2184 g | about 2.99 kg | `versions/mk14/` |
 | Mk.13 "APEX" | 2026-11-17 | 38 | not re-measured | 2216 g | about 3.03 kg | `versions/mk13/` |
 | Mk.12 "EXO" | 2026-11-17 | 38 | not re-measured | 2069 g | about 2.88 kg | `versions/mk12/` |
@@ -38,6 +39,24 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 | Mk.3 "facet" | 2026-11-16 | 34 | 66 % | 2659 g | 3.48 kg | `versions/mk3/` |
 | Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
 | Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
+
+## Mk.16 "APEX / ankle B out" (2026-11-30)
+
+**What it is.** Mk.15 regenerated after two hardware changes in the CAD
+([docs/CAD_FINAL_HARDWARE.md](docs/CAD_FINAL_HARDWARE.md)): ankle motor B (the X6-60 at Revolute81), its 7075 crank,
+the sensor arm on its axis and the 210 mm tie rod's top end moved 10 mm outboard (`tools/ankle_b_offset.py`; the
+290 mm rod ran into the X6-60's back while walking), and the elbow cuff's leftover fins trimmed
+(`tools/trim_fins.py`). Audited against the moved hardware, Mk.15's shin shells kept no overlap but came within
+0.2-0.3 mm of the new standoff and the 210 mm rod (they had 4-6 mm), under the generator's own minimum: so the set is
+regenerated. Robot data: `data/robot_final2` (after both steps); base scene `out/scene/robot_final2b_base.blend`.
+
+**How.** No shell design rule changed: `panelgen/variants.py` INFO `mk16` is Mk.15's entry with the new base scene.
+
+**Numbers.** 38 shells, 2286 g (Mk.15: 2323 g), 126 mounts (Mk.15: 126). Clearance
+audit: 0.5 mm at rest, 0.8 mm moving, 0.1 mm between shells. Under three mounts: FI-L, FI-R, UI-L, UI-R.
+Built in 517 s.
+
+**Pictures.** `out/renders/mk16/` (hero, back).
 
 ## Mk.15 "APEX / final hardware" (2026-11-29)
 

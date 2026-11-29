@@ -1,0 +1,87 @@
+{
+ "tag": "mk16",
+ "name": "APEX / ankle B out",
+ "shells": 38,
+ "mass_g": 2286,
+ "mounts": 126,
+ "tslot": 45,
+ "saddles": 81,
+ "under3": [
+  "FI-L",
+  "FI-R",
+  "UI-L",
+  "UI-R"
+ ],
+ "fewer_than_asked": [],
+ "not_watertight": [],
+ "open_area": {},
+ "lit": [
+  "CH-L",
+  "CH-R",
+  "FT-L",
+  "FT-R",
+  "SFL-L",
+  "SFL-R",
+  "SFU-L",
+  "SFU-R",
+  "SH-L",
+  "SH-R",
+  "TF-L",
+  "TF-R",
+  "UA-L",
+  "UA-R"
+ ],
+ "failed": [],
+ "build_s": 517,
+ "regions": {
+  "shoulder": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "plate": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 35
+  },
+  "torso": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 1
+  },
+  "pelvis": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 2
+  },
+  "upper_arm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "forearm": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_front": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "thigh_rear": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  },
+  "hip": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 20
+  },
+  "shin": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 13
+  },
+  "foot": {
+   "lift_mm": 0.0,
+   "cut_hw_pct": 0
+  }
+ },
+ "audit": {
+  "rest_min_mm": 0.5,
+  "moving_min_mm": 0.8,
+  "cross_min_mm": 0.1
+ }
+}

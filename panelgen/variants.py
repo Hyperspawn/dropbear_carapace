@@ -10,6 +10,8 @@ robot is an exception.
     Mk.12 EXO     exposed cybernetic  graded honeycomb where nothing needs a closed skin, light lines, bronze frame
     Mk.13 APEX    flagship            gloss black body, a raised titanium keel front and back, one line shoulder to toe
     Mk.14 APEX    the Mk.13 language regenerated around the final actuators (data/robot_final, 2026-11-29)
+    Mk.15 APEX    on the re-designed motor mounts (data/robot_final2, 2026-11-29)
+    Mk.16 APEX    the same, after ankle motor B moved 10 mm out clear of the 290 mm tie rod (2026-11-30)
 
 The version built is panelgen.TAG (set by tools/mk.py).  Region coordinates as in panels.py: (theta degrees, v mm).
 """
@@ -30,6 +32,10 @@ INFO = {
     # shoulder-pitch X10-200 15.7 mm further out with the arm
     "mk15": dict(name="APEX / final hardware", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final2",
                  base="robot_final2_base.blend"),
+    # ankle motor B, its crank and the 210 mm rod's top 10 mm outboard (tools/ankle_b_offset.py), the elbow cuff's fins
+    # trimmed (tools/trim_fins.py): the shin shells regenerated around them
+    "mk16": dict(name="APEX / ankle B out", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final2",
+                 base="robot_final2b_base.blend"),
 }
 
 # blend radius between the flats of each region's master surface, metres (Mk.9: 3 mm on the body, 8 mm on the arms)
@@ -41,6 +47,7 @@ FORM_K = {
     "mk13": dict(shoulder=0.010, hip=0.006),
     "mk14": dict(shoulder=0.010, hip=0.006),
     "mk15": dict(shoulder=0.010, hip=0.006),
+    "mk16": dict(shoulder=0.010, hip=0.006),
 }
 
 
@@ -144,7 +151,7 @@ def _mk13(S):
 
 
 def apply_specs(S):
-    fn = {"mk10": _mk10, "mk11": _mk11, "mk12": _mk12, "mk13": _mk13, "mk14": _mk13, "mk15": _mk13}.get(TAG)
+    fn = {"mk10": _mk10, "mk11": _mk11, "mk12": _mk12, "mk13": _mk13, "mk14": _mk13, "mk15": _mk13, "mk16": _mk13}.get(TAG)
     if fn is not None:
         fn(S)
     return S

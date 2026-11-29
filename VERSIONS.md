@@ -23,7 +23,9 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.13 "APEX"** (current) | 2026-11-17 | 38 | not re-measured | 2216 g | about 3.03 kg | `versions/mk13/` |
+| **Mk.15 "APEX / final hardware"** (current) | 2026-11-29 | 38 | not re-measured | 2323 g | about 3.14 kg | `versions/mk15/` |
+| Mk.14 "APEX / final actuators" | 2026-11-29 | 38 | not re-measured | 2184 g | about 2.99 kg | `versions/mk14/` |
+| Mk.13 "APEX" | 2026-11-17 | 38 | not re-measured | 2216 g | about 3.03 kg | `versions/mk13/` |
 | Mk.12 "EXO" | 2026-11-17 | 38 | not re-measured | 2069 g | about 2.88 kg | `versions/mk12/` |
 | Mk.11 "FORGE" | 2026-11-17 | 38 | not re-measured | 2194 g | about 3.01 kg | `versions/mk11/` |
 | Mk.10 "GHOST" | 2026-11-17 | 38 | not re-measured | 2268 g | about 3.08 kg | `versions/mk10/` |
@@ -36,6 +38,55 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 | Mk.3 "facet" | 2026-11-16 | 34 | 66 % | 2659 g | 3.48 kg | `versions/mk3/` |
 | Mk.2 "wrap" | 2026-11-15 | 54 | 78 % | 3193 g | about 4.2 kg | `versions/mk2/` |
 | Mk.1 "blades" | 2026-11-14 | 34 | 37 % | not recorded | not recorded | `versions/mk1/` (renders only) |
+
+## Mk.15 "APEX / final hardware" (2026-11-29)
+
+**What it is.** Mk.13's APEX design on the final hardware as it is now modelled in the CAD
+([docs/CAD_FINAL_HARDWARE.md](docs/CAD_FINAL_HARDWARE.md)): MyActuator's own 3D models of the X8-120, X10-200 and X6-60,
+the brackets around them re-made as solids, the elbow an X8-120 (the X10-200 does not fit the upper arm), and each arm
+15.7 mm further out with the shoulder-pitch X10-200. Robot data: `data/robot_final2`.
+
+**How.** No shell design rule changed: `panelgen/variants.py` INFO `mk15` points the generator at `data/robot_final2`
+and its base scene (`out/scene/robot_final2_base.blend`), the same way Mk.14 used `data/robot_final`.
+
+**Numbers.** 38 shells, 2323 g (Mk.14: 2184 g), 126 mounts (Mk.14: 124). Clearance
+audit: 0.5 mm at rest, 0.8 mm moving, 0.1 mm between shells, no contact. FI-L/R and UI-L/R (the dark inner arm shells)
+keep two mounts each (Mk.13 had three). Built in 441 s.
+
+**Build note.** The first Mk.15 build failed with memory errors: the generator's new environment (`.venv-panels`,
+numpy 1.26) had no `embreex`, so trimesh cast rays with its numpy fallback (49 GB for one region). With `embreex`
+installed the build takes minutes again.
+
+**Pictures.** `out/renders/mk15/` (hero, back); the bare hardware close up: `out/renders/cad_closeups/`.
+
+## Mk.14 "APEX / final actuators" (2026-11-29)
+
+**What it is.** The Mk.13 APEX design, regenerated around the robot's final actuators instead of the CAD's motors. The
+user agreed to the final motor plan (dropbear-wbc `docs/ACTUATORS.md` section 1): X8-120 at hip roll, hip yaw, hip pitch
+and shoulder roll; X10-200 at knee, shoulder pitch and elbow; X6-60 at the four ankle motors; X8 Pro kept at the arm
+twist and wrist. Those motors are bigger in places, and the Mk.13 shells, fitted to the old hardware, would have
+clipped them (shoulder cap 18 mm, upper-arm sleeve 17 mm, shins 6-7 mm).
+
+**How.**
+- `tools/actuator_fit.py` finds every CAD motor on its joint axis and tries each candidate motor there as a cylinder of
+  its datasheet diameter x length (`out/actuators/fit.json`). It also decided two picks: the X10-200 at shoulder
+  pitch (an X8-120 would run 24 mm into the neck stepper mount) and keeping the X8 Pro at the twist.
+- `tools/swap_actuators.py` writes `data/robot_final`: the CAD motors removed, the final motors added as turned
+  profiles from the drawings (`ACT_<model>_<joint>` parts).
+- The generator reads it through `CARAPACE_ROBOT_DATA` (`panelgen/hw.py`); `panelgen/variants.py` INFO `mk14` carries
+  the data folder and the base scene (`out/scene/robot_final_base.blend`), and `tools/mk.py` passes both on.
+- No shell design rule changed.
+
+**Numbers.** 38 shells, 2184 g (Mk.13: 2216 g), 124 mounts (Mk.13: 132). Clearance audit: 0.9 mm at rest, 0.4 mm
+moving, 0.1 mm between shells. FI-L/R and UI-L/R (the dark inner arm shells) now get two mounts each instead of three,
+because the X10-200 elbow takes the room where the third one went.
+
+**Pictures.** `out/renders/mk14/` (hero, back). The bare robot with the new actuators coloured by type:
+`out/renders/final_bare/` (`tools/render_final_bare.py`, review scene from `tools/bl_build_base.py ... review`).
+
+**Not done.** The brackets the new motors run into are not redesigned: shoulder pitch 13 mm (shoulder bracket, neck
+stepper mount), elbow 12.5 mm (arm-cuff bracket, elbow hanger, fan mount), ankle 5 mm (bearing-sensor adapter), hip
+pitch 2 mm (knee motor bracket). The shells are fitted to the motors, not to new brackets.
 
 ## Mk.10 to Mk.13: four design languages (2026-11-17)
 

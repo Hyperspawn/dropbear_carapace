@@ -1,0 +1,63 @@
+{
+ "out": "H:\\dropbear\\dropbear_panels\\out\\renders\\mk15",
+ "manifest": "H:\\dropbear\\dropbear_panels\\out\\stage\\mk15\\manifest.json",
+ "assembly": "H:\\dropbear\\dropbear_panels\\out\\stage\\mk15\\assembly",
+ "seats": false,
+ "colorway": "apex",
+ "set": "garage",
+ "samples": 60,
+ "res": [
+  1440,
+  2560
+ ],
+ "views": [
+  {
+   "name": "hero",
+   "cam": [
+    3.9,
+    2.2302999999999997,
+    1.35
+   ],
+   "target": [
+    0,
+    -0.0697,
+    1.0
+   ],
+   "lens": 60,
+   "res": [
+    1440,
+    2560
+   ],
+   "tiles": [
+    4,
+    5
+   ]
+  },
+  {
+   "name": "back",
+   "cam": [
+    -4.2,
+    2.4303,
+    1.45
+   ],
+   "target": [
+    0,
+    -0.0697,
+    1.0
+   ],
+   "lens": 60,
+   "res": [
+    1440,
+    2560
+   ],
+   "tiles": [
+    4,
+    5
+   ]
+  }
+ ],
+ "rest_s": 3,
+ "gpu_resume_c": 56,
+ "tile_rest_s": 4,
+ "save_blend": null
+}

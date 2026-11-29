@@ -42,6 +42,18 @@ M_X10_200 = mat("ACT | X10-200", (0.830, 0.140, 0.035), 0.35, 0.3)
 M_X6_60 = mat("ACT | X6-60", (0.012, 0.430, 0.200), 0.35, 0.3)
 M_X8_PRO = mat("ACT | X8 Pro (kept)", (0.120, 0.080, 0.680), 0.35, 0.3)
 MATERIALS = MATERIALS + (M_X8_120, M_X10_200, M_X6_60, M_X8_PRO)
+# review scene (indices 11-12): the parts tools/cad_redesign.py changed: printed brackets re-made, aluminium re-machined
+M_CHANGED = mat("CAD | re-designed printed part", (0.95, 0.52, 0.12), 0.5, 0.0)
+M_REMACH = mat("CAD | re-machined aluminium", (0.80, 0.70, 0.35), 0.35, 1.0)
+MATERIALS = MATERIALS + (M_CHANGED, M_REMACH)
+CHANGED = set()
+_red = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(DATA))), "out", "cad", "redesign.json")
+if REVIEW and os.path.exists(_red) and os.path.basename(os.path.normpath(DATA)) == "robot_final2":
+    _rj = json.load(open(_red))
+    CHANGED = {k.split("/", 1)[1] for k in _rj["parts"] if "/ACT_" not in k}
+    METAL = {(s.get("output_part") or {}).get("part") for s in _rj["slots"] if (s.get("output_part") or {}).get("material")}
+else:
+    METAL = set()
 
 
 def classify(part):
@@ -55,6 +67,9 @@ def classify(part):
             return 9
         if "rmd" in p:                                     # in data/robot_final only the kept X8 Pros are still RMD parts
             return 10
+        if part in CHANGED:
+            metal = part in METAL or "2020" in p or "_al_" in p or "aluminum" in p or "aluminium" in p or "100m" in p
+            return 12 if metal else 11
     if p.startswith("aero_"):
         tone = p.rsplit("_", 1)[-1]
         return {"navy": 4, "dark": 4, "light": 5, "mid": 5, "accent": 6, "steel": 3}.get(tone, 5)

@@ -26,6 +26,10 @@ INFO = {
     # the final actuators (dropbear-wbc docs/ACTUATORS.md section 1) swapped into the CAD: tools/swap_actuators.py
     "mk14": dict(name="APEX / final actuators", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final",
                  base="robot_final_base.blend"),
+    # the same design on the re-designed motor mounts (tools/cad_redesign.py): new brackets, the elbow X8-120, the
+    # shoulder-pitch X10-200 15.7 mm further out with the arm
+    "mk15": dict(name="APEX / final hardware", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final2",
+                 base="robot_final2_base.blend"),
 }
 
 # blend radius between the flats of each region's master surface, metres (Mk.9: 3 mm on the body, 8 mm on the arms)
@@ -36,6 +40,7 @@ FORM_K = {
     "mk12": dict(),
     "mk13": dict(shoulder=0.010, hip=0.006),
     "mk14": dict(shoulder=0.010, hip=0.006),
+    "mk15": dict(shoulder=0.010, hip=0.006),
 }
 
 
@@ -139,7 +144,7 @@ def _mk13(S):
 
 
 def apply_specs(S):
-    fn = {"mk10": _mk10, "mk11": _mk11, "mk12": _mk12, "mk13": _mk13, "mk14": _mk13}.get(TAG)
+    fn = {"mk10": _mk10, "mk11": _mk11, "mk12": _mk12, "mk13": _mk13, "mk14": _mk13, "mk15": _mk13}.get(TAG)
     if fn is not None:
         fn(S)
     return S

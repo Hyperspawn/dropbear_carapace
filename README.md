@@ -18,7 +18,27 @@ build in `out/` is the last one built. `out/PARTS.md`, `out/MOUNTS.md` and `out/
 are chosen afresh in every build (Mk.10 has 134 mounts where Mk.9 has 132), so each version's list is in its own
 manifest: `out/stage/<tag>/manifest.json`.
 
-The history of the set (Mk.1 to Mk.13: what each one was, its numbers, the feedback that led to the next) is in
+**Mk.14 (2026-11-29) is the APEX design regenerated around the robot's final actuators** (X8-120, X10-200 and X6-60 in
+place of the CAD's motors; dropbear-wbc `docs/ACTUATORS.md`). `tools/actuator_fit.py` checks every motor's fit in the CAD,
+`tools/swap_actuators.py` writes that robot to `data/robot_final`, and the generator builds on it through
+`CARAPACE_ROBOT_DATA` (set automatically for Mk.14). `tools/export_web_glb.py` makes the web model for the Hyperspawn
+actuators page; `tools/render_final_bare.py` renders the robot without shells, new motors coloured by type.
+
+**Mk.15 (2026-11-29) is the same design on the final hardware done properly in the CAD**
+([`docs/CAD_FINAL_HARDWARE.md`](docs/CAD_FINAL_HARDWARE.md)): MyActuator's official 3D models of the motors
+(`tools/vendor_motors.py`, `data/vendor/myactuator/`), every bracket they touch re-made as a solid
+(`tools/cad_redesign.py` -> `data/robot_final2`, printable STLs in `out/cad/parts/`), the printed parts checked with
+finite elements (`tools/fea_parts.py`), the moving robot checked through 17 recorded motions (`tools/cad_sweep.py`),
+every catalogue motor test-fitted in every joint (`tools/fit_catalog.py`), all summed up in `out/cad/REPORT.md`
+(`tools/cad_report.py`). Close-up renders: `tools/render_cad_closeups.py`. The Actuator Lab's web model:
+`tools/prep_lab_meshes.py` + `tools/bl_export_lab.py`; its hardware data: `tools/export_lab_hardware.py`.
+Two environments: the generator needs numpy 1.x (shapely 2.0.4 comes from the system Python) and runs in
+`.venv-panels` (numpy 1.26.4, system site-packages, plus `embreex`); the CAD tools (`cad_redesign`, `fea_parts`,
+`cad_sweep`, `bearing_check`) run in `.venv`, which the FEA packages moved to numpy 2. Build panels with
+`set CARAPACE_PY=.venv-panels\Scripts\python.exe` before `tools/mk.py`. The generator's interpreter must have `embreex`:
+without it trimesh falls back to a numpy ray caster that needs tens of GB per region and the build fails.
+
+The history of the set (Mk.1 to Mk.14: what each one was, its numbers, the feedback that led to the next) is in
 [`VERSIONS.md`](VERSIONS.md). Each version is frozen under `versions/mk<N>/` with its generator, reports and renders
 (and its Blender scene from Mk.6 on). `versions/index.html` shows every render of every version, and
 `versions/timeline_*.png` puts all versions side by side.
@@ -185,7 +205,7 @@ out/renders/         images                        out/scene/      Blender scene
 VERSIONS.md          version history               versions/       frozen earlier versions
 ```
 
-Rebuild: `.venv\Scripts\python tools\build.py`, then `tools\coverage.py`, `tools\check.py`, `tools\report.py`,
+Rebuild: `.venv-panels\Scripts\python tools\build.py`, then `tools\coverage.py`, `tools\check.py`, `tools\report.py`,
 `tools\make_lod.py`, `tools\hero.py bone`. A subset rebuild also needs the regions after it in the build order.
 Before starting a new version, freeze this one: `tools\snapshot.py mk<N>`, then `tools\gallery.py`.
 

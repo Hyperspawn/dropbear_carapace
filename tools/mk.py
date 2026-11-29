@@ -11,7 +11,8 @@ guard), freeze to versions/<tag>/.  Log: out/stage/mk.log
 import os, sys, time, json, glob, re, shutil, subprocess
 
 ROOT = r"H:\dropbear\dropbear_panels"
-PY = os.path.join(ROOT, ".venv", "Scripts", "python.exe")
+# CARAPACE_PY: another interpreter (the generator needs numpy 1.x for shapely 2.0.4; see .venv-panels)
+PY = os.environ.get("CARAPACE_PY") or os.path.join(ROOT, ".venv", "Scripts", "python.exe")
 BL = r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
 YC = -0.0697
 STAGE = os.path.join(ROOT, "out", "stage")

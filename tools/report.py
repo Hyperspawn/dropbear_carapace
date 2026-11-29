@@ -22,7 +22,15 @@ DISC_G = 0.9                      # one steel strike disc, 12 x 1 mm
 TNUT_G = 1.6                      # M3 T-nut + M3 x 6 countersunk screw
 TONE = {"A": "body", "B": "dark", "C": "accent"}
 
+def saddle_screw(h):
+    """Screw that holds a magnet on a saddle h mm tall.  The pilot hole is min(h - 0.8, 7) mm deep (panelgen/mounts.py)
+    and the 3 mm magnet takes 3 mm of the screw, so M3 x 8 needs 5.8 mm of saddle and M3 x 6 needs 3.8 mm."""
+    return "M3 x 8" if h >= 5.8 else ("M3 x 6" if h >= 3.8 else "no screw fits")
+
+
 rows, mrows = [], []
+n_s8 = n_s6 = 0
+no_screw = []
 tot_mass = tot_saddle = 0.0
 n_t = n_s = race = ties = 0
 short = []
@@ -45,7 +53,11 @@ for name in sorted(man):
         if s.get("kind") == "tslot":
             mrows.append(f"| {name} | {k + 1} | T-slot | `{s['strut']}` | {s['along_mm']:.0f} mm from the strut's end, face {s['face'] + 1} | {s['standoff_mm']:.0f} |")
         elif s.get("ok"):
-            mrows.append(f"| {name} | {k + 1} | saddle | `{s.get('file', '(draft)')}.stl` | glued where it keys onto the hardware, {s.get('height_mm', 0):.0f} mm tall | {s.get('standoff_mm', 0):.0f} |")
+            scr = saddle_screw(s.get("height_mm", 0))
+            n_s8 += scr == "M3 x 8"; n_s6 += scr == "M3 x 6"
+            if scr == "no screw fits":
+                no_screw.append(f"{name} mount {k + 1} ({s.get('height_mm', 0):.1f} mm)")
+            mrows.append(f"| {name} | {k + 1} | saddle | `{s.get('file', '(draft)')}.stl` | glued where it keys onto the hardware, {s.get('height_mm', 0):.1f} mm tall, magnet screw: {scr} | {s.get('standoff_mm', 0):.0f} |")
 
 n_m = n_t + n_s
 hw_g = n_m * (MAG_G + DISC_G) + n_t * TNUT_G + n_s * 0.5
@@ -60,7 +72,9 @@ out.append(f"- Shells: **{len(man)}**, total **{tot_mass:.0f} g** in {list(man.v
 out.append(f"- Mounts: **{n_m}** in all. **{n_t}** sit on the frame's T-slots (nothing printed: a magnet on a T-nut). "
            f"**{n_s}** sit on printed saddles where there is no extrusion under the shell ({tot_saddle * 1.29:.0f} g of saddles printed solid).")
 out.append(f"- Hardware: {n_m} countersunk ring magnets 12 x 3 mm (M3), {n_m} steel discs 12 x 1 mm, {n_t} M3 T-nuts for 2020 "
-           f"extrusion with M3 x 6 countersunk screws, {n_s} M3 x 8 thread-forming screws: about {hw_g:.0f} g")
+           f"extrusion with M3 x 6 countersunk screws, {n_s8} M3 x 8 and {n_s6} M3 x 6 thread-forming screws for the saddles: about {hw_g:.0f} g")
+if no_screw:
+    out.append(f"- **{len(no_screw)} saddles are under 3.8 mm tall and take no screw**: bond the magnet to them or move the mount: " + ", ".join(no_screw))
 lo = tot_mass + tot_saddle * 1.29 + hw_g
 out.append(f"- Whole kit on the robot: about **{lo / 1000:.2f} kg**")
 out.append(f"- Harness raceway moulded into the shells: **{race / 1000:.2f} m**, {ties} cable-tie stations")
@@ -99,7 +113,8 @@ a = [f"# CARAPACE {VERSION}: fitting the shells\n",
      f"| Steel disc, 12 mm diameter x 1 mm (mild steel, not stainless) | {n_m} | {int(n_m * SPARE + 0.99)} |",
      f"| M3 T-nut for 20 x 20 extrusion (slot 6) | {n_t} | {int(n_t * SPARE + 0.99)} |",
      f"| M3 x 6 countersunk screw (magnet to T-nut) | {n_t} | {int(n_t * SPARE + 0.99)} |",
-     f"| M3 x 8 countersunk thread-forming screw for plastic (magnet to saddle) | {n_s} | {int(n_s * SPARE + 0.99)} |",
+     f"| M3 x 8 countersunk thread-forming screw for plastic (magnet to a saddle 5.8 mm or taller) | {n_s8} | {int(n_s8 * SPARE + 0.99)} |",
+     f"| M3 x 6 countersunk thread-forming screw for plastic (magnet to a saddle 3.8 to 5.8 mm tall) | {n_s6} | {int(n_s6 * SPARE + 0.99)} |",
      "| Cyanoacrylate gel (discs into cups) | 1 tube | |",
      "| Adhesive for the saddles: 5-minute epoxy on printed and aluminium parts; thin double-sided tape (0.25 mm or less) on motor housings you may want to clean off later | | |",
      "",
@@ -121,7 +136,8 @@ a = [f"# CARAPACE {VERSION}: fitting the shells\n",
      "## 4. Prepare each shell\n",
      "1. Glue a steel disc into every cup. Press it home on a flat tool so it sits square.",
      "2. Frame mounts (T-slot rows in `out/MOUNTS.md`): put a magnet on a T-nut in the listed slot at the listed distance, screw loose.",
-     "3. Saddle mounts: screw a magnet onto each saddle of this shell (M3 x 8, the pilot hole is 2.5 mm). The saddle file name gives the "
+     "3. Saddle mounts: screw a magnet onto each saddle of this shell with the screw `out/MOUNTS.md` lists for it (M3 x 8 or M3 x 6 by the "
+     "saddle's height; the pilot hole is 2.5 mm; a saddle under 3.8 mm takes no screw: bond the magnet). The saddle file name gives the "
      "shell and the mount number, for example `TR-L_seat3`"
      + (f"; `out/fit/<shell>.png` shows where each numbered saddle sits on the robot.\n" if have_fit else ".\n"),
      "## 5. Fit: the shell is the jig\n",

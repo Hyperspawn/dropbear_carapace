@@ -63,9 +63,11 @@ def cool(target, least):
     time.sleep(least)
     for _ in range(200):
         try:
-            t = int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"], capture_output=True, text=True).stdout.split()[0])
+            t = float(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+                                     capture_output=True, text=True, timeout=20).stdout.strip().splitlines()[0].split(",")[0])
         except Exception:
-            return
+            # no reading is not "cool": stop instead of rendering blind (nvidia-smi 621 prints decimals, found 2026-11-19)
+            raise SystemExit("GPU temperature unreadable: stopping")
         if t <= target:
             return
         time.sleep(5)

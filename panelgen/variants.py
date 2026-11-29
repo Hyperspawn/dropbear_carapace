@@ -9,6 +9,7 @@ robot is an exception.
     Mk.11 FORGE   precision industrial chamfers, hard facets, a machined border line on every shell, signal orange
     Mk.12 EXO     exposed cybernetic  graded honeycomb where nothing needs a closed skin, light lines, bronze frame
     Mk.13 APEX    flagship            gloss black body, a raised titanium keel front and back, one line shoulder to toe
+    Mk.14 APEX    the Mk.13 language regenerated around the final actuators (data/robot_final, 2026-11-29)
 
 The version built is panelgen.TAG (set by tools/mk.py).  Region coordinates as in panels.py: (theta degrees, v mm).
 """
@@ -22,6 +23,9 @@ INFO = {
     "mk11": dict(name="FORGE", colorway="forge"),
     "mk12": dict(name="EXO", colorway="exo"),
     "mk13": dict(name="APEX", colorway="apex"),
+    # the final actuators (dropbear-wbc docs/ACTUATORS.md section 1) swapped into the CAD: tools/swap_actuators.py
+    "mk14": dict(name="APEX / final actuators", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final",
+                 base="robot_final_base.blend"),
 }
 
 # blend radius between the flats of each region's master surface, metres (Mk.9: 3 mm on the body, 8 mm on the arms)
@@ -31,6 +35,7 @@ FORM_K = {
     "mk11": dict(shoulder=0.0025, upper_arm=0.0025, forearm=0.0025, hip=0.0025),
     "mk12": dict(),
     "mk13": dict(shoulder=0.010, hip=0.006),
+    "mk14": dict(shoulder=0.010, hip=0.006),
 }
 
 
@@ -134,7 +139,7 @@ def _mk13(S):
 
 
 def apply_specs(S):
-    fn = {"mk10": _mk10, "mk11": _mk11, "mk12": _mk12, "mk13": _mk13}.get(TAG)
+    fn = {"mk10": _mk10, "mk11": _mk11, "mk12": _mk12, "mk13": _mk13, "mk14": _mk13}.get(TAG)
     if fn is not None:
         fn(S)
     return S

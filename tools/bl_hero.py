@@ -39,19 +39,40 @@ CW = {
                   S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.030, 0.033, 0.040), coat=dict(A=0.0)),
     # EXO: matte black lattice shells over a bronze-anodised frame, cyan light lines
     "exo": dict(A=((0.012, 0.012, 0.014), 0.50, 0.0), B=((0.010, 0.010, 0.012), 0.24, 0.0), C=((0.20, 0.85, 1.0), 0.3, 0.0),
-                S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=6.0, coat=dict(A=0.0),   # 30 burnt the cyan out to white
+                S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=3.0, coat=dict(A=0.0),   # 30 burnt the cyan out to white
                 hw={"HW | aluminium": ((0.50, 0.24, 0.08), 0.30, 1.0), "HW | steel": ((0.20, 0.20, 0.21), 0.30, 1.0),
                     "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.020, 0.020, 0.022), 0.34, 0.9),
                     "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.50, 0.24, 0.08), 0.32, 1.0),
                     "HW | hand accent": ((0.20, 0.85, 1.0), 0.4, 0.0)}),
     # APEX: piano-black body shells under clear coat, satin titanium keel and cuffs, one ember light line
-    "apex": dict(A=((0.006, 0.006, 0.007), 0.10, 0.0), B=((0.36, 0.35, 0.34), 0.27, 1.0), C=((1.0, 0.20, 0.03), 0.3, 0.0),
-                 S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=7.0, coat=dict(A=1.0),    # low enough to stay red
+    "apex": dict(A=((0.006, 0.006, 0.007), 0.10, 0.0), B=((0.36, 0.35, 0.34), 0.27, 1.0), C=((1.0, 0.12, 0.02), 0.3, 0.0),
+                 S=((0.015, 0.015, 0.017), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=2.5, coat=dict(A=1.0),    # low enough to stay red (7 came out salmon)
                  hw={"HW | aluminium": ((0.020, 0.021, 0.024), 0.36, 1.0), "HW | steel": ((0.22, 0.225, 0.235), 0.28, 1.0),
                      "HW | printed structure": ((0.014, 0.015, 0.017), 0.60, 0.0), "HW | actuator": ((0.010, 0.010, 0.012), 0.36, 0.85),
                      "HW | hand housing": ((0.010, 0.011, 0.014), 0.38, 0.0), "HW | hand fingers": ((0.36, 0.35, 0.34), 0.28, 1.0),
                      "HW | hand accent": ((1.0, 0.20, 0.03), 0.4, 0.0)}),
+    # APEX again, after the material rules of the blender-skills pack (blender-pbr-materials): metallic is 0 or 1; a
+    # metal's base colour is its measured reflectance and never dark (steel 0.56, titanium 0.54/0.50/0.45); a dielectric
+    # is never darker than about 0.012 linear (black plastic is sRGB 30 to 45); car paint is a rougher base under a
+    # sharp clear coat.  Black anodising is an oxide layer on the metal: a dielectric, not a black metal.
+    "apex_pbr": dict(A=((0.020, 0.020, 0.022), 0.38, 0.0), B=((0.542, 0.497, 0.449), 0.34, 1.0), C=((1.0, 0.12, 0.02), 0.3, 0.0),
+                     S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=2.5, coat=dict(A=1.0), coat_rough=dict(A=0.03),
+                     hw={"HW | aluminium": ((0.030, 0.031, 0.034), 0.42, 0.0), "HW | steel": ((0.560, 0.570, 0.580), 0.30, 1.0),
+                         "HW | printed structure": ((0.025, 0.026, 0.028), 0.62, 0.0), "HW | actuator": ((0.021, 0.021, 0.023), 0.40, 0.0),
+                         "HW | hand housing": ((0.021, 0.022, 0.025), 0.40, 0.0), "HW | hand fingers": ((0.542, 0.497, 0.449), 0.34, 1.0),
+                         "HW | hand accent": ((1.0, 0.12, 0.02), 0.4, 0.0)}),
+    # APEX, the finish adopted after the A/B test (2026-11-19).  From the pack: metallic is 0 or 1, black anodising and
+    # painted housings are dielectrics, steel and titanium carry measured reflectance.  Not from the pack: the shells
+    # stay a deep gloss black (0.008, roughness 0.11 under a sharp clear coat); the pack's car-paint recipe (0.02 base,
+    # roughness 0.38 under the coat) turned them satin grey, and its titanium value read as white under the strip lights.
+    "apex_hybrid": dict(A=((0.008, 0.008, 0.009), 0.11, 0.0), B=((0.450, 0.440, 0.420), 0.36, 1.0), C=((1.0, 0.12, 0.02), 0.3, 0.0),
+                        S=((0.02, 0.02, 0.022), 0.5, 0.0), bg=(0.030, 0.033, 0.040), emit=2.5, coat=dict(A=1.0), coat_rough=dict(A=0.05),
+                        hw={"HW | aluminium": ((0.014, 0.015, 0.017), 0.38, 0.0), "HW | steel": ((0.560, 0.570, 0.580), 0.30, 1.0),
+                            "HW | printed structure": ((0.020, 0.021, 0.023), 0.60, 0.0), "HW | actuator": ((0.012, 0.012, 0.014), 0.38, 0.0),
+                            "HW | hand housing": ((0.012, 0.013, 0.016), 0.40, 0.0), "HW | hand fingers": ((0.450, 0.440, 0.420), 0.34, 1.0),
+                            "HW | hand accent": ((1.0, 0.12, 0.02), 0.4, 0.0)}),
 }[SPEC.get("colorway", "bone")]
+LD = SPEC.get("lookdev") or {}          # look-development pass after the blender-skills rules; empty = pictures as before
 for _name, (_c, _r, _m) in CW.get("hw", {}).items():
     _mm = bpy.data.materials.get(_name)
     if _mm and _mm.node_tree:
@@ -60,7 +81,7 @@ for _name, (_c, _r, _m) in CW.get("hw", {}).items():
             _p.inputs["Base Color"].default_value = (*_c, 1); _p.inputs["Roughness"].default_value = _r; _p.inputs["Metallic"].default_value = _m
 
 
-def mat(name, color, rough, metal, coat=0.0):
+def mat(name, color, rough, metal, coat=0.0, coat_rough=0.12):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     p = m.node_tree.nodes["Principled BSDF"]
@@ -69,11 +90,38 @@ def mat(name, color, rough, metal, coat=0.0):
     p.inputs["Metallic"].default_value = metal
     if "Coat Weight" in p.inputs:
         p.inputs["Coat Weight"].default_value = coat
-        p.inputs["Coat Roughness"].default_value = 0.12
+        p.inputs["Coat Roughness"].default_value = coat_rough
     return m
 
 
-MATS = {k: mat("PANEL | " + k, *CW[k], coat=CW.get("coat", {}).get(k, 0.25 if k == "A" else 0.0)) for k in ("A", "B", "C", "S")}
+def enrich(m, var, scale, bevel=0.0, coat_var=0.0):
+    """Look-development pass (blender-pbr-materials rule 3): one roughness value over a whole surface reads as computer
+    graphics, so it is broken up by plus or minus `var` with a noise in object space; `bevel` (metres) rounds the
+    part's knife-sharp CAD edges at render time through the Bevel node so that edges catch light."""
+    nt = m.node_tree
+    p = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)       # by type: node names are localised
+    if p is None:
+        return
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = 9.0; nz.inputs["Roughness"].default_value = 0.68
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    for sock, v in (("Roughness", var), ("Coat Roughness", coat_var)):
+        if v <= 0 or sock not in p.inputs:
+            continue
+        r0 = p.inputs[sock].default_value
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value = 0.28; mr.inputs["From Max"].default_value = 0.72
+        mr.inputs["To Min"].default_value = max(0.015, r0 - v); mr.inputs["To Max"].default_value = min(1.0, r0 + v)
+        nt.links.new(nz.outputs["Fac"], mr.inputs["Value"]); nt.links.new(mr.outputs["Result"], p.inputs[sock])
+    if bevel > 0:
+        bv = nt.nodes.new("ShaderNodeBevel")
+        bv.samples = 4; bv.inputs["Radius"].default_value = bevel
+        nt.links.new(bv.outputs["Normal"], p.inputs["Normal"])
+
+
+MATS = {k: mat("PANEL | " + k, *CW[k], coat=CW.get("coat", {}).get(k, 0.25 if k == "A" else 0.0),
+               coat_rough=CW.get("coat_rough", {}).get(k, 0.12)) for k in ("A", "B", "C", "S")}
 if CW.get("emit"):                       # light accents: the accent tone glows
     _p = MATS["C"].node_tree.nodes["Principled BSDF"]
     _p.inputs["Emission Color"].default_value = (*CW["C"][0], 1)
@@ -180,6 +228,51 @@ if SPEC.get("set") == "garage":
     from bl_garage import build_garage
     floor = build_garage(scene, origin=(0.0, YC, 0.1305), yaw=0.0, platform=True, shadows=("*",), power=SPEC.get("set_power", 1.0))
 
+SKILL_CAM = None
+if SPEC.get("set") == "skill_studio":
+    # The blender-skills pack's own one-call presentation scene (blender-lighting-lookdev/scripts/turntable.py): a
+    # camera framed to the asset, key / fill / rim area lights scaled to it and an 18 % grey cyclorama.  Run as the
+    # pack ships it; only the rendering (tiles, temperature guard) is this project's.
+    for _n in ("key", "fill", "rim_l", "rim_r", "top", "Studio floor"):
+        _o = bpy.data.objects.get(_n)
+        if _o is not None:
+            bpy.data.objects.remove(_o, do_unlink=True)
+    floor = bpy.data.objects.new("no floor", None)
+    scene.collection.objects.link(floor)
+    scene.render.resolution_x, scene.render.resolution_y = SPEC["views"][0].get("res", SPEC.get("res", [1440, 2560]))
+    sys.path.insert(0, os.path.join(SPEC["skills_dir"], "blender-lighting-lookdev", "scripts"))
+    import turntable
+    _res = turntable.run(objects=[o.name for o in list(bpy.data.collections["HARDWARE"].objects) + list(col.objects)],
+                         rig="studio", backdrop=True, frames=1, lens=float(SPEC.get("skill_lens", 85.0)),
+                         elevation=float(SPEC.get("skill_elevation", 15.0)))
+    print("TURNTABLE", json.dumps(_res, default=str)[:900], flush=True)
+    SKILL_CAM = next((o for o in bpy.data.objects if o.type == 'CAMERA' and o.name.startswith("LD_")), None)
+    # the script puts its camera on the asset's -Y side; this robot faces +X, so the whole rig (camera, lights and
+    # backdrop hang on one pivot for exactly this) is turned to a front three-quarter view
+    _pv = bpy.data.objects.get("LD_Pivot")
+    if _pv is not None:
+        _pv.rotation_euler = (0.0, 0.0, math.radians(float(SPEC.get("skill_azimuth", 0.0))))
+    scene.frame_set(1)
+
+if LD.get("materials"):
+    # roughness break-up on every surface, edge rounding on the CAD hardware (the shells have real rolled edges)
+    _M = LD["materials"] if isinstance(LD["materials"], dict) else {}
+    _a = _M.get("A", [0.06, 26.0, 0.022]); _b = _M.get("B", [0.07, 34.0])       # [plus or minus, noise scale per metre, coat]
+    enrich(MATS["A"], _a[0], _a[1], coat_var=_a[2])
+    enrich(MATS["B"], _b[0], _b[1])
+    for _name, (_var, _scale, _bev) in {"HW | aluminium": (0.06, 40.0, 0.0005), "HW | steel": (0.06, 60.0, 0.0004),
+                                        "HW | actuator": (0.05, 40.0, 0.0006), "HW | printed structure": (0.05, 30.0, 0.0005),
+                                        "HW | hand housing": (0.05, 40.0, 0.0003), "HW | hand fingers": (0.05, 60.0, 0.0003)}.items():
+        _mm = bpy.data.materials.get(_name)
+        if _mm and _mm.node_tree:
+            enrich(_mm, _var, _scale, bevel=_bev)
+if LD.get("softboxes"):
+    # blender-lighting-lookdev, reflective product: shape the reflections with large strip lights, fill at about a
+    # third of the key and lower.  A tall strip on the shadow side and a broad soft top.
+    _k = 1.0 if LD["softboxes"] is True else float(LD["softboxes"])
+    area("soft_strip", (3.6, -2.4 + YC, 1.55), (0, YC, 1.1), 0.7, 70 * _k, (0.96, 0.98, 1.0), size_y=3.2)
+    area("soft_top", (1.5, YC, 3.9), (0.1, YC, 1.2), 2.6, 60 * _k, (1.0, 0.99, 0.97), size_y=2.6)
+
 # ------------------------------------------------------------------ render settings
 scene.render.engine = 'CYCLES'
 cy = scene.cycles
@@ -190,6 +283,12 @@ cy.use_denoising = True
 cy.max_bounces = 6
 cy.glossy_bounces = 4
 cy.diffuse_bounces = 3
+if LD:
+    # blender-rendering, "Cycles quality levers": adaptive threshold 0.01 for finals, product light paths (12 total,
+    # 4 glossy), clamp indirect 5 to 10 against fireflies; denoising uses the albedo and normal passes (the default)
+    cy.adaptive_threshold = LD.get("threshold", 0.01)
+    cy.max_bounces = 12; cy.glossy_bounces = 4; cy.diffuse_bounces = 4
+    cy.sample_clamp_indirect = LD.get("clamp_indirect", 8.0)
 try:
     prefs = bpy.context.preferences.addons['cycles'].preferences
     prefs.compute_device_type = 'OPTIX'
@@ -221,23 +320,40 @@ cam_data.clip_end = 100
 if SPEC.get("save_blend"):
     bpy.ops.wm.save_as_mainfile(filepath=SPEC["save_blend"], compress=True)
 
+def gpu_temp():
+    """GPU temperature in C.  The run stops (exit code 4) when it cannot be read: a guard that cannot see must not
+    let the render go on blind.  nvidia-smi printed "54" on older drivers and prints "54.32" from 621 on; on
+    2026-11-19 that decimal made int() fail and every check below was skipped without a word."""
+    for _ in range(3):
+        try:
+            out = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+                                 capture_output=True, text=True, timeout=20).stdout
+            return float(out.strip().splitlines()[0].split(",")[0])
+        except Exception:
+            time.sleep(2)
+    print("TEMPERATURE UNREADABLE: stopping, nvidia-smi gave no number", flush=True)
+    sys.stdout.flush()
+    os._exit(4)
+
+
 def cool():
     """This laptop cuts power under sustained GPU load: wait for a cool GPU before every frame and every tile."""
     for _ in range(60):
-        try:
-            temp = int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
-                                      capture_output=True, text=True).stdout.strip().splitlines()[0])
-        except Exception:
-            return
-        if temp < SPEC.get("gpu_resume_c", 66):
+        if gpu_temp() < SPEC.get("gpu_resume_c", 66):
             return
         time.sleep(6)
 
 
 for v in SPEC["views"]:
-    cam.location = v["cam"]
-    cam.rotation_euler = (Vector(v["target"]) - Vector(v["cam"])).to_track_quat('-Z', 'Y').to_euler()
+    scene.camera = SKILL_CAM if (v.get("scene_camera") and SKILL_CAM is not None) else cam
+    cam.location = v.get("cam", (4.0, 2.0, 1.4))
+    cam.rotation_euler = (Vector(v.get("target", (0, 0, 1))) - Vector(v.get("cam", (4.0, 2.0, 1.4)))).to_track_quat('-Z', 'Y').to_euler()
     cam_data.lens = v.get("lens", 85)
+    # depth of field (blender-lighting-lookdev: f/2.8 to 5.6 for products at real scale), focused on the target
+    cam_data.dof.use_dof = bool(v.get("fstop"))
+    if v.get("fstop"):
+        cam_data.dof.focus_distance = (Vector(v.get("focus", v["target"])) - Vector(v["cam"])).length
+        cam_data.dof.aperture_fstop = v["fstop"]
     if "res" in v:
         scene.render.resolution_x, scene.render.resolution_y = v["res"]
     else:
@@ -252,12 +368,7 @@ for v in SPEC["views"]:
     floor.hide_render = v.get("no_floor", False)
     # thermal governor: this laptop cuts power under sustained GPU load, so cool down between frames
     for _ in range(40):
-        try:
-            temp = int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
-                                      capture_output=True, text=True).stdout.strip().splitlines()[0])
-        except Exception:
-            break
-        if temp < SPEC.get("gpu_resume_c", 66):
+        if gpu_temp() < SPEC.get("gpu_resume_c", 66):
             break
         time.sleep(8)
     scene.render.filepath = os.path.join(OUT, v["name"] + ".png")
@@ -275,6 +386,16 @@ for v in SPEC["views"]:
         # (or tools/garage_stills.py) joins them.  Tiles overlap so the denoiser's edges are thrown away.
         nx, ny = tl
         ov = 32
+        ext = ".png"
+        if SPEC.get("tile_format") == "EXR":
+            # scene-linear tiles, so the frame can be joined and finished in the compositor (tools/bl_post.py)
+            try:
+                scene.render.image_settings.media_type = 'IMAGE'
+            except Exception:
+                pass
+            scene.render.image_settings.file_format = 'OPEN_EXR'
+            scene.render.image_settings.color_depth = '16'
+            ext = ".exr"
         Wv, Hv = scene.render.resolution_x, scene.render.resolution_y
         scene.render.use_border = True; scene.render.use_crop_to_border = True
         meta = []
@@ -284,18 +405,14 @@ for v in SPEC["views"]:
                 y0 = max(0, ty * Hv // ny - ov); y1 = min(Hv, (ty + 1) * Hv // ny + ov)
                 scene.render.border_min_x = x0 / Wv; scene.render.border_max_x = x1 / Wv
                 scene.render.border_min_y = y0 / Hv; scene.render.border_max_y = y1 / Hv
-                fn = os.path.join(OUT, "%s__t%d_%d.png" % (v["name"], tx, ty))
+                fn = os.path.join(OUT, "%s__t%d_%d%s" % (v["name"], tx, ty, ext))
                 meta.append(dict(file=fn, x0=x0, x1=x1, y0=y0, y1=y1, tx=tx, ty=ty))
                 if os.path.exists(fn) and os.path.getsize(fn) > 2000:
                     continue                                   # resuming: this tile is already on disk
                 cool()
                 scene.render.filepath = fn
                 bpy.ops.render.render(write_still=True)
-                try:
-                    t_now = int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
-                                               capture_output=True, text=True).stdout.strip().splitlines()[0])
-                except Exception:
-                    t_now = 0
+                t_now = int(round(gpu_temp()))
                 print("TILE", v["name"], tx, ty, "gpu", t_now, "C", flush=True)
                 if t_now >= SPEC.get("gpu_stop_c", 73):
                     # one tile took the GPU this hot: stop here (the tiles stay on disk; run again with more, smaller tiles)

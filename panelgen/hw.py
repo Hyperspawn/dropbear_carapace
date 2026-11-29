@@ -4,7 +4,8 @@ import numpy as np
 import trimesh
 from .kin import Robot, inv
 
-DATA = r"H:\dropbear\dropbear_panels\data\robot"
+# CARAPACE_ROBOT_DATA picks another hardware set: data\robot_final has the final actuators (tools/swap_actuators.py)
+DATA = os.environ.get("CARAPACE_ROBOT_DATA", r"H:\dropbear\dropbear_panels\data\robot")
 MIRROR_Y = -0.0697          # sagittal plane of the robot in world coordinates (y = const)
 
 # Parts of the CAD that come off the robot before the shells go on (not treated as keep-out hardware): the old

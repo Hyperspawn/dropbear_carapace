@@ -71,6 +71,8 @@ def stage(tag):
                mounts=sum(p["magnets"] for p in P.values()), tslot=sum(p["tslot"] for p in P.values()),
                saddles=sum(p["saddles"] for p in P.values()),
                under3=sorted(n for n, p in P.items() if p["magnets"] < 3),
+               fewer_than_asked=sorted("%s %d of %d" % (n, p["magnets"], p["mounts_requested"]) for n, p in P.items()
+                                       if p["magnets"] < p["mounts_requested"]),
                not_watertight=sorted(n for n, p in P.items() if not p["watertight"]),
                open_area={n: p["open_area"] for n, p in P.items() if p.get("open_area")},
                lit=sorted(n for n in P if os.path.exists(os.path.join(d, "assembly", n + "_lit.ply"))))
@@ -89,7 +91,7 @@ def stills(tag, views, samples=60):
     sp = os.path.join(out, "_spec.json")
     json.dump(spec, open(sp, "w"), indent=1)
     for attempt in range(3):
-        r = subprocess.run([BL, "-b", os.path.join(ROOT, "out", "scene", "robot_base.blend"), "--python",
+        r = subprocess.run([BL, "-b", os.path.join(ROOT, "out", "scene", INFO[tag].get("base", "robot_base.blend")), "--python",
                             os.path.join(ROOT, "tools", "bl_hero.py"), "--", sp], capture_output=True, text=True)
         hot = [int(m) for m in re.findall(r"^TILE .* gpu (\d+) C", r.stdout, re.M)]
         log(tag, "render pass", attempt + 1, "exit", r.returncode, "tiles", len(hot), "hottest", max(hot) if hot else "-")
@@ -132,6 +134,8 @@ def main():
                 time.sleep(2)
         t0 = time.time()
         env = dict(os.environ, CARAPACE_MK=mk_name(tag))
+        if INFO[tag].get("data"):                         # a version on another hardware set (Mk.14)
+            env["CARAPACE_ROBOT_DATA"] = INFO[tag]["data"]
         set_live(tag)
         log(tag, INFO[tag]["name"], "build starts")
         txt, failed = build(tag, env)
@@ -143,8 +147,21 @@ def main():
         json.dump(num, open(os.path.join(STAGE, tag, "numbers.json"), "w"), indent=1)
         log(tag, "built in %ds:" % num["build_s"], num["shells"], "shells", num["mass_g"], "g", num["mounts"], "mounts;",
             "failed:", failed or "none", "under 3 mounts:", num["under3"] or "none")
+        # clearance audit of this build, before anything is frozen (about 5 minutes; added after the first four
+        # versions were frozen without one and audited by hand afterwards)
+        t2 = time.time()
+        with open(os.path.join(STAGE, tag, "check.log"), "w") as f:
+            subprocess.run([PY, os.path.join(ROOT, "tools", "check.py")], stdout=f, stderr=subprocess.STDOUT,
+                           env=dict(env, CARAPACE_STAGE=os.path.join(STAGE, tag)), cwd=ROOT)
+        cj = os.path.join(STAGE, tag, "clearance.json")
+        if os.path.exists(cj):
+            C = json.load(open(cj))
+            lo = lambda k: round(min([d[k] for d in C.values() if d.get(k) is not None and d[k] == d[k]] or [float("nan")]), 1)
+            num["audit"] = dict(rest_min_mm=lo("static_mm"), moving_min_mm=lo("dynamic_mm"), cross_min_mm=lo("cross_mm"))
+            json.dump(num, open(os.path.join(STAGE, tag, "numbers.json"), "w"), indent=1)
+        log(tag, "clearance audit in %ds:" % (time.time() - t2), num.get("audit", "FAILED, see check.log"))
         t1 = time.time()
-        done = stills(tag, ["hero"])
+        done = stills(tag, ["hero", "back"])
         log(tag, "pictures in %ds:" % (time.time() - t1), done)
         r = subprocess.run([PY, os.path.join(ROOT, "tools", "snapshot.py"), tag, "--no-scene", "--renders=" + tag],
                            capture_output=True, text=True, cwd=ROOT)
@@ -152,6 +169,9 @@ def main():
         if os.path.isdir(dst):
             shutil.copy2(os.path.join(STAGE, tag, "numbers.json"), os.path.join(dst, "numbers.json"))
             shutil.copy2(os.path.join(ROOT, "out", "build_%s.log" % tag), os.path.join(dst, "build.log"))
+            for f in ("clearance.json", "check.log"):
+                if os.path.exists(os.path.join(STAGE, tag, f)):
+                    shutil.copy2(os.path.join(STAGE, tag, f), os.path.join(dst, f))
         log(tag, "frozen:", (r.stdout.strip() or r.stderr.strip())[-200:], "total %ds" % (time.time() - t0))
     log("queue done")
 

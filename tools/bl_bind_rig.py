@@ -475,12 +475,19 @@ if R:
     state = dict(n=0, t0=time.time())
 
     def gpu_temp():
-        try:
-            import subprocess
-            return int(subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
-                                      capture_output=True, text=True, timeout=10).stdout.strip().splitlines()[0])
-        except Exception:
-            return None
+        # Stops the run (exit code 4) when the temperature cannot be read: the checks below treated "no reading" as
+        # "cool enough", and nvidia-smi 621 prints decimals ("54.32") that int() could not parse (found 2026-11-19).
+        import subprocess
+        for _ in range(3):
+            try:
+                out = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+                                     capture_output=True, text=True, timeout=20).stdout
+                return float(out.strip().splitlines()[0].split(",")[0])
+            except Exception:
+                time.sleep(2)
+        print("TEMPERATURE UNREADABLE: stopping, nvidia-smi gave no number", flush=True)
+        sys.stdout.flush()
+        os._exit(4)
 
     # This laptop cuts its power when the GPU gets near 80 C (two cuts on 2026-11-16, at 79 C, with frames that took
     # 8 s of full GPU load each).  So: a frame starts only when the GPU is cool, every frame is logged with the

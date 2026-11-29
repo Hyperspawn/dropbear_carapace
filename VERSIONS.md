@@ -23,10 +23,10 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 
 | Version | Date | Shells | Coverage | Shell mass (PLA-CF) | Kit on robot | Frozen at |
 |---|---|---|---|---|---|---|
-| **Mk.13 "APEX"** (current) | 2026-11-17 | MK13_ROW |
-| Mk.12 "EXO" | 2026-11-17 | MK12_ROW |
-| Mk.11 "FORGE" | 2026-11-17 | MK11_ROW |
-| Mk.10 "GHOST" | 2026-11-17 | MK10_ROW |
+| **Mk.13 "APEX"** (current) | 2026-11-17 | 38 | not re-measured | 2216 g | about 3.03 kg | `versions/mk13/` |
+| Mk.12 "EXO" | 2026-11-17 | 38 | not re-measured | 2069 g | about 2.88 kg | `versions/mk12/` |
+| Mk.11 "FORGE" | 2026-11-17 | 38 | not re-measured | 2194 g | about 3.01 kg | `versions/mk11/` |
+| Mk.10 "GHOST" | 2026-11-17 | 38 | not re-measured | 2268 g | about 3.08 kg | `versions/mk10/` |
 | Mk.9 "stealth" | 2026-11-17 | 38 | 59 % | 2228 g | 3.04 kg | `versions/mk9/` |
 | Mk.8 "hands" | 2026-11-16 | 38 | 59 % | 2209 g | 3.02 kg | `versions/mk8/` |
 | Mk.7 "yoke" | 2026-11-16 | 40 | 60 % | 2371 g | 3.23 kg | `versions/mk7/` |
@@ -62,16 +62,59 @@ sheet per version, written from a two-specialist review with every finding check
   black seconds, raw aluminium frame.
 - **Mk.12 "EXO", exposed cybernetic.** Closed skin only where something needs it (chest, shoulders, greaves, toes,
   and round every magnet, raceway, line and edge). Thighs, calves, upper arms, rear flanks and the rear belt plate
-  open into a honeycomb graded from solid at the rim to about 80 % open, so the mechanism reads through. Light lines
+  open into a honeycomb graded from solid at the rim (11 to 28 % of each of those shells is open, 56 % in the middle
+  of a field; the "80 %" in the rule is the hole's share of its cell width), so the mechanism reads through. Light lines
   on the chest V, thigh, shin keel and toe. Finish: matte black lattice over a bronze-anodised frame, cyan light.
 - **Mk.13 "APEX", flagship.** Two materials with one job each: gloss black shells are the body; satin titanium is
   the keel (sternum blade, belt blade, lumbar blade), the forearm cuffs and the flanks. The keel is raised 2.2 mm
-  along the centre line front and back (`relief`). One light line runs shoulder, upper arm, thigh, greave, toe on
-  each side, plus the chest V. 8 mm corners, a fine border line on the large body shells only.
+  along the centre line front and back (`relief`). A light strip on shoulder, upper arm, thigh, upper and lower
+  greave and toe on each side, plus the chest V: meant as one line, built as 14 separate strips. 8 mm corners, a fine
+  border line on eight of the larger shells. As built the second tone is also on the inner upper arms, rear thighs and
+  calf pods (17 shells in all), which was not intended: see the review below.
 
 Not done for these four: nothing printed; coverage not re-measured (outlines are Mk.9's, so it is close to 59 %, lower
 for EXO where the skin is open); lights are still inlay channels without wiring; the head and hands are untouched.
-The clearance audit per version is in `out/stage/<tag>/clearance.json` when it has been run.
+
+**Clearance** (`tools/check.py`, run for each after its freeze; `versions/<tag>/clearance.json`): all four carry Mk.9's
+known near-contacts and add none. Smallest gap at rest 1.9 to 2.0 mm. Open hands against the right chest plate, the
+hip caps and a thigh shell in a few poses (0.0 to 0.4 mm), a toe shell against the other foot with the legs crossed
+(0.2 to 0.5 mm). GHOST's thigh shells come within 0.3 mm of each other with the legs crossed (Mk.9: 0.7 mm); EXO's left
+thigh shell is 2.4 mm from its own bearing strap at rest (Mk.9: 3.9 mm).
+
+**What the review found** (two specialists per version, every finding checked against the code by a third, sheets in
+`docs/versions/mk10.md` to `mk13.md`; the ones below were checked again on the built meshes):
+
+- *All versions since Mk.9: the accent channels are not in the exported shells.* `snap_outer` in `panelgen/build.py`
+  puts outer-face vertices within 0.7 mm of the master surface back on it and exempts grooves only, so the 0.6 mm
+  channel floor ends flush (measured on Mk.13: flush on TF, UA, SFU, SH, FT; pitted on CH). The pictures show the
+  separate strip, drawn 0.2 mm proud. Fix: keep `d_light` in `Panel.build` and exempt it in `snap_outer`.
+- *All versions since Mk.8: the fitting kit names one screw for every saddle and it is too long for 35 of 85.* A
+  saddle needs 5.8 mm for M3 x 8 and 3.8 mm for M3 x 6; Mk.9 has 50, 26 and 9 saddles that take M3 x 8, M3 x 6 and no
+  screw. `tools/report.py` now lists the screw per saddle; `out/ASSEMBLY.md` carries a correction.
+- *All versions (found 2026-11-19 with the QA script of the blender-skills pack, confirmed with trimesh): the print
+  files are not clean manifolds.* The manifest's `watertight` flag is measured on the mesh before it is reduced. After
+  reduction to 350k triangles and the outer-face snap, 26 of the 38 Mk.13 print STLs have 1 to 26 edges shared by
+  more than two faces and 4 have a few degenerate faces (none has an open edge). A slicer will usually repair that,
+  but the flag was wrong for every version that reported it. Fix: clean the reduced mesh in `panelgen/build.py`
+  (merge duplicate vertices, drop degenerate faces, remove the fins at non-manifold edges and refill), then record
+  the watertightness of the mesh that is actually exported.
+- *GHOST:* the 7 mm blend on the torso plates opens holes at the collar, front and back (a slot across the chest's
+  centre seam, a notch under each wing tip, a wedge out of each upper back plate), in the area closed after the Mk.5
+  and Mk.6 feedback. Fix: `FORM_K["mk10"]["plate"]` back to 0.003. The white finish exists as a render material only.
+- *FORGE:* "hard facets" was not built: the blend value is a length, not a radius, and 2.5 mm gives creases of about
+  16 mm radius on shoulder and hip and far softer on the twelve-sided arms. Both shoulder shells got 3 of the 4
+  mounts asked for. The chamfer reaches drawn corners only, not the edges cut by joint sweeps.
+- *EXO:* "about 80 % open" is 56 % in the middle of a field and 11 to 28 % of each shell. Openings are up to 9 mm
+  wide over parts that move (the rear belt plate covers the hip motors' encoder arms): not checked for reach-through.
+  The lattice is untested as a printed part.
+- *APEX:* titanium is on 17 shells and 40 % of the shell mass, not on the keel and cuffs alone, because the shells
+  Mk.9 made dark (inner upper arms, rear thighs, calf pods) take the second tone too. "One light line" is 14 strips
+  with gaps at shoulder, knee and greave seam, and the strip on each lower greave lies 2.5 to 18.5 mm off the shell
+  (the shell is trimmed back there). The keel ends about 1 mm proud at the sternum junction. The lower greave hangs
+  on three magnets in one line (as in Mk.9). Gloss black on a 1.0 mm printed skin is untested.
+
+`tools/mk.py` now audits a version before freezing it and keeps the audit in the frozen folder. None of the shell
+fixes above is built: they change shell shape, so they belong to the next version.
 
 ## Mk.9 "stealth" (2026-11-17)
 

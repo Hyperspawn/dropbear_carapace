@@ -175,6 +175,10 @@ tools/bl_bind_rig.py parent the shells to the rig's bones (any scene that holds 
 tools/teaser.py      re-render the teaser scenes with the shells on the robot (draft Eevee, out/teaser/)
 tools/study.py       fast preview renders          tools/hero.py   Cycles renders (thermally throttled)
 tools/snapshot.py    freeze the current set as versions/mk<N>/ (see VERSIONS.md)
+tools/mk.py          build, audit, picture and freeze a version in one go; --render <tag> <views> pictures a staged one again
+tools/lineup.py      several versions side by side in one picture
+tools/ab_skills.py   the same robot rendered three ways: as before (A), by the blender-skills rules (B), adopted look (H)
+tools/bl_post.py     joins scene-linear EXR tiles and finishes the frame in the compositor (glare, vignette, view transform)
 tools/gallery.py     versions/index.html and the side-by-side timeline images of all versions
 out/print/           STLs to print                 out/assembly/   meshes in robot coordinates
 out/renders/         images                        out/scene/      Blender scene

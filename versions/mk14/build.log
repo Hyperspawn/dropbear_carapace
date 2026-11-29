@@ -1,0 +1,51 @@
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[shoulder] grid=(503, 213) lift=0.0mm gap med=40 p90=124 cut_hw=0% cut_sweep=52%
+SH-*              25s vol=67.2cm3 mass=87g tris=350000 wt=True mounts: 0 T-slot + 4 saddle  print bbox=[194, 139, 113] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[plate] grid=(534, 250) lift=0.0mm gap med=22 p90=123 cut_hw=36% cut_sweep=2%
+CH-*             120s vol=75.9cm3 mass=98g tris=350000 wt=True mounts: 4 T-slot + 0 saddle  print bbox=[181, 224, 184] 
+AB                 9s vol=59.7cm3 mass=77g tris=350000 wt=True mounts: 4 T-slot + 0 saddle  print bbox=[247, 191, 29] 
+BK-*               4s vol=26.7cm3 mass=34g tris=350000 wt=True mounts: 0 T-slot + 3 saddle  print bbox=[158, 166, 34] 
+BU-*               4s vol=31.2cm3 mass=40g tris=350000 wt=True mounts: 2 T-slot + 1 saddle  print bbox=[130, 144, 35] 
+LB                 5s vol=46.1cm3 mass=59g tris=350000 wt=True mounts: 3 T-slot + 0 saddle  print bbox=[186, 128, 34] 
+[torso] grid=(471, 178) lift=0.0mm gap med=50 p90=99 cut_hw=1% cut_sweep=47%
+FL-*             106s vol=42.8cm3 mass=55g tris=350000 wt=True mounts: 0 T-slot + 3 saddle  print bbox=[142, 227, 90] 
+RL-*               6s vol=48.0cm3 mass=62g tris=350000 wt=True mounts: 0 T-slot + 4 saddle  print bbox=[119, 238, 101] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[pelvis] grid=(628, 123) lift=0.0mm gap med=49 p90=251 cut_hw=3% cut_sweep=34%
+PF                69s vol=26.1cm3 mass=34g tris=350000 wt=True mounts: 2 T-slot + 1 saddle  print bbox=[115, 130, 25] 
+PB                 6s vol=62.4cm3 mass=80g tris=350000 wt=True mounts: 0 T-slot + 4 saddle  print bbox=[183, 158, 182] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[upper_arm] grid=(377, 230) lift=0.0mm gap med=25 p90=43 cut_hw=0% cut_sweep=46%
+UA-*              16s vol=54.3cm3 mass=70g tris=350000 wt=True mounts: 0 T-slot + 4 saddle  print bbox=[150, 197, 65] 
+UI-*               3s vol=9.7cm3 mass=13g tris=168204 wt=True mounts: 0 T-slot + 2 saddle  print bbox=[79, 79, 20] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[forearm] grid=(377, 130) lift=0.0mm gap med=12 p90=64 cut_hw=0% cut_sweep=41%
+FA-*               8s vol=21.0cm3 mass=27g tris=345756 wt=True mounts: 0 T-slot + 3 saddle  print bbox=[108, 111, 90] 
+FI-*               1s vol=6.1cm3 mass=8g tris=102952 wt=True mounts: 0 T-slot + 0 saddle  print bbox=[91, 47, 28] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[thigh_front] grid=(503, 430) lift=0.0mm gap med=25 p90=154 cut_hw=0% cut_sweep=37%
+TF-*              65s vol=116.4cm3 mass=150g tris=350000 wt=True mounts: 4 T-slot + 0 saddle  print bbox=[170, 245, 127] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[thigh_rear] grid=(503, 430) lift=0.0mm gap med=25 p90=154 cut_hw=0% cut_sweep=71%
+TR-*              45s vol=55.5cm3 mass=72g tris=350000 wt=True mounts: 2 T-slot + 2 saddle  print bbox=[137, 187, 71] 
+[hip] grid=(274, 184) lift=0.0mm gap med=15 p90=27 cut_hw=16% cut_sweep=37%
+HP-*              52s vol=22.0cm3 mass=28g tris=350000 wt=True mounts: 0 T-slot + 4 saddle  print bbox=[96, 131, 117] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[shin] grid=(377, 410) lift=0.0mm gap med=25 p90=60 cut_hw=13% cut_sweep=23%
+SFU-*             76s vol=33.3cm3 mass=43g tris=350000 wt=True mounts: 3 T-slot + 0 saddle  print bbox=[113, 173, 47] 
+SFL-*              6s vol=30.1cm3 mass=39g tris=350000 wt=True mounts: 3 T-slot + 0 saddle  print bbox=[115, 205, 71] 
+SR-*              12s vol=81.2cm3 mass=105g tris=350000 wt=True mounts: 0 T-slot + 4 saddle  print bbox=[135, 247, 103] 
+C:\Users\ppare\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+[foot] grid=(209, 334) lift=0.0mm gap med=12 p90=63 cut_hw=0% cut_sweep=30%
+FT-*              12s vol=28.0cm3 mass=36g tris=349998 wt=True mounts: 0 T-slot + 3 saddle  print bbox=[114, 177, 49] 
+total 678s

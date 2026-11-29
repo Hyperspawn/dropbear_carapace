@@ -1,5 +1,7 @@
-﻿"""Blender (background): build the base robot scene from extracted per-body meshes.
-Usage: blender -b --python tools/bl_build_base.py -- <data/robot> <out.blend>
+"""Blender (background): build the base robot scene from extracted per-body meshes.
+Usage: blender -b --python tools/bl_build_base.py -- <data/robot> <out.blend> [review]
+"review" colours the swapped-in final actuators (ACT_* parts, tools/swap_actuators.py) by motor type, in the colours of
+the Hyperspawn actuators page, and the X8 Pros that stay in violet: a fit-review scene, not the hero look.
 """
 import bpy, sys, json, os
 import numpy as np
@@ -7,6 +9,7 @@ from mathutils import Matrix
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 DATA, OUT = argv[0], argv[1]
+REVIEW = len(argv) > 2 and argv[2] == "review"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = 'METRIC'
@@ -33,14 +36,29 @@ M_HAND_DARK = mat("HW | hand housing", (0.012, 0.018, 0.045), 0.38, 0.0)
 M_HAND_LIGHT = mat("HW | hand fingers", (0.62, 0.64, 0.66), 0.45, 0.0)
 M_HAND_ACCENT = mat("HW | hand accent", (0.70, 0.50, 0.06), 0.45, 0.0)
 MATERIALS = (M_PRINT, M_ALU, M_MOTOR, M_STEEL, M_HAND_DARK, M_HAND_LIGHT, M_HAND_ACCENT)
+# review scene only (indices 7-10): the final actuators by type, the kept X8 Pros
+M_X8_120 = mat("ACT | X8-120", (0.030, 0.190, 0.660), 0.35, 0.3)
+M_X10_200 = mat("ACT | X10-200", (0.830, 0.140, 0.035), 0.35, 0.3)
+M_X6_60 = mat("ACT | X6-60", (0.012, 0.430, 0.200), 0.35, 0.3)
+M_X8_PRO = mat("ACT | X8 Pro (kept)", (0.120, 0.080, 0.680), 0.35, 0.3)
+MATERIALS = MATERIALS + (M_X8_120, M_X10_200, M_X6_60, M_X8_PRO)
 
 
 def classify(part):
     p = part.lower()
+    if REVIEW:
+        if p.startswith("act_x8-120"):
+            return 7
+        if p.startswith("act_x10-200"):
+            return 8
+        if p.startswith("act_x6-60"):
+            return 9
+        if "rmd" in p:                                     # in data/robot_final only the kept X8 Pros are still RMD parts
+            return 10
     if p.startswith("aero_"):
         tone = p.rsplit("_", 1)[-1]
         return {"navy": 4, "dark": 4, "light": 5, "mid": 5, "accent": 6, "steel": 3}.get(tone, 5)
-    if "rmd" in p or "rotor" in p or "stator" in p or "nema" in p or "mg99" in p:
+    if "rmd" in p or "rotor" in p or "stator" in p or "nema" in p or "mg99" in p or p.startswith("act_"):
         return 2
     if "2020" in p or "_al_" in p or "aluminum" in p or "aluminium" in p or "100m" in p:
         return 1

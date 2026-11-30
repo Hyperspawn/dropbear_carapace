@@ -5,10 +5,12 @@
 Each region is built in its own Python process, in priority order, so the memory one region needs is given back
 before the next one starts (the shells of earlier regions are read back from out/assembly).
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, time, os, glob, re, subprocess
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 
 t = time.time()
 args = sys.argv[1:]

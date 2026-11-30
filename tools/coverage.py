@@ -5,16 +5,18 @@ ray meets is classed as panel, head housing (an enclosure that is already on the
 hardware.  coverage = panel / (panel + bare hardware), per zone and overall.
 usage: python tools/coverage.py [pitch_mm]
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json
 import numpy as np
 import trimesh
 import fast_simplification
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.hw import Hardware
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 pitch = (float(sys.argv[1]) if len(sys.argv) > 1 else 4.0) / 1000.0
 hw = Hardware()
 rb = hw.rb

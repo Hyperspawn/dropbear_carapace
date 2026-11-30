@@ -7,10 +7,12 @@ Reads versions/mk<N>/renders and the table in VERSIONS.md and writes
   versions/index.html            every render of every version, newest first (open it in a browser)
 Run it after tools/snapshot.py.
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, re, glob, html
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 VDIR = os.path.join(ROOT, "versions")
 STRIPS = [("hero_34", 620), ("hero_back34", 620), ("detail_torso", 520)]
 

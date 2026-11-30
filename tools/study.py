@@ -1,12 +1,14 @@
 """Render Workbench study views of the robot with the current panel set.
 usage: python tools/study.py <preset|all> [name_filter_regex]
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json, subprocess, re
 
-ROOT = r"H:\dropbear\dropbear_panels"
-BL = r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
+ROOT = _ROOT
+BL = _os.environ.get("BLENDER", "blender")
 TONES = {"A": [0.86, 0.85, 0.82], "B": [0.13, 0.14, 0.155], "C": [0.85, 0.33, 0.08], "S": [0.30, 0.31, 0.33]}
 YC = -0.0697
 PRESETS = {

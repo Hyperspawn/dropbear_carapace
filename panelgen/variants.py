@@ -15,6 +15,8 @@ robot is an exception.
 
 The version built is panelgen.TAG (set by tools/mk.py).  Region coordinates as in panels.py: (theta degrees, v mm).
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import re
 from shapely.geometry import LineString, MultiLineString, Polygon
 from . import TAG
@@ -26,15 +28,15 @@ INFO = {
     "mk12": dict(name="EXO", colorway="exo"),
     "mk13": dict(name="APEX", colorway="apex"),
     # the final actuators (dropbear-wbc docs/ACTUATORS.md section 1) swapped into the CAD: tools/swap_actuators.py
-    "mk14": dict(name="APEX / final actuators", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final",
+    "mk14": dict(name="APEX / final actuators", colorway="apex", data=_os.path.join(_ROOT, "data", "robot_final"),
                  base="robot_final_base.blend"),
     # the same design on the re-designed motor mounts (tools/cad_redesign.py): new brackets, the elbow X8-120, the
     # shoulder-pitch X10-200 15.7 mm further out with the arm
-    "mk15": dict(name="APEX / final hardware", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final2",
+    "mk15": dict(name="APEX / final hardware", colorway="apex", data=_os.path.join(_ROOT, "data", "robot_final2"),
                  base="robot_final2_base.blend"),
     # ankle motor B, its crank and the 210 mm rod's top 10 mm outboard (tools/ankle_b_offset.py), the elbow cuff's fins
     # trimmed (tools/trim_fins.py): the shin shells regenerated around them
-    "mk16": dict(name="APEX / ankle B out", colorway="apex", data=r"H:\dropbear\dropbear_panels\data\robot_final2",
+    "mk16": dict(name="APEX / ankle B out", colorway="apex", data=_os.path.join(_ROOT, "data", "robot_final2"),
                  base="robot_final2b_base.blend"),
 }
 

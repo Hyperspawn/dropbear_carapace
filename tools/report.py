@@ -1,10 +1,12 @@
 """Write out/PARTS.md (parts list, masses, mounts, bed fit, clearances, coverage) and out/MOUNTS.md (where every
 magnet nut goes on the frame) from the manifest and the audits."""
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import os, sys, json
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 sys.path.insert(0, ROOT)
 from panelgen import VERSION
 man = json.load(open(os.path.join(ROOT, "out", "manifest.json")))["parts"]

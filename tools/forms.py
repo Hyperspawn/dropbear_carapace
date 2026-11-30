@@ -3,16 +3,18 @@ up, and render fast study views of it on the robot.
 
 usage: python tools/forms.py <region regex | all> [preset,preset...]
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, re, json, subprocess, time
 import numpy as np
 import trimesh
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.hw import Hardware, mirror_world
 from panelgen import design
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 OUT = os.path.join(ROOT, "out", "forms")
 
 

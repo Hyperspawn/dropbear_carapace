@@ -3,6 +3,8 @@ labelled in mm), frame-strut mount candidates (dots) and the shell outlines draw
 
 usage: python tools/maps.py <region regex | all>
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, re, json
@@ -10,7 +12,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.hw import Hardware
 from panelgen import design, panels
 from panelgen.build import Shells, OUT

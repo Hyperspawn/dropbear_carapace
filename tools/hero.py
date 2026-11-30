@@ -1,10 +1,12 @@
 """Cycles hero renders (gentle on the GPU).  usage: python tools/hero.py [bone|obsidian|stealth] [view_name_regex]"""
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json, subprocess, re
 
-ROOT = r"H:\dropbear\dropbear_panels"
-BL = r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
+ROOT = _ROOT
+BL = _os.environ.get("BLENDER", "blender")
 YC = -0.0697
 cw = sys.argv[1] if len(sys.argv) > 1 else "bone"
 filt = sys.argv[2] if len(sys.argv) > 2 else None

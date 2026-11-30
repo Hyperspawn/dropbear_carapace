@@ -1,5 +1,7 @@
 """Unwrapped diagnostic maps of regions: master radius, hardware apertures (red) and sweep cuts (blue).
 usage: python tools/make_maps.py region [region ...]"""
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os
@@ -7,7 +9,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.hw import Hardware
 from panelgen.design import regions
 from panelgen.build import Shells, OUT

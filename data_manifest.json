@@ -1,0 +1,3222 @@
+{
+ "schema": "dropbear-data-v1",
+ "hf_repo": "Hyperspawn/dropbear-carapace-data",
+ "hf_repo_type": "dataset",
+ "default_groups": [
+  "robot"
+ ],
+ "groups": {
+  "robot": "the robot the shells are built on (data/robot, data/robot_final, data/robot_final2, data/hand), from Hyperspawn/dropbear-cad-data",
+  "print": "the current set (Mk.16 APEX) ready for a slicer: 38 shells (print/mk16/panels) and the printed magnet saddles (print/mk16/saddles), mm",
+  "scenes": "the Blender scenes of Mk.9 'stealth' frozen with the version: stealth and bone looks, the rigged robot wearing the set, the simulator-driven clip scene",
+  "teaser": "the teaser clips rendered with Mk.9 on the rigged robot (versions/mk9/teaser)"
+ },
+ "files": [
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/bodies.json",
+   "dst": "data/robot/bodies.json",
+   "bytes": 98922,
+   "sha256": "537ab3fa464550c6ec5c466d849050efe5db6b1315cef33cef50b729a6ab99ba"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/bodies_servo.json",
+   "dst": "data/robot/bodies_servo.json",
+   "bytes": 99077,
+   "sha256": "c65eead6ba59e536b25f8bdf895e3e15e1e9b08a39bfbbe35dfa0c7daaa1518c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/joints.json",
+   "dst": "data/robot/joints.json",
+   "bytes": 60970,
+   "sha256": "8829ad2ceb45745269667fdf86ff42a7331b5528c385fd45ff351da68fdd2c9b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_10mm_ujoint_base_1.npz",
+   "dst": "data/robot/mesh/head_10mm_ujoint_base_1.npz",
+   "bytes": 110711,
+   "sha256": "101c935759ed012e8ba2cfdad3a9085b51f9c46ab216a6756cdf16a23724d10f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_10mm_ujoint_base__1__1.npz",
+   "dst": "data/robot/mesh/head_10mm_ujoint_base__1__1.npz",
+   "bytes": 111984,
+   "sha256": "b729a0f9d7377fa146e38dfe6da66cf224f71b231cc90068a915d3ca801c0595"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_10mm_ujoint_base__2__1.npz",
+   "dst": "data/robot/mesh/head_10mm_ujoint_base__2__1.npz",
+   "bytes": 111846,
+   "sha256": "1eeb179e8cdc9958fd475230f9334e020282737fd9a2bbde780c8d8a669f5f2b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_10mm_ujoint_base__4__1.npz",
+   "dst": "data/robot/mesh/head_10mm_ujoint_base__4__1.npz",
+   "bytes": 111148,
+   "sha256": "c76b1ba7cb50787350feed14a9e0f903b9a3b0047442863fce68955bdb009b73"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_10mm_ujoint_base__5__1.npz",
+   "dst": "data/robot/mesh/head_10mm_ujoint_base__5__1.npz",
+   "bytes": 111120,
+   "sha256": "a13c44b039ab6e734b45acd8ab748acc3e3aecab68675f865d2993ed52312369"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_5mm_ujoint_base_1.npz",
+   "dst": "data/robot/mesh/head_5mm_ujoint_base_1.npz",
+   "bytes": 70691,
+   "sha256": "9e3abf6b7e5400dc413c6c49adbfc0e455ec78c837a5a18c15eb42cb62bb41c1"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_5mm_ujoint_base__1__1.npz",
+   "dst": "data/robot/mesh/head_5mm_ujoint_base__1__1.npz",
+   "bytes": 70513,
+   "sha256": "5245ec655862a295e6e637199289250ec3daeea2c8811c161514ef30bd047810"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_5mm_ujoint_base__2__1.npz",
+   "dst": "data/robot/mesh/head_5mm_ujoint_base__2__1.npz",
+   "bytes": 70608,
+   "sha256": "cc874cd147f3c05d8706e1cf652deec515a8bda926e2a789a5f6c88d53240171"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_5mm_ujoint_base__3__1.npz",
+   "dst": "data/robot/mesh/head_5mm_ujoint_base__3__1.npz",
+   "bytes": 70641,
+   "sha256": "cbaf8c66ecf0059956edad58207e2359a38e7b4d96ce5e0b5603316b2d673d52"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_5mm_ujoint_base__4__1.npz",
+   "dst": "data/robot/mesh/head_5mm_ujoint_base__4__1.npz",
+   "bytes": 70475,
+   "sha256": "57e25a9c37f26f16cf0d09cfdbbedd21038f50b3e0dbd8cc46703070e8bbfa00"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_5mm_ujoint_base__5__1.npz",
+   "dst": "data/robot/mesh/head_5mm_ujoint_base__5__1.npz",
+   "bytes": 70815,
+   "sha256": "86760fe66f19ec0db44c4f1d55a157ec04915f13dc5a6fe6d32a2009d5443c09"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_8mm_ujoint_base__1__1.npz",
+   "dst": "data/robot/mesh/head_8mm_ujoint_base__1__1.npz",
+   "bytes": 66434,
+   "sha256": "0dae684cbcf891268b7daf6dd94252ea8d66948627f0503e8637e26ee188ead0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_8mm_ujoint_base__2__1.npz",
+   "dst": "data/robot/mesh/head_8mm_ujoint_base__2__1.npz",
+   "bytes": 67002,
+   "sha256": "5e981c8ba0b26d2f64812f63a768740950cd8b73760d66abdd0589b4b9f57fb7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_8mm_ujoint_base__3__1.npz",
+   "dst": "data/robot/mesh/head_8mm_ujoint_base__3__1.npz",
+   "bytes": 68125,
+   "sha256": "e455ef1992ea94dd7534343ace2dba2e6873b1d30bb8fd10b6ae0c8a94284616"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_8mm_ujoint_base__4__1.npz",
+   "dst": "data/robot/mesh/head_8mm_ujoint_base__4__1.npz",
+   "bytes": 66985,
+   "sha256": "5a11d4d0a12252bcaa8ba468431aa49d08a1ea6a8c5405aeab3c3ef4100aa184"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_8mm_ujoint_base__5__1.npz",
+   "dst": "data/robot/mesh/head_8mm_ujoint_base__5__1.npz",
+   "bytes": 66999,
+   "sha256": "160cfd348145870c0eca70bb9eaed57a2f68d9c60cab43468aee025971b7381c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_8mm_ujoint_base__6__1.npz",
+   "dst": "data/robot/mesh/head_8mm_ujoint_base__6__1.npz",
+   "bytes": 67126,
+   "sha256": "02193702969f9ebb21ceecf56968d74b08bd095e6dc8264f10ed84ff0bcb7467"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_screw_reciever_1.npz",
+   "dst": "data/robot/mesh/head_screw_reciever_1.npz",
+   "bytes": 193984,
+   "sha256": "d9f211d01e01e2054be8286508d4ecd145817f810030246e3ea05404913b922e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_screw_reciever__1__1.npz",
+   "dst": "data/robot/mesh/head_screw_reciever__1__1.npz",
+   "bytes": 192625,
+   "sha256": "58589d5ff139024e5740aa1d59a181be73e328dbd28a17652a52bae9d7e37fad"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_screw_reciever__2__1.npz",
+   "dst": "data/robot/mesh/head_screw_reciever__2__1.npz",
+   "bytes": 196658,
+   "sha256": "b8c29760841f5cef73b70efe3746266f545ee328d7d614b5aeb5b8c69675fcd2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_screw_reciever__3__1.npz",
+   "dst": "data/robot/mesh/head_screw_reciever__3__1.npz",
+   "bytes": 195535,
+   "sha256": "384edec4b91de46fcfa224613283c36bfff268ecc26ee3568d3f6604d379bc67"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_screw_reciever__4__1.npz",
+   "dst": "data/robot/mesh/head_screw_reciever__4__1.npz",
+   "bytes": 192325,
+   "sha256": "bf0e21e66abb77762ebd7026667f75a24e78f4d78fde2ce065a13993653d9ce5"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_screw_reciever__5__1.npz",
+   "dst": "data/robot/mesh/head_screw_reciever__5__1.npz",
+   "bytes": 191861,
+   "sha256": "65a763abcfc3ff21a1f7f0f68c123ff04999eb67b9498ed794551c5c5a5c8c13"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center_1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center_1.npz",
+   "bytes": 21222,
+   "sha256": "6aa20e9ad69b355c4d765550dfefc5bb502bb5a524c85b473b9ccfa114f86b79"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__10__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__10__1.npz",
+   "bytes": 20844,
+   "sha256": "9c5fb6563e2297803df6e9c52a246870a1369410d526d64884af61ca3af842b3"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__11__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__11__1.npz",
+   "bytes": 20577,
+   "sha256": "d2202e3190a07dd97333000ed3b5ac745d32b2b5d210061c23e7b145f3d859f7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__1__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__1__1.npz",
+   "bytes": 20225,
+   "sha256": "105923baeba39ee25568dad2efb07d5a99126464b91338360c63cea119a13b2e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__2__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__2__1.npz",
+   "bytes": 20210,
+   "sha256": "a5902eff76549eb094fd02c56ab351ca1ba18653f4ae894fc1015b2d074b45c6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__3__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__3__1.npz",
+   "bytes": 20234,
+   "sha256": "fd86e0f1268ea1980a87978dee0ee9e2515e1be3dcc0c75aa38f765f7383f57b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__4__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__4__1.npz",
+   "bytes": 20638,
+   "sha256": "ac6a202a6e8893daba9a930dde998ea954f751d30667e3643f35f985552fc61a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__5__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__5__1.npz",
+   "bytes": 20107,
+   "sha256": "6ae0bf5c1cbe52a3876a89365e034fb9b6786d8caaa47e069f49e85964379155"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__6__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__6__1.npz",
+   "bytes": 20625,
+   "sha256": "e27513076826e0ddb4edcf730b204eaa84164f8b3a8679e32ee5c8048636c38c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__7__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__7__1.npz",
+   "bytes": 20791,
+   "sha256": "53d6e305b70e36c535cbe595e2f1cb068d775aa36623d3c5c04a29bf69fc09be"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__8__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__8__1.npz",
+   "bytes": 18872928,
+   "sha256": "aff799dea088d15112b18e2a6eec10f6f6ece6ac6c48cb9ddd15a644c444e351"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/head_u_joint_center__9__1.npz",
+   "dst": "data/robot/mesh/head_u_joint_center__9__1.npz",
+   "bytes": 21220,
+   "sha256": "b35f8bf468dc58d700515ae8888522aa48052858cc78b1a833d74e46cbcc8a06"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_6mm_bearing__4__1.npz",
+   "dst": "data/robot/mesh/LH_6mm_bearing__4__1.npz",
+   "bytes": 786394,
+   "sha256": "063fabab740c61ac917fbed8fbb5cbf07896dc2cd15305b0edd207c5436eb481"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_6mm_bearing__9__1.npz",
+   "dst": "data/robot/mesh/LH_6mm_bearing__9__1.npz",
+   "bytes": 227614,
+   "sha256": "d0a14b7a1cca92300969b52f953ed955e47b6de044317341148e8bc5ff4d3984"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_bicep_1.npz",
+   "dst": "data/robot/mesh/LH_bicep_1.npz",
+   "bytes": 87238,
+   "sha256": "ee27002b304bb47c261d896471f9d61794aa05ece351666045b82b57b332b399"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_bicep_motor_mate_1.npz",
+   "dst": "data/robot/mesh/LH_bicep_motor_mate_1.npz",
+   "bytes": 53943,
+   "sha256": "b03eee6e1d1bc50ee197bb769ca8472ce9edeb58a9126df6a3644915281e0582"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_elbow_rear_hanger_1.npz",
+   "dst": "data/robot/mesh/LH_elbow_rear_hanger_1.npz",
+   "bytes": 98477,
+   "sha256": "990d5a242b8bea3e734ef58c79fde45d41b03d98507e85494a6c8136c0f7523d"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_elbow_rear_hanger__1__1.npz",
+   "dst": "data/robot/mesh/LH_elbow_rear_hanger__1__1.npz",
+   "bytes": 98887,
+   "sha256": "5c1983cb16b5f2a69884723affafeaaf38ab214f2b0c7230e24d62cbb0a32225"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "dst": "data/robot/mesh/LH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "bytes": 959041,
+   "sha256": "e055469506936dd774df99d2b10db6b86da23828d8ff0c9fb93a923d6d03ce0c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "dst": "data/robot/mesh/LH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "bytes": 1496101,
+   "sha256": "165c0a4fc647796269c02225c0e8dea897dc43ec81b2f2482f579a3537fbbe24"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot/mesh/LH_shoulder_ex_al_interface_1.npz",
+   "bytes": 2341052,
+   "sha256": "7f55d7a0c63c7657683d14c445110f9460b704f30e9017bda8f4917ef6300f71"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_210mm_tie_rod_v1_1.npz",
+   "dst": "data/robot/mesh/LL_210mm_tie_rod_v1_1.npz",
+   "bytes": 14171,
+   "sha256": "a3ffb377a5393488d969bafaa4cef6ece6507d73e17cda9f10b7475942a627a0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_290mm_tie_rod_v1_1.npz",
+   "dst": "data/robot/mesh/LL_290mm_tie_rod_v1_1.npz",
+   "bytes": 13952,
+   "sha256": "4a4befb93ae6e14678007e255c9e58fb0efe13f16e99d1c14753ea38d1d430a0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_basis_left_1.npz",
+   "dst": "data/robot/mesh/LL_basis_left_1.npz",
+   "bytes": 132835,
+   "sha256": "6a091bc742ff46c4908412fefb4cd40fb053ce146e1da9945743c487ec0d4c7e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_bearingstrap_1.npz",
+   "dst": "data/robot/mesh/LL_bearingstrap_1.npz",
+   "bytes": 711802,
+   "sha256": "b0f9d41dce88491e7226210a4a9196a96bbfb3324d04045d19f87b667a981473"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_bearingstrap_inner_thigh_1.npz",
+   "dst": "data/robot/mesh/LL_bearingstrap_inner_thigh_1.npz",
+   "bytes": 919587,
+   "sha256": "e2595494f9a0ef7e5be849271ee7e628b2149a2bee3485d306aae711c6329727"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_calf_motor_driver_ext_1.npz",
+   "dst": "data/robot/mesh/LL_calf_motor_driver_ext_1.npz",
+   "bytes": 125726,
+   "sha256": "15eb1def12f60f8f0cf2e353ca0f7123cfd831dbca55938b8335e0719e82db66"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_calf_motor_driver_ext_2.npz",
+   "dst": "data/robot/mesh/LL_calf_motor_driver_ext_2.npz",
+   "bytes": 126903,
+   "sha256": "feaf8778854e03209685ffbdeeb87ab731493b8ddfe158ebf235374d40d42e81"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "dst": "data/robot/mesh/LL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "bytes": 2900838,
+   "sha256": "8221034f495d51f1698357046ba1459b93b6d0894a7898d09bcbea87d6811e89"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "dst": "data/robot/mesh/LL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "bytes": 1512724,
+   "sha256": "b7fe96c8370ddb11632ed4b7c15781c0a1432aaa24badbfc2c8baaec722fb451"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "dst": "data/robot/mesh/LL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "bytes": 1385788,
+   "sha256": "e5a4b144fcbc2d92691d8edea275de30fe6a677c3084577fb18628acea3ad739"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_skateboard_bearing__13__1.npz",
+   "dst": "data/robot/mesh/LL_skateboard_bearing__13__1.npz",
+   "bytes": 254894,
+   "sha256": "6f4175f90b1162c7f9eebac3b3d90cdb299f553f78dac1a3e8f76004fd227fe4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_skateboard_bearing__14__1.npz",
+   "dst": "data/robot/mesh/LL_skateboard_bearing__14__1.npz",
+   "bytes": 258039,
+   "sha256": "88f96b2bff9603639a18dd2e4975c9385025376cfca3f1ca022dcc84ed720ac8"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_skateboard_bearing__16__1.npz",
+   "dst": "data/robot/mesh/LL_skateboard_bearing__16__1.npz",
+   "bytes": 103066,
+   "sha256": "275d8e5959135a67da66bcbf058efdb41f24fd41ce63ffe2a4478a6bd818147a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_skateboard_bearing__20__1.npz",
+   "dst": "data/robot/mesh/LL_skateboard_bearing__20__1.npz",
+   "bytes": 103033,
+   "sha256": "2e35a74a299998e94c0f97d7a4bd1e7e5969f736567572c6173ccd73d065b054"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/LL_skateboard_bearing_left_2.npz",
+   "dst": "data/robot/mesh/LL_skateboard_bearing_left_2.npz",
+   "bytes": 1670171,
+   "sha256": "ba4d6532c7f3d54d2e24193aa887ddc5156d857f5a9e462f04c813a84ca8bff6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/PG_RMD_X10_S2_MIR4__1_Rotor_1.npz",
+   "dst": "data/robot/mesh/PG_RMD_X10_S2_MIR4__1_Rotor_1.npz",
+   "bytes": 1535896,
+   "sha256": "c75ea4c73e39b9dc0deda6d93776ac50becd8e22dfcfb935631fc58972035d8f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/PG_RMD_X10_S2_MIR4__2_Rotor_1.npz",
+   "dst": "data/robot/mesh/PG_RMD_X10_S2_MIR4__2_Rotor_1.npz",
+   "bytes": 1551222,
+   "sha256": "52c20d03e19d129f3f62e4bd28bb93ed27270cfae1b1cbb13e31c943ca0090f2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/PG_RMD_X10_V3__1_Rotor_1.npz",
+   "dst": "data/robot/mesh/PG_RMD_X10_V3__1_Rotor_1.npz",
+   "bytes": 648437,
+   "sha256": "f1d8fce7965850665b30ff222eb44e38b94671f144447aab64ca6d88878b0aca"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/PG_RMD_X10_V3Rotor_1.npz",
+   "dst": "data/robot/mesh/PG_RMD_X10_V3Rotor_1.npz",
+   "bytes": 606938,
+   "sha256": "a1eaf92afab0bef653eb557a44760776b87c1fdb7b569bb103a2b638f731f301"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_6mm_bearing__4__1.npz",
+   "dst": "data/robot/mesh/RH_6mm_bearing__4__1.npz",
+   "bytes": 785911,
+   "sha256": "61d7ab5a70aa9d8b8ac22d59b43db8f5a94c9f4f001e7216d36d6406ac0a033a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_6mm_bearing__9__1.npz",
+   "dst": "data/robot/mesh/RH_6mm_bearing__9__1.npz",
+   "bytes": 268089,
+   "sha256": "1e21b7df977ca999d60ffd84c21d7b856f6f1f29aab5608c5671b136dbd3f5d5"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_bicep_1.npz",
+   "dst": "data/robot/mesh/RH_bicep_1.npz",
+   "bytes": 86970,
+   "sha256": "ad82a47c70a85d68ee29cb20c30ffeed2e9f55307cb3b95c961c15a840c1336c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_bicep_motor_mate_1.npz",
+   "dst": "data/robot/mesh/RH_bicep_motor_mate_1.npz",
+   "bytes": 54006,
+   "sha256": "f9c7e8265ab36b1442fd0c0d48b9fd4725d2e08f4f7fa703ddcbee0173c43bae"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_elbow_rear_hanger_1.npz",
+   "dst": "data/robot/mesh/RH_elbow_rear_hanger_1.npz",
+   "bytes": 112644,
+   "sha256": "876c892934d7f02896355a31893e143dc1bc8ef9afd1f5877b401d78b5320eac"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_elbow_rear_hanger__1__1.npz",
+   "dst": "data/robot/mesh/RH_elbow_rear_hanger__1__1.npz",
+   "bytes": 113049,
+   "sha256": "0cb804a5fed243597d16a7aa9983ccb70c7d632dcf5e4e0e1ce81127c9022d7e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "dst": "data/robot/mesh/RH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "bytes": 959148,
+   "sha256": "6bd1336d54d8eb8492ce75c6f94e7273fb835b17fd223ba880efaf17a3175729"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "dst": "data/robot/mesh/RH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "bytes": 1508189,
+   "sha256": "4570a5db277939737eff4b34ef56336a5e6c60063ebe0489125b0a6bda257501"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot/mesh/RH_shoulder_ex_al_interface_1.npz",
+   "bytes": 2345932,
+   "sha256": "d044051b65953dcdce72840ad8378a7b7018ff74b5089994674617f98ca036ef"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_210mm_tie_rod_v1_1.npz",
+   "dst": "data/robot/mesh/RL_210mm_tie_rod_v1_1.npz",
+   "bytes": 14182,
+   "sha256": "1e1add611e0fc93be87229b88c0898cfe25ba19f9fe5ec631be9b58fbc8cccef"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_290mm_tie_rod_v1_1.npz",
+   "dst": "data/robot/mesh/RL_290mm_tie_rod_v1_1.npz",
+   "bytes": 13935,
+   "sha256": "dbc6c05ba462b70b97af58ddaea039158598c512c994df47c33c5425af532ceb"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_basis_left_1.npz",
+   "dst": "data/robot/mesh/RL_basis_left_1.npz",
+   "bytes": 133024,
+   "sha256": "451f90e8b211c82e05f85ce63da70c269bf652dfcc0ec3a2c32952866f1d7aa0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_bearingstrap_1.npz",
+   "dst": "data/robot/mesh/RL_bearingstrap_1.npz",
+   "bytes": 711479,
+   "sha256": "c45afa9c4775f420f25e747ea3490f3abc4b0476140dc9b93513989c5c613c8f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_bearingstrap_inner_thigh_1.npz",
+   "dst": "data/robot/mesh/RL_bearingstrap_inner_thigh_1.npz",
+   "bytes": 919515,
+   "sha256": "a6b3ae8030e6cd55a223c4f16e62633953f2d6899979811f71a081afc28050c7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_calf_motor_driver_ext_1.npz",
+   "dst": "data/robot/mesh/RL_calf_motor_driver_ext_1.npz",
+   "bytes": 125451,
+   "sha256": "ab13457705b9166f8e319bbd746a63f7a66350ad0c7b5ce4891ec84f02320cd4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_calf_motor_driver_ext_2.npz",
+   "dst": "data/robot/mesh/RL_calf_motor_driver_ext_2.npz",
+   "bytes": 126706,
+   "sha256": "735b613ff423b1991ea7ecd241194ec56895bb0b144b97dcde9430c447d24535"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "dst": "data/robot/mesh/RL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "bytes": 2902978,
+   "sha256": "596c52f3472e63b837e856d7eb9b7f9eae4c0d95623e7561e6cd78e3dcebd81e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "dst": "data/robot/mesh/RL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "bytes": 1514528,
+   "sha256": "d6d7b848bd6b3598b1822d12ee7064908844ac70e9a34e30ece3f894ba3362f4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "dst": "data/robot/mesh/RL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "bytes": 1387296,
+   "sha256": "55229951f262ce0286143ffcda9348553465fbab8a78e91ba05cd20c19721e36"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_skateboard_bearing__13__1.npz",
+   "dst": "data/robot/mesh/RL_skateboard_bearing__13__1.npz",
+   "bytes": 253481,
+   "sha256": "b5fc6700986132c1e380907e5fdacdf58aa380a8716b2ec6b2c610143dcb852a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_skateboard_bearing__14__1.npz",
+   "dst": "data/robot/mesh/RL_skateboard_bearing__14__1.npz",
+   "bytes": 259398,
+   "sha256": "9db2dbf897d59c27f561bc0b06340fe20d0d16b323cf4df917d32f8e881d6cde"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_skateboard_bearing__16__1.npz",
+   "dst": "data/robot/mesh/RL_skateboard_bearing__16__1.npz",
+   "bytes": 102984,
+   "sha256": "64dab7c811ae8a2d5fa4b22d56524adb955d617d148128c9d06baf442cfebaf2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_skateboard_bearing__20__1.npz",
+   "dst": "data/robot/mesh/RL_skateboard_bearing__20__1.npz",
+   "bytes": 102684,
+   "sha256": "b7f20dfa55646005074a33549999fec7b799684e8bba923ad851488e4f60fa74"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/RL_skateboard_bearing_left_2.npz",
+   "dst": "data/robot/mesh/RL_skateboard_bearing_left_2.npz",
+   "bytes": 1669310,
+   "sha256": "ea6f65197d02c87f8507ef2f020aad901382170f82e844051a2ac2e7b0c7d9c9"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/torso_RMD_X10__1_Rotor_1.npz",
+   "dst": "data/robot/mesh/torso_RMD_X10__1_Rotor_1.npz",
+   "bytes": 536891,
+   "sha256": "f410923c88e7f0a6b3b4dac8fbbc968a2ce935f0955fb8f4df998d146a32ffec"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/torso_RMD_X10Rotot_1.npz",
+   "dst": "data/robot/mesh/torso_RMD_X10Rotot_1.npz",
+   "bytes": 537268,
+   "sha256": "d8ca4c5564b035d7234681dcc13b11e84fa997983fc65ccc46296b66516cb124"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh/world.npz",
+   "dst": "data/robot/mesh/world.npz",
+   "bytes": 16212262,
+   "sha256": "95f5dcdbbc75747ac5568af01df24893af0d13ac2ad17c0319dce8e8c10cdfd2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh_hi/LH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot/mesh_hi/LH_shoulder_ex_al_interface_1.npz",
+   "bytes": 16313929,
+   "sha256": "e3b7c2070b1dba97b9c1d408b72a9f1f14851e28edacd7106575ba51115b1f88"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh_hi/RH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot/mesh_hi/RH_shoulder_ex_al_interface_1.npz",
+   "bytes": 15987123,
+   "sha256": "a3718b482802fddd04c5c4ca189a1a0f7508ae9aa026fffeadbb8235bc3b51e0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh_servo/LH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot/mesh_servo/LH_shoulder_ex_al_interface_1.npz",
+   "bytes": 1794917,
+   "sha256": "8c5d0e88202e259e9eaf3f29e6d5e57cd5c86f02c239644c8d8455edb714be82"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/mesh_servo/RH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot/mesh_servo/RH_shoulder_ex_al_interface_1.npz",
+   "bytes": 1802464,
+   "sha256": "34ec28a1d24d1e361d9d184b2cc716df96067846ed3f36fd2de90e6108c02ded"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_ankleL.npz",
+   "dst": "data/robot/poses_ankleL.npz",
+   "bytes": 66624,
+   "sha256": "1b8cc32ba90187769bea79667b9da97dba9a865cce2699c5952aea8dd929df5f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_ankleR.npz",
+   "dst": "data/robot/poses_ankleR.npz",
+   "bytes": 67076,
+   "sha256": "ba91c50e6364e90ef7bbc5d5d716665044e0739631cd5d88807c6d6f90630417"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_elbowL.npz",
+   "dst": "data/robot/poses_elbowL.npz",
+   "bytes": 11154,
+   "sha256": "d32f031b581e6b87b327be331439711ddacedbdfdfb7a821ae1a628113c17c4b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_elbowR.npz",
+   "dst": "data/robot/poses_elbowR.npz",
+   "bytes": 10664,
+   "sha256": "9a02459d73dff3eab6c2aab682c429aea105309a9c9430d6cfba1dd01f35f7fe"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_hipL.npz",
+   "dst": "data/robot/poses_hipL.npz",
+   "bytes": 183517,
+   "sha256": "a4eadb5c196a60ddbcaa952225658dfe1cec38adb98c4901befa951cb75371b2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_hipR.npz",
+   "dst": "data/robot/poses_hipR.npz",
+   "bytes": 183660,
+   "sha256": "7b9c6c2dff072941db7770e54e1aaaaf58fcb9c4844d573965a0526825edaf23"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_kneeL.npz",
+   "dst": "data/robot/poses_kneeL.npz",
+   "bytes": 17588,
+   "sha256": "3406e76d8a3457e3e8c8ca4b447f1630298d6f2066bf87c689b924f1bcd73683"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_kneeR.npz",
+   "dst": "data/robot/poses_kneeR.npz",
+   "bytes": 17517,
+   "sha256": "bde05348abf34415b677b003b48d6b81679a53fc2405de59985a9b9773cd4ae9"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_shoulderL.npz",
+   "dst": "data/robot/poses_shoulderL.npz",
+   "bytes": 172670,
+   "sha256": "26437836141b657b3707da9b0efa067c6a79ca79d42d771e1c210682ae1dd830"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_shoulderR.npz",
+   "dst": "data/robot/poses_shoulderR.npz",
+   "bytes": 172462,
+   "sha256": "01871158f84def282b7b908f4999a75902faa04014657aecd97c95a21fd9e495"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_wristL.npz",
+   "dst": "data/robot/poses_wristL.npz",
+   "bytes": 8105,
+   "sha256": "b11bb8854ec884de1bd62b533cb2c2329fb9b9b057d057120c6343b09d003aef"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot/poses_wristR.npz",
+   "dst": "data/robot/poses_wristR.npz",
+   "bytes": 8036,
+   "sha256": "c9d31f8db6ba6645c7c5e294368c8db532e343e821d6efff64841c003a353b9c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/bodies.json",
+   "dst": "data/robot_final/bodies.json",
+   "bytes": 98642,
+   "sha256": "2904f5f68b5775f3629d70147373b9cd0c9356efd7a961e048ca05988555be2b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/joints.json",
+   "dst": "data/robot_final/joints.json",
+   "bytes": 60970,
+   "sha256": "8829ad2ceb45745269667fdf86ff42a7331b5528c385fd45ff351da68fdd2c9b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_10mm_ujoint_base_1.npz",
+   "dst": "data/robot_final/mesh/head_10mm_ujoint_base_1.npz",
+   "bytes": 110711,
+   "sha256": "101c935759ed012e8ba2cfdad3a9085b51f9c46ab216a6756cdf16a23724d10f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_10mm_ujoint_base__1__1.npz",
+   "dst": "data/robot_final/mesh/head_10mm_ujoint_base__1__1.npz",
+   "bytes": 111984,
+   "sha256": "b729a0f9d7377fa146e38dfe6da66cf224f71b231cc90068a915d3ca801c0595"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_10mm_ujoint_base__2__1.npz",
+   "dst": "data/robot_final/mesh/head_10mm_ujoint_base__2__1.npz",
+   "bytes": 111846,
+   "sha256": "1eeb179e8cdc9958fd475230f9334e020282737fd9a2bbde780c8d8a669f5f2b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_10mm_ujoint_base__4__1.npz",
+   "dst": "data/robot_final/mesh/head_10mm_ujoint_base__4__1.npz",
+   "bytes": 111148,
+   "sha256": "c76b1ba7cb50787350feed14a9e0f903b9a3b0047442863fce68955bdb009b73"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_10mm_ujoint_base__5__1.npz",
+   "dst": "data/robot_final/mesh/head_10mm_ujoint_base__5__1.npz",
+   "bytes": 111120,
+   "sha256": "a13c44b039ab6e734b45acd8ab748acc3e3aecab68675f865d2993ed52312369"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_5mm_ujoint_base_1.npz",
+   "dst": "data/robot_final/mesh/head_5mm_ujoint_base_1.npz",
+   "bytes": 70691,
+   "sha256": "9e3abf6b7e5400dc413c6c49adbfc0e455ec78c837a5a18c15eb42cb62bb41c1"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_5mm_ujoint_base__1__1.npz",
+   "dst": "data/robot_final/mesh/head_5mm_ujoint_base__1__1.npz",
+   "bytes": 70513,
+   "sha256": "5245ec655862a295e6e637199289250ec3daeea2c8811c161514ef30bd047810"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_5mm_ujoint_base__2__1.npz",
+   "dst": "data/robot_final/mesh/head_5mm_ujoint_base__2__1.npz",
+   "bytes": 70608,
+   "sha256": "cc874cd147f3c05d8706e1cf652deec515a8bda926e2a789a5f6c88d53240171"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_5mm_ujoint_base__3__1.npz",
+   "dst": "data/robot_final/mesh/head_5mm_ujoint_base__3__1.npz",
+   "bytes": 70641,
+   "sha256": "cbaf8c66ecf0059956edad58207e2359a38e7b4d96ce5e0b5603316b2d673d52"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_5mm_ujoint_base__4__1.npz",
+   "dst": "data/robot_final/mesh/head_5mm_ujoint_base__4__1.npz",
+   "bytes": 70475,
+   "sha256": "57e25a9c37f26f16cf0d09cfdbbedd21038f50b3e0dbd8cc46703070e8bbfa00"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_5mm_ujoint_base__5__1.npz",
+   "dst": "data/robot_final/mesh/head_5mm_ujoint_base__5__1.npz",
+   "bytes": 70815,
+   "sha256": "86760fe66f19ec0db44c4f1d55a157ec04915f13dc5a6fe6d32a2009d5443c09"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_8mm_ujoint_base__1__1.npz",
+   "dst": "data/robot_final/mesh/head_8mm_ujoint_base__1__1.npz",
+   "bytes": 66434,
+   "sha256": "0dae684cbcf891268b7daf6dd94252ea8d66948627f0503e8637e26ee188ead0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_8mm_ujoint_base__2__1.npz",
+   "dst": "data/robot_final/mesh/head_8mm_ujoint_base__2__1.npz",
+   "bytes": 67002,
+   "sha256": "5e981c8ba0b26d2f64812f63a768740950cd8b73760d66abdd0589b4b9f57fb7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_8mm_ujoint_base__3__1.npz",
+   "dst": "data/robot_final/mesh/head_8mm_ujoint_base__3__1.npz",
+   "bytes": 68125,
+   "sha256": "e455ef1992ea94dd7534343ace2dba2e6873b1d30bb8fd10b6ae0c8a94284616"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_8mm_ujoint_base__4__1.npz",
+   "dst": "data/robot_final/mesh/head_8mm_ujoint_base__4__1.npz",
+   "bytes": 66985,
+   "sha256": "5a11d4d0a12252bcaa8ba468431aa49d08a1ea6a8c5405aeab3c3ef4100aa184"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_8mm_ujoint_base__5__1.npz",
+   "dst": "data/robot_final/mesh/head_8mm_ujoint_base__5__1.npz",
+   "bytes": 66999,
+   "sha256": "160cfd348145870c0eca70bb9eaed57a2f68d9c60cab43468aee025971b7381c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_8mm_ujoint_base__6__1.npz",
+   "dst": "data/robot_final/mesh/head_8mm_ujoint_base__6__1.npz",
+   "bytes": 67126,
+   "sha256": "02193702969f9ebb21ceecf56968d74b08bd095e6dc8264f10ed84ff0bcb7467"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_screw_reciever_1.npz",
+   "dst": "data/robot_final/mesh/head_screw_reciever_1.npz",
+   "bytes": 193984,
+   "sha256": "d9f211d01e01e2054be8286508d4ecd145817f810030246e3ea05404913b922e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_screw_reciever__1__1.npz",
+   "dst": "data/robot_final/mesh/head_screw_reciever__1__1.npz",
+   "bytes": 192625,
+   "sha256": "58589d5ff139024e5740aa1d59a181be73e328dbd28a17652a52bae9d7e37fad"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_screw_reciever__2__1.npz",
+   "dst": "data/robot_final/mesh/head_screw_reciever__2__1.npz",
+   "bytes": 196658,
+   "sha256": "b8c29760841f5cef73b70efe3746266f545ee328d7d614b5aeb5b8c69675fcd2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_screw_reciever__3__1.npz",
+   "dst": "data/robot_final/mesh/head_screw_reciever__3__1.npz",
+   "bytes": 195535,
+   "sha256": "384edec4b91de46fcfa224613283c36bfff268ecc26ee3568d3f6604d379bc67"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_screw_reciever__4__1.npz",
+   "dst": "data/robot_final/mesh/head_screw_reciever__4__1.npz",
+   "bytes": 192325,
+   "sha256": "bf0e21e66abb77762ebd7026667f75a24e78f4d78fde2ce065a13993653d9ce5"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_screw_reciever__5__1.npz",
+   "dst": "data/robot_final/mesh/head_screw_reciever__5__1.npz",
+   "bytes": 191861,
+   "sha256": "65a763abcfc3ff21a1f7f0f68c123ff04999eb67b9498ed794551c5c5a5c8c13"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center_1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center_1.npz",
+   "bytes": 21222,
+   "sha256": "6aa20e9ad69b355c4d765550dfefc5bb502bb5a524c85b473b9ccfa114f86b79"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__10__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__10__1.npz",
+   "bytes": 20844,
+   "sha256": "9c5fb6563e2297803df6e9c52a246870a1369410d526d64884af61ca3af842b3"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__11__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__11__1.npz",
+   "bytes": 20577,
+   "sha256": "d2202e3190a07dd97333000ed3b5ac745d32b2b5d210061c23e7b145f3d859f7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__1__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__1__1.npz",
+   "bytes": 20225,
+   "sha256": "105923baeba39ee25568dad2efb07d5a99126464b91338360c63cea119a13b2e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__2__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__2__1.npz",
+   "bytes": 20210,
+   "sha256": "a5902eff76549eb094fd02c56ab351ca1ba18653f4ae894fc1015b2d074b45c6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__3__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__3__1.npz",
+   "bytes": 20234,
+   "sha256": "fd86e0f1268ea1980a87978dee0ee9e2515e1be3dcc0c75aa38f765f7383f57b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__4__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__4__1.npz",
+   "bytes": 20638,
+   "sha256": "ac6a202a6e8893daba9a930dde998ea954f751d30667e3643f35f985552fc61a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__5__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__5__1.npz",
+   "bytes": 20107,
+   "sha256": "6ae0bf5c1cbe52a3876a89365e034fb9b6786d8caaa47e069f49e85964379155"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__6__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__6__1.npz",
+   "bytes": 20625,
+   "sha256": "e27513076826e0ddb4edcf730b204eaa84164f8b3a8679e32ee5c8048636c38c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__7__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__7__1.npz",
+   "bytes": 20791,
+   "sha256": "53d6e305b70e36c535cbe595e2f1cb068d775aa36623d3c5c04a29bf69fc09be"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__8__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__8__1.npz",
+   "bytes": 18872928,
+   "sha256": "aff799dea088d15112b18e2a6eec10f6f6ece6ac6c48cb9ddd15a644c444e351"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/head_u_joint_center__9__1.npz",
+   "dst": "data/robot_final/mesh/head_u_joint_center__9__1.npz",
+   "bytes": 21220,
+   "sha256": "b35f8bf468dc58d700515ae8888522aa48052858cc78b1a833d74e46cbcc8a06"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_6mm_bearing__4__1.npz",
+   "dst": "data/robot_final/mesh/LH_6mm_bearing__4__1.npz",
+   "bytes": 786394,
+   "sha256": "063fabab740c61ac917fbed8fbb5cbf07896dc2cd15305b0edd207c5436eb481"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_6mm_bearing__9__1.npz",
+   "dst": "data/robot_final/mesh/LH_6mm_bearing__9__1.npz",
+   "bytes": 227614,
+   "sha256": "d0a14b7a1cca92300969b52f953ed955e47b6de044317341148e8bc5ff4d3984"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_bicep_1.npz",
+   "dst": "data/robot_final/mesh/LH_bicep_1.npz",
+   "bytes": 87238,
+   "sha256": "ee27002b304bb47c261d896471f9d61794aa05ece351666045b82b57b332b399"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_bicep_motor_mate_1.npz",
+   "dst": "data/robot_final/mesh/LH_bicep_motor_mate_1.npz",
+   "bytes": 53943,
+   "sha256": "b03eee6e1d1bc50ee197bb769ca8472ce9edeb58a9126df6a3644915281e0582"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_elbow_rear_hanger_1.npz",
+   "dst": "data/robot_final/mesh/LH_elbow_rear_hanger_1.npz",
+   "bytes": 98477,
+   "sha256": "990d5a242b8bea3e734ef58c79fde45d41b03d98507e85494a6c8136c0f7523d"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_elbow_rear_hanger__1__1.npz",
+   "dst": "data/robot_final/mesh/LH_elbow_rear_hanger__1__1.npz",
+   "bytes": 98887,
+   "sha256": "5c1983cb16b5f2a69884723affafeaaf38ab214f2b0c7230e24d62cbb0a32225"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "dst": "data/robot_final/mesh/LH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "bytes": 650150,
+   "sha256": "9e472a3435b8291f7dd695a5c1b98e9bc0a85d864792377282fd890c3cf25f4b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "dst": "data/robot_final/mesh/LH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "bytes": 1206279,
+   "sha256": "deaf3b434fb7a99813c2d13429d5867a7867a31189ff1692856dd0b50842ccbd"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final/mesh/LH_shoulder_ex_al_interface_1.npz",
+   "bytes": 2341052,
+   "sha256": "7f55d7a0c63c7657683d14c445110f9460b704f30e9017bda8f4917ef6300f71"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_210mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final/mesh/LL_210mm_tie_rod_v1_1.npz",
+   "bytes": 14171,
+   "sha256": "a3ffb377a5393488d969bafaa4cef6ece6507d73e17cda9f10b7475942a627a0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_290mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final/mesh/LL_290mm_tie_rod_v1_1.npz",
+   "bytes": 13952,
+   "sha256": "4a4befb93ae6e14678007e255c9e58fb0efe13f16e99d1c14753ea38d1d430a0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_basis_left_1.npz",
+   "dst": "data/robot_final/mesh/LL_basis_left_1.npz",
+   "bytes": 132835,
+   "sha256": "6a091bc742ff46c4908412fefb4cd40fb053ce146e1da9945743c487ec0d4c7e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_bearingstrap_1.npz",
+   "dst": "data/robot_final/mesh/LL_bearingstrap_1.npz",
+   "bytes": 711802,
+   "sha256": "b0f9d41dce88491e7226210a4a9196a96bbfb3324d04045d19f87b667a981473"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_bearingstrap_inner_thigh_1.npz",
+   "dst": "data/robot_final/mesh/LL_bearingstrap_inner_thigh_1.npz",
+   "bytes": 919587,
+   "sha256": "e2595494f9a0ef7e5be849271ee7e628b2149a2bee3485d306aae711c6329727"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_calf_motor_driver_ext_1.npz",
+   "dst": "data/robot_final/mesh/LL_calf_motor_driver_ext_1.npz",
+   "bytes": 125726,
+   "sha256": "15eb1def12f60f8f0cf2e353ca0f7123cfd831dbca55938b8335e0719e82db66"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_calf_motor_driver_ext_2.npz",
+   "dst": "data/robot_final/mesh/LL_calf_motor_driver_ext_2.npz",
+   "bytes": 126903,
+   "sha256": "feaf8778854e03209685ffbdeeb87ab731493b8ddfe158ebf235374d40d42e81"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "dst": "data/robot_final/mesh/LL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "bytes": 2125774,
+   "sha256": "eae0789a4057d43129a081b783e8ec74351114b4e9aaaf80a6019999eee4d211"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "dst": "data/robot_final/mesh/LL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "bytes": 1110493,
+   "sha256": "3a159540f716d9c432fd018431ae81466b82242c1cc975ba1b8d92c2d24e125c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "dst": "data/robot_final/mesh/LL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "bytes": 1362859,
+   "sha256": "53770ac1dd0e2078a2ffae87ede7b9a48d781bffc15bfc58531b0fbcfe5defed"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_skateboard_bearing__13__1.npz",
+   "dst": "data/robot_final/mesh/LL_skateboard_bearing__13__1.npz",
+   "bytes": 254894,
+   "sha256": "6f4175f90b1162c7f9eebac3b3d90cdb299f553f78dac1a3e8f76004fd227fe4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_skateboard_bearing__14__1.npz",
+   "dst": "data/robot_final/mesh/LL_skateboard_bearing__14__1.npz",
+   "bytes": 258039,
+   "sha256": "88f96b2bff9603639a18dd2e4975c9385025376cfca3f1ca022dcc84ed720ac8"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_skateboard_bearing__16__1.npz",
+   "dst": "data/robot_final/mesh/LL_skateboard_bearing__16__1.npz",
+   "bytes": 103066,
+   "sha256": "275d8e5959135a67da66bcbf058efdb41f24fd41ce63ffe2a4478a6bd818147a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_skateboard_bearing__20__1.npz",
+   "dst": "data/robot_final/mesh/LL_skateboard_bearing__20__1.npz",
+   "bytes": 103033,
+   "sha256": "2e35a74a299998e94c0f97d7a4bd1e7e5969f736567572c6173ccd73d065b054"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/LL_skateboard_bearing_left_2.npz",
+   "dst": "data/robot_final/mesh/LL_skateboard_bearing_left_2.npz",
+   "bytes": 1670171,
+   "sha256": "ba4d6532c7f3d54d2e24193aa887ddc5156d857f5a9e462f04c813a84ca8bff6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/PG_RMD_X10_S2_MIR4__1_Rotor_1.npz",
+   "dst": "data/robot_final/mesh/PG_RMD_X10_S2_MIR4__1_Rotor_1.npz",
+   "bytes": 1234252,
+   "sha256": "afec5a47a05cabbc7c31f085c0b1cd16b92237af11f77102703eee5986e6e246"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/PG_RMD_X10_S2_MIR4__2_Rotor_1.npz",
+   "dst": "data/robot_final/mesh/PG_RMD_X10_S2_MIR4__2_Rotor_1.npz",
+   "bytes": 1250593,
+   "sha256": "a34c55e05f5cc87aba292268ed2e71cf09c6f9d8ed00625e66e3e9fada106684"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/PG_RMD_X10_V3__1_Rotor_1.npz",
+   "dst": "data/robot_final/mesh/PG_RMD_X10_V3__1_Rotor_1.npz",
+   "bytes": 515762,
+   "sha256": "c69a475da6304c79c7b7656c6612fa6aef9a578e6ecec0a01ee245173dd81207"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/PG_RMD_X10_V3Rotor_1.npz",
+   "dst": "data/robot_final/mesh/PG_RMD_X10_V3Rotor_1.npz",
+   "bytes": 473366,
+   "sha256": "9648a0a6437099a7a57acfdb30c3867fa4d0991a19e2858402101aa0283e3319"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_6mm_bearing__4__1.npz",
+   "dst": "data/robot_final/mesh/RH_6mm_bearing__4__1.npz",
+   "bytes": 785911,
+   "sha256": "61d7ab5a70aa9d8b8ac22d59b43db8f5a94c9f4f001e7216d36d6406ac0a033a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_6mm_bearing__9__1.npz",
+   "dst": "data/robot_final/mesh/RH_6mm_bearing__9__1.npz",
+   "bytes": 268089,
+   "sha256": "1e21b7df977ca999d60ffd84c21d7b856f6f1f29aab5608c5671b136dbd3f5d5"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_bicep_1.npz",
+   "dst": "data/robot_final/mesh/RH_bicep_1.npz",
+   "bytes": 86970,
+   "sha256": "ad82a47c70a85d68ee29cb20c30ffeed2e9f55307cb3b95c961c15a840c1336c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_bicep_motor_mate_1.npz",
+   "dst": "data/robot_final/mesh/RH_bicep_motor_mate_1.npz",
+   "bytes": 54006,
+   "sha256": "f9c7e8265ab36b1442fd0c0d48b9fd4725d2e08f4f7fa703ddcbee0173c43bae"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_elbow_rear_hanger_1.npz",
+   "dst": "data/robot_final/mesh/RH_elbow_rear_hanger_1.npz",
+   "bytes": 112644,
+   "sha256": "876c892934d7f02896355a31893e143dc1bc8ef9afd1f5877b401d78b5320eac"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_elbow_rear_hanger__1__1.npz",
+   "dst": "data/robot_final/mesh/RH_elbow_rear_hanger__1__1.npz",
+   "bytes": 113049,
+   "sha256": "0cb804a5fed243597d16a7aa9983ccb70c7d632dcf5e4e0e1ce81127c9022d7e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "dst": "data/robot_final/mesh/RH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "bytes": 649855,
+   "sha256": "3ab4548eec5f022935ecda52e81fc67e3e4520e7ea4d85d6e1a91fc191d95397"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "dst": "data/robot_final/mesh/RH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "bytes": 1218310,
+   "sha256": "42ee37f4d7f20240c5b85ff95c90322edeedce9fdaaa032b9cdb478b275bb31a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final/mesh/RH_shoulder_ex_al_interface_1.npz",
+   "bytes": 2345932,
+   "sha256": "d044051b65953dcdce72840ad8378a7b7018ff74b5089994674617f98ca036ef"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_210mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final/mesh/RL_210mm_tie_rod_v1_1.npz",
+   "bytes": 14182,
+   "sha256": "1e1add611e0fc93be87229b88c0898cfe25ba19f9fe5ec631be9b58fbc8cccef"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_290mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final/mesh/RL_290mm_tie_rod_v1_1.npz",
+   "bytes": 13935,
+   "sha256": "dbc6c05ba462b70b97af58ddaea039158598c512c994df47c33c5425af532ceb"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_basis_left_1.npz",
+   "dst": "data/robot_final/mesh/RL_basis_left_1.npz",
+   "bytes": 133024,
+   "sha256": "451f90e8b211c82e05f85ce63da70c269bf652dfcc0ec3a2c32952866f1d7aa0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_bearingstrap_1.npz",
+   "dst": "data/robot_final/mesh/RL_bearingstrap_1.npz",
+   "bytes": 711479,
+   "sha256": "c45afa9c4775f420f25e747ea3490f3abc4b0476140dc9b93513989c5c613c8f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_bearingstrap_inner_thigh_1.npz",
+   "dst": "data/robot_final/mesh/RL_bearingstrap_inner_thigh_1.npz",
+   "bytes": 919515,
+   "sha256": "a6b3ae8030e6cd55a223c4f16e62633953f2d6899979811f71a081afc28050c7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_calf_motor_driver_ext_1.npz",
+   "dst": "data/robot_final/mesh/RL_calf_motor_driver_ext_1.npz",
+   "bytes": 125451,
+   "sha256": "ab13457705b9166f8e319bbd746a63f7a66350ad0c7b5ce4891ec84f02320cd4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_calf_motor_driver_ext_2.npz",
+   "dst": "data/robot_final/mesh/RL_calf_motor_driver_ext_2.npz",
+   "bytes": 126706,
+   "sha256": "735b613ff423b1991ea7ecd241194ec56895bb0b144b97dcde9430c447d24535"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "dst": "data/robot_final/mesh/RL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "bytes": 2126539,
+   "sha256": "7e1ae65665ba2217d4c3fd457021f13f7616c98b0e6d56a593c5734874ceeef7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "dst": "data/robot_final/mesh/RL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "bytes": 1112985,
+   "sha256": "8e0d5cea7024b9e83c578bcef229627b0f32f20db413978fb76c4a8a3f83cb0d"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "dst": "data/robot_final/mesh/RL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "bytes": 1364252,
+   "sha256": "a090119938d9a1505609f813000ae1d4beba62b06c281769e4887653e7c0b4db"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_skateboard_bearing__13__1.npz",
+   "dst": "data/robot_final/mesh/RL_skateboard_bearing__13__1.npz",
+   "bytes": 253481,
+   "sha256": "b5fc6700986132c1e380907e5fdacdf58aa380a8716b2ec6b2c610143dcb852a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_skateboard_bearing__14__1.npz",
+   "dst": "data/robot_final/mesh/RL_skateboard_bearing__14__1.npz",
+   "bytes": 259398,
+   "sha256": "9db2dbf897d59c27f561bc0b06340fe20d0d16b323cf4df917d32f8e881d6cde"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_skateboard_bearing__16__1.npz",
+   "dst": "data/robot_final/mesh/RL_skateboard_bearing__16__1.npz",
+   "bytes": 102984,
+   "sha256": "64dab7c811ae8a2d5fa4b22d56524adb955d617d148128c9d06baf442cfebaf2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_skateboard_bearing__20__1.npz",
+   "dst": "data/robot_final/mesh/RL_skateboard_bearing__20__1.npz",
+   "bytes": 102684,
+   "sha256": "b7f20dfa55646005074a33549999fec7b799684e8bba923ad851488e4f60fa74"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/RL_skateboard_bearing_left_2.npz",
+   "dst": "data/robot_final/mesh/RL_skateboard_bearing_left_2.npz",
+   "bytes": 1669310,
+   "sha256": "ea6f65197d02c87f8507ef2f020aad901382170f82e844051a2ac2e7b0c7d9c9"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/torso_RMD_X10__1_Rotor_1.npz",
+   "dst": "data/robot_final/mesh/torso_RMD_X10__1_Rotor_1.npz",
+   "bytes": 452949,
+   "sha256": "0bf397abaa9930a7a0c9b94b27a10ed46cbd1d1c4125ae37c9177044f58a6a47"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/torso_RMD_X10Rotot_1.npz",
+   "dst": "data/robot_final/mesh/torso_RMD_X10Rotot_1.npz",
+   "bytes": 453246,
+   "sha256": "c4b36989ae99b9347bd47cd3f96bd05924c4ebf5fbfe517139158a3cc1be812a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh/world.npz",
+   "dst": "data/robot_final/mesh/world.npz",
+   "bytes": 15568170,
+   "sha256": "e18a07804ae294b742a11d85633c80d45f196f7ddfa813b7204a3da4e1f9d2fe"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh_hi/LH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final/mesh_hi/LH_shoulder_ex_al_interface_1.npz",
+   "bytes": 16313929,
+   "sha256": "e3b7c2070b1dba97b9c1d408b72a9f1f14851e28edacd7106575ba51115b1f88"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/mesh_hi/RH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final/mesh_hi/RH_shoulder_ex_al_interface_1.npz",
+   "bytes": 15987123,
+   "sha256": "a3718b482802fddd04c5c4ca189a1a0f7508ae9aa026fffeadbb8235bc3b51e0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final/SWAP.txt",
+   "dst": "data/robot_final/SWAP.txt",
+   "bytes": 1916,
+   "sha256": "6a7d165511c5f08ebcc743b87b99328675f13f63fe93ff5eb6a709b3a0f48113"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/bodies.json",
+   "dst": "data/robot_final2/bodies.json",
+   "bytes": 99371,
+   "sha256": "80d4b5925d7189c40fb0444a9913079aef8f91d2e74b3b788b169d217b20d5c6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/joints.json",
+   "dst": "data/robot_final2/joints.json",
+   "bytes": 60970,
+   "sha256": "8829ad2ceb45745269667fdf86ff42a7331b5528c385fd45ff351da68fdd2c9b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_10mm_ujoint_base_1.npz",
+   "dst": "data/robot_final2/mesh/head_10mm_ujoint_base_1.npz",
+   "bytes": 110711,
+   "sha256": "101c935759ed012e8ba2cfdad3a9085b51f9c46ab216a6756cdf16a23724d10f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_10mm_ujoint_base__1__1.npz",
+   "dst": "data/robot_final2/mesh/head_10mm_ujoint_base__1__1.npz",
+   "bytes": 111984,
+   "sha256": "b729a0f9d7377fa146e38dfe6da66cf224f71b231cc90068a915d3ca801c0595"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_10mm_ujoint_base__2__1.npz",
+   "dst": "data/robot_final2/mesh/head_10mm_ujoint_base__2__1.npz",
+   "bytes": 111846,
+   "sha256": "1eeb179e8cdc9958fd475230f9334e020282737fd9a2bbde780c8d8a669f5f2b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_10mm_ujoint_base__4__1.npz",
+   "dst": "data/robot_final2/mesh/head_10mm_ujoint_base__4__1.npz",
+   "bytes": 111148,
+   "sha256": "c76b1ba7cb50787350feed14a9e0f903b9a3b0047442863fce68955bdb009b73"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_10mm_ujoint_base__5__1.npz",
+   "dst": "data/robot_final2/mesh/head_10mm_ujoint_base__5__1.npz",
+   "bytes": 111120,
+   "sha256": "a13c44b039ab6e734b45acd8ab748acc3e3aecab68675f865d2993ed52312369"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_5mm_ujoint_base_1.npz",
+   "dst": "data/robot_final2/mesh/head_5mm_ujoint_base_1.npz",
+   "bytes": 70691,
+   "sha256": "9e3abf6b7e5400dc413c6c49adbfc0e455ec78c837a5a18c15eb42cb62bb41c1"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_5mm_ujoint_base__1__1.npz",
+   "dst": "data/robot_final2/mesh/head_5mm_ujoint_base__1__1.npz",
+   "bytes": 70513,
+   "sha256": "5245ec655862a295e6e637199289250ec3daeea2c8811c161514ef30bd047810"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_5mm_ujoint_base__2__1.npz",
+   "dst": "data/robot_final2/mesh/head_5mm_ujoint_base__2__1.npz",
+   "bytes": 70608,
+   "sha256": "cc874cd147f3c05d8706e1cf652deec515a8bda926e2a789a5f6c88d53240171"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_5mm_ujoint_base__3__1.npz",
+   "dst": "data/robot_final2/mesh/head_5mm_ujoint_base__3__1.npz",
+   "bytes": 70641,
+   "sha256": "cbaf8c66ecf0059956edad58207e2359a38e7b4d96ce5e0b5603316b2d673d52"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_5mm_ujoint_base__4__1.npz",
+   "dst": "data/robot_final2/mesh/head_5mm_ujoint_base__4__1.npz",
+   "bytes": 70475,
+   "sha256": "57e25a9c37f26f16cf0d09cfdbbedd21038f50b3e0dbd8cc46703070e8bbfa00"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_5mm_ujoint_base__5__1.npz",
+   "dst": "data/robot_final2/mesh/head_5mm_ujoint_base__5__1.npz",
+   "bytes": 70815,
+   "sha256": "86760fe66f19ec0db44c4f1d55a157ec04915f13dc5a6fe6d32a2009d5443c09"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_8mm_ujoint_base__1__1.npz",
+   "dst": "data/robot_final2/mesh/head_8mm_ujoint_base__1__1.npz",
+   "bytes": 66434,
+   "sha256": "0dae684cbcf891268b7daf6dd94252ea8d66948627f0503e8637e26ee188ead0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_8mm_ujoint_base__2__1.npz",
+   "dst": "data/robot_final2/mesh/head_8mm_ujoint_base__2__1.npz",
+   "bytes": 67002,
+   "sha256": "5e981c8ba0b26d2f64812f63a768740950cd8b73760d66abdd0589b4b9f57fb7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_8mm_ujoint_base__3__1.npz",
+   "dst": "data/robot_final2/mesh/head_8mm_ujoint_base__3__1.npz",
+   "bytes": 68125,
+   "sha256": "e455ef1992ea94dd7534343ace2dba2e6873b1d30bb8fd10b6ae0c8a94284616"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_8mm_ujoint_base__4__1.npz",
+   "dst": "data/robot_final2/mesh/head_8mm_ujoint_base__4__1.npz",
+   "bytes": 66985,
+   "sha256": "5a11d4d0a12252bcaa8ba468431aa49d08a1ea6a8c5405aeab3c3ef4100aa184"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_8mm_ujoint_base__5__1.npz",
+   "dst": "data/robot_final2/mesh/head_8mm_ujoint_base__5__1.npz",
+   "bytes": 66999,
+   "sha256": "160cfd348145870c0eca70bb9eaed57a2f68d9c60cab43468aee025971b7381c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_8mm_ujoint_base__6__1.npz",
+   "dst": "data/robot_final2/mesh/head_8mm_ujoint_base__6__1.npz",
+   "bytes": 67126,
+   "sha256": "02193702969f9ebb21ceecf56968d74b08bd095e6dc8264f10ed84ff0bcb7467"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_screw_reciever_1.npz",
+   "dst": "data/robot_final2/mesh/head_screw_reciever_1.npz",
+   "bytes": 193984,
+   "sha256": "d9f211d01e01e2054be8286508d4ecd145817f810030246e3ea05404913b922e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_screw_reciever__1__1.npz",
+   "dst": "data/robot_final2/mesh/head_screw_reciever__1__1.npz",
+   "bytes": 192625,
+   "sha256": "58589d5ff139024e5740aa1d59a181be73e328dbd28a17652a52bae9d7e37fad"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_screw_reciever__2__1.npz",
+   "dst": "data/robot_final2/mesh/head_screw_reciever__2__1.npz",
+   "bytes": 196658,
+   "sha256": "b8c29760841f5cef73b70efe3746266f545ee328d7d614b5aeb5b8c69675fcd2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_screw_reciever__3__1.npz",
+   "dst": "data/robot_final2/mesh/head_screw_reciever__3__1.npz",
+   "bytes": 195535,
+   "sha256": "384edec4b91de46fcfa224613283c36bfff268ecc26ee3568d3f6604d379bc67"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_screw_reciever__4__1.npz",
+   "dst": "data/robot_final2/mesh/head_screw_reciever__4__1.npz",
+   "bytes": 192325,
+   "sha256": "bf0e21e66abb77762ebd7026667f75a24e78f4d78fde2ce065a13993653d9ce5"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_screw_reciever__5__1.npz",
+   "dst": "data/robot_final2/mesh/head_screw_reciever__5__1.npz",
+   "bytes": 191861,
+   "sha256": "65a763abcfc3ff21a1f7f0f68c123ff04999eb67b9498ed794551c5c5a5c8c13"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center_1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center_1.npz",
+   "bytes": 21222,
+   "sha256": "6aa20e9ad69b355c4d765550dfefc5bb502bb5a524c85b473b9ccfa114f86b79"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__10__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__10__1.npz",
+   "bytes": 20844,
+   "sha256": "9c5fb6563e2297803df6e9c52a246870a1369410d526d64884af61ca3af842b3"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__11__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__11__1.npz",
+   "bytes": 20577,
+   "sha256": "d2202e3190a07dd97333000ed3b5ac745d32b2b5d210061c23e7b145f3d859f7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__1__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__1__1.npz",
+   "bytes": 20225,
+   "sha256": "105923baeba39ee25568dad2efb07d5a99126464b91338360c63cea119a13b2e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__2__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__2__1.npz",
+   "bytes": 20210,
+   "sha256": "a5902eff76549eb094fd02c56ab351ca1ba18653f4ae894fc1015b2d074b45c6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__3__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__3__1.npz",
+   "bytes": 20234,
+   "sha256": "fd86e0f1268ea1980a87978dee0ee9e2515e1be3dcc0c75aa38f765f7383f57b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__4__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__4__1.npz",
+   "bytes": 20638,
+   "sha256": "ac6a202a6e8893daba9a930dde998ea954f751d30667e3643f35f985552fc61a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__5__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__5__1.npz",
+   "bytes": 20107,
+   "sha256": "6ae0bf5c1cbe52a3876a89365e034fb9b6786d8caaa47e069f49e85964379155"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__6__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__6__1.npz",
+   "bytes": 20625,
+   "sha256": "e27513076826e0ddb4edcf730b204eaa84164f8b3a8679e32ee5c8048636c38c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__7__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__7__1.npz",
+   "bytes": 20791,
+   "sha256": "53d6e305b70e36c535cbe595e2f1cb068d775aa36623d3c5c04a29bf69fc09be"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__8__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__8__1.npz",
+   "bytes": 18872928,
+   "sha256": "aff799dea088d15112b18e2a6eec10f6f6ece6ac6c48cb9ddd15a644c444e351"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/head_u_joint_center__9__1.npz",
+   "dst": "data/robot_final2/mesh/head_u_joint_center__9__1.npz",
+   "bytes": 21220,
+   "sha256": "b35f8bf468dc58d700515ae8888522aa48052858cc78b1a833d74e46cbcc8a06"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_6mm_bearing__4__1.npz",
+   "dst": "data/robot_final2/mesh/LH_6mm_bearing__4__1.npz",
+   "bytes": 786394,
+   "sha256": "063fabab740c61ac917fbed8fbb5cbf07896dc2cd15305b0edd207c5436eb481"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_6mm_bearing__9__1.npz",
+   "dst": "data/robot_final2/mesh/LH_6mm_bearing__9__1.npz",
+   "bytes": 227614,
+   "sha256": "d0a14b7a1cca92300969b52f953ed955e47b6de044317341148e8bc5ff4d3984"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_bicep_1.npz",
+   "dst": "data/robot_final2/mesh/LH_bicep_1.npz",
+   "bytes": 87238,
+   "sha256": "ee27002b304bb47c261d896471f9d61794aa05ece351666045b82b57b332b399"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_bicep_motor_mate_1.npz",
+   "dst": "data/robot_final2/mesh/LH_bicep_motor_mate_1.npz",
+   "bytes": 448026,
+   "sha256": "378062075d005a39abfbbbe664a6332f1719eb4f40b1eb5668fbf3fc28128d73"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_elbow_rear_hanger_1.npz",
+   "dst": "data/robot_final2/mesh/LH_elbow_rear_hanger_1.npz",
+   "bytes": 98477,
+   "sha256": "990d5a242b8bea3e734ef58c79fde45d41b03d98507e85494a6c8136c0f7523d"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_elbow_rear_hanger__1__1.npz",
+   "dst": "data/robot_final2/mesh/LH_elbow_rear_hanger__1__1.npz",
+   "bytes": 98887,
+   "sha256": "5c1983cb16b5f2a69884723affafeaaf38ab214f2b0c7230e24d62cbb0a32225"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "dst": "data/robot_final2/mesh/LH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "bytes": 1280246,
+   "sha256": "09ab51ac6876652dbd59519f4642d50cae39a865ce815e5081c35a2cd8132e24"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "dst": "data/robot_final2/mesh/LH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "bytes": 2058349,
+   "sha256": "201360257368bbbb367132a4a40f10245d33033bae637a81611d8742c47cade4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final2/mesh/LH_shoulder_ex_al_interface_1.npz",
+   "bytes": 2341052,
+   "sha256": "7f55d7a0c63c7657683d14c445110f9460b704f30e9017bda8f4917ef6300f71"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_210mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final2/mesh/LL_210mm_tie_rod_v1_1.npz",
+   "bytes": 14526,
+   "sha256": "1a64438cbdec5608856f08323cfb52fbf0178d1730315c915de4652e20f366c6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_290mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final2/mesh/LL_290mm_tie_rod_v1_1.npz",
+   "bytes": 13952,
+   "sha256": "4a4befb93ae6e14678007e255c9e58fb0efe13f16e99d1c14753ea38d1d430a0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_basis_left_1.npz",
+   "dst": "data/robot_final2/mesh/LL_basis_left_1.npz",
+   "bytes": 132835,
+   "sha256": "6a091bc742ff46c4908412fefb4cd40fb053ce146e1da9945743c487ec0d4c7e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_bearingstrap_1.npz",
+   "dst": "data/robot_final2/mesh/LL_bearingstrap_1.npz",
+   "bytes": 711802,
+   "sha256": "b0f9d41dce88491e7226210a4a9196a96bbfb3324d04045d19f87b667a981473"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_bearingstrap_inner_thigh_1.npz",
+   "dst": "data/robot_final2/mesh/LL_bearingstrap_inner_thigh_1.npz",
+   "bytes": 919587,
+   "sha256": "e2595494f9a0ef7e5be849271ee7e628b2149a2bee3485d306aae711c6329727"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_calf_motor_driver_ext_1.npz",
+   "dst": "data/robot_final2/mesh/LL_calf_motor_driver_ext_1.npz",
+   "bytes": 517813,
+   "sha256": "a8d5c6d9ee18ecbf71d26e917101b28dfa2c6dea7339ce6e231f279fbdc70b3f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_calf_motor_driver_ext_2.npz",
+   "dst": "data/robot_final2/mesh/LL_calf_motor_driver_ext_2.npz",
+   "bytes": 515722,
+   "sha256": "0e563d619b55054ced8649b613765cee802a8f99c68e93d60f408d8987c8558b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "dst": "data/robot_final2/mesh/LL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "bytes": 2984014,
+   "sha256": "98c228d98d10be506e7a5e14afc4d892cc7b22eb33e4659c993a256820c04d86"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "dst": "data/robot_final2/mesh/LL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "bytes": 2273622,
+   "sha256": "7701e15cb73f78184f3352cb74baa0ee58e27d50b647bfb952dceb5d9560aca0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "dst": "data/robot_final2/mesh/LL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "bytes": 1781434,
+   "sha256": "eaacd6c9729f4ed89d6286882185663fc9edefacc6309cf0490c60943bb176a1"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_skateboard_bearing__13__1.npz",
+   "dst": "data/robot_final2/mesh/LL_skateboard_bearing__13__1.npz",
+   "bytes": 254894,
+   "sha256": "6f4175f90b1162c7f9eebac3b3d90cdb299f553f78dac1a3e8f76004fd227fe4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_skateboard_bearing__14__1.npz",
+   "dst": "data/robot_final2/mesh/LL_skateboard_bearing__14__1.npz",
+   "bytes": 258039,
+   "sha256": "88f96b2bff9603639a18dd2e4975c9385025376cfca3f1ca022dcc84ed720ac8"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_skateboard_bearing__16__1.npz",
+   "dst": "data/robot_final2/mesh/LL_skateboard_bearing__16__1.npz",
+   "bytes": 103066,
+   "sha256": "275d8e5959135a67da66bcbf058efdb41f24fd41ce63ffe2a4478a6bd818147a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_skateboard_bearing__20__1.npz",
+   "dst": "data/robot_final2/mesh/LL_skateboard_bearing__20__1.npz",
+   "bytes": 103033,
+   "sha256": "2e35a74a299998e94c0f97d7a4bd1e7e5969f736567572c6173ccd73d065b054"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/LL_skateboard_bearing_left_2.npz",
+   "dst": "data/robot_final2/mesh/LL_skateboard_bearing_left_2.npz",
+   "bytes": 1670171,
+   "sha256": "ba4d6532c7f3d54d2e24193aa887ddc5156d857f5a9e462f04c813a84ca8bff6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/PG_RMD_X10_S2_MIR4__1_Rotor_1.npz",
+   "dst": "data/robot_final2/mesh/PG_RMD_X10_S2_MIR4__1_Rotor_1.npz",
+   "bytes": 2118378,
+   "sha256": "1cfef32ded0fddcc01ae6a5c46c236d542b883837a9e9bbde4834993c10ac6cd"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/PG_RMD_X10_S2_MIR4__2_Rotor_1.npz",
+   "dst": "data/robot_final2/mesh/PG_RMD_X10_S2_MIR4__2_Rotor_1.npz",
+   "bytes": 2115761,
+   "sha256": "03c26d40b66f4d28254a703d5b498614dd248a3f2b98df69fd6fc76644cbc507"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/PG_RMD_X10_V3__1_Rotor_1.npz",
+   "dst": "data/robot_final2/mesh/PG_RMD_X10_V3__1_Rotor_1.npz",
+   "bytes": 1331275,
+   "sha256": "426f5d61c52803bf886da012197a0a79069d7690c52f11488b0d9d7eead1e8cc"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/PG_RMD_X10_V3Rotor_1.npz",
+   "dst": "data/robot_final2/mesh/PG_RMD_X10_V3Rotor_1.npz",
+   "bytes": 1177635,
+   "sha256": "dcfc91e562d3c330b9cbf8073699bf3dc12ae3f1b97a6178ae5d335eef7392c4"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_6mm_bearing__4__1.npz",
+   "dst": "data/robot_final2/mesh/RH_6mm_bearing__4__1.npz",
+   "bytes": 785911,
+   "sha256": "61d7ab5a70aa9d8b8ac22d59b43db8f5a94c9f4f001e7216d36d6406ac0a033a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_6mm_bearing__9__1.npz",
+   "dst": "data/robot_final2/mesh/RH_6mm_bearing__9__1.npz",
+   "bytes": 268089,
+   "sha256": "1e21b7df977ca999d60ffd84c21d7b856f6f1f29aab5608c5671b136dbd3f5d5"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_bicep_1.npz",
+   "dst": "data/robot_final2/mesh/RH_bicep_1.npz",
+   "bytes": 86970,
+   "sha256": "ad82a47c70a85d68ee29cb20c30ffeed2e9f55307cb3b95c961c15a840c1336c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_bicep_motor_mate_1.npz",
+   "dst": "data/robot_final2/mesh/RH_bicep_motor_mate_1.npz",
+   "bytes": 447091,
+   "sha256": "66c237fb83d54969d3fe6d2513ca52d047d4c7c96a59c211b5cd3b540da3fd5d"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_elbow_rear_hanger_1.npz",
+   "dst": "data/robot_final2/mesh/RH_elbow_rear_hanger_1.npz",
+   "bytes": 112644,
+   "sha256": "876c892934d7f02896355a31893e143dc1bc8ef9afd1f5877b401d78b5320eac"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_elbow_rear_hanger__1__1.npz",
+   "dst": "data/robot_final2/mesh/RH_elbow_rear_hanger__1__1.npz",
+   "bytes": 113049,
+   "sha256": "0cb804a5fed243597d16a7aa9983ccb70c7d632dcf5e4e0e1ce81127c9022d7e"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "dst": "data/robot_final2/mesh/RH_RMD_X8_Pro_MIR8_MIR1__1__1.npz",
+   "bytes": 1278411,
+   "sha256": "d707de5538ee760a9ebe0d2e58a60502078773f0876a337a8917fe3678a369b6"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "dst": "data/robot_final2/mesh/RH_RMD_X8_Pro_MIR8_MIR1__3__1.npz",
+   "bytes": 2043486,
+   "sha256": "576abbbbb459c5983fceb52d99f7fca96427c8c2e46a42d2861ef72aeb14ae8c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final2/mesh/RH_shoulder_ex_al_interface_1.npz",
+   "bytes": 2345932,
+   "sha256": "d044051b65953dcdce72840ad8378a7b7018ff74b5089994674617f98ca036ef"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_210mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final2/mesh/RL_210mm_tie_rod_v1_1.npz",
+   "bytes": 14530,
+   "sha256": "c9ea90fbb670db54b7a42b5d8e8b93d1b59289b99f61eb22f8dcbbf7cb709468"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_290mm_tie_rod_v1_1.npz",
+   "dst": "data/robot_final2/mesh/RL_290mm_tie_rod_v1_1.npz",
+   "bytes": 13935,
+   "sha256": "dbc6c05ba462b70b97af58ddaea039158598c512c994df47c33c5425af532ceb"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_basis_left_1.npz",
+   "dst": "data/robot_final2/mesh/RL_basis_left_1.npz",
+   "bytes": 133024,
+   "sha256": "451f90e8b211c82e05f85ce63da70c269bf652dfcc0ec3a2c32952866f1d7aa0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_bearingstrap_1.npz",
+   "dst": "data/robot_final2/mesh/RL_bearingstrap_1.npz",
+   "bytes": 711479,
+   "sha256": "c45afa9c4775f420f25e747ea3490f3abc4b0476140dc9b93513989c5c613c8f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_bearingstrap_inner_thigh_1.npz",
+   "dst": "data/robot_final2/mesh/RL_bearingstrap_inner_thigh_1.npz",
+   "bytes": 919515,
+   "sha256": "a6b3ae8030e6cd55a223c4f16e62633953f2d6899979811f71a081afc28050c7"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_calf_motor_driver_ext_1.npz",
+   "dst": "data/robot_final2/mesh/RL_calf_motor_driver_ext_1.npz",
+   "bytes": 514947,
+   "sha256": "bdb0905817f10f6d8cddc4c2c52883927eb8e5da3f97f7220db952a2b05c4fe5"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_calf_motor_driver_ext_2.npz",
+   "dst": "data/robot_final2/mesh/RL_calf_motor_driver_ext_2.npz",
+   "bytes": 514907,
+   "sha256": "3341945172eb3e05fbd84e5eae812a92286741e4ceb886ad227c7d8143bf114d"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "dst": "data/robot_final2/mesh/RL_double_bracket_10deg_MIR_MIR_MIR_1.npz",
+   "bytes": 3005161,
+   "sha256": "878efb35f5e5b53580d660df48644223ff7986ceea61dd3be5cc0bb4ada5eebf"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "dst": "data/robot_final2/mesh/RL_RMD_X10_S2_MIR4__3_Stator_1.npz",
+   "bytes": 2280995,
+   "sha256": "7432c86a669fad632ec367f054526d0c4db862c05a944a2d4cfac466d4c29e3b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "dst": "data/robot_final2/mesh/RL_RMD_X10_S2_MIR4Rotor_1.npz",
+   "bytes": 1777329,
+   "sha256": "7892aa04b4d66d513436e89e1bb2a02bbf519f1866c15032f49a89d5ff48791a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_skateboard_bearing__13__1.npz",
+   "dst": "data/robot_final2/mesh/RL_skateboard_bearing__13__1.npz",
+   "bytes": 253481,
+   "sha256": "b5fc6700986132c1e380907e5fdacdf58aa380a8716b2ec6b2c610143dcb852a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_skateboard_bearing__14__1.npz",
+   "dst": "data/robot_final2/mesh/RL_skateboard_bearing__14__1.npz",
+   "bytes": 259398,
+   "sha256": "9db2dbf897d59c27f561bc0b06340fe20d0d16b323cf4df917d32f8e881d6cde"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_skateboard_bearing__16__1.npz",
+   "dst": "data/robot_final2/mesh/RL_skateboard_bearing__16__1.npz",
+   "bytes": 102984,
+   "sha256": "64dab7c811ae8a2d5fa4b22d56524adb955d617d148128c9d06baf442cfebaf2"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_skateboard_bearing__20__1.npz",
+   "dst": "data/robot_final2/mesh/RL_skateboard_bearing__20__1.npz",
+   "bytes": 102684,
+   "sha256": "b7f20dfa55646005074a33549999fec7b799684e8bba923ad851488e4f60fa74"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/RL_skateboard_bearing_left_2.npz",
+   "dst": "data/robot_final2/mesh/RL_skateboard_bearing_left_2.npz",
+   "bytes": 1669310,
+   "sha256": "ea6f65197d02c87f8507ef2f020aad901382170f82e844051a2ac2e7b0c7d9c9"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/torso_RMD_X10__1_Rotor_1.npz",
+   "dst": "data/robot_final2/mesh/torso_RMD_X10__1_Rotor_1.npz",
+   "bytes": 1200612,
+   "sha256": "ad8e523d423fc3f6df6d7f8427ff511a2222ee153609e6d6ce6219d64ad47e00"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/torso_RMD_X10Rotot_1.npz",
+   "dst": "data/robot_final2/mesh/torso_RMD_X10Rotot_1.npz",
+   "bytes": 1127049,
+   "sha256": "b5504ffb78c15084c31b0cabc15e0aa792211e613a80548b78f70d37282c80ce"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh/world.npz",
+   "dst": "data/robot_final2/mesh/world.npz",
+   "bytes": 17219457,
+   "sha256": "e207136b7f2135ace54ca08fcb55565e79c0e869e6e5ec676e26661104ca823c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh_hi/LH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final2/mesh_hi/LH_shoulder_ex_al_interface_1.npz",
+   "bytes": 16313929,
+   "sha256": "e3b7c2070b1dba97b9c1d408b72a9f1f14851e28edacd7106575ba51115b1f88"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/mesh_hi/RH_shoulder_ex_al_interface_1.npz",
+   "dst": "data/robot_final2/mesh_hi/RH_shoulder_ex_al_interface_1.npz",
+   "bytes": 15987123,
+   "sha256": "a3718b482802fddd04c5c4ca189a1a0f7508ae9aa026fffeadbb8235bc3b51e0"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_ankleL.npz",
+   "dst": "data/robot_final2/poses_ankleL.npz",
+   "bytes": 66722,
+   "sha256": "7ca1c659532bd0241b71a7d53b42b6b689f0c3fb2329a0c15454b10a725f7061"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_ankleR.npz",
+   "dst": "data/robot_final2/poses_ankleR.npz",
+   "bytes": 67513,
+   "sha256": "5a46895161fa53651a28d896167a79ce1b7762fa1fbaba5bf33eb15ee516d513"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_elbowL.npz",
+   "dst": "data/robot_final2/poses_elbowL.npz",
+   "bytes": 11212,
+   "sha256": "d2ee4fe4c182bff655c919a81c168f8e30a15962bb5d20034c738ffeefecdf2c"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_elbowR.npz",
+   "dst": "data/robot_final2/poses_elbowR.npz",
+   "bytes": 10681,
+   "sha256": "d12ac25a52bbf6436a171cc38bab3bf8d0e87b0a60b73bb8a92b7c06ca68b1f1"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_hipL.npz",
+   "dst": "data/robot_final2/poses_hipL.npz",
+   "bytes": 183401,
+   "sha256": "c7cfff76e890e12c8acb2646cb08f97bc69ab10e8055297d9a75ac6b16962b3f"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_hipR.npz",
+   "dst": "data/robot_final2/poses_hipR.npz",
+   "bytes": 183575,
+   "sha256": "9f6ec1970e68667ea2494e2926e65073740f654e73acdaaa31bd60e9f999e22a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_kneeL.npz",
+   "dst": "data/robot_final2/poses_kneeL.npz",
+   "bytes": 17599,
+   "sha256": "6401de8d159eada050c71178dc873acec1e9c19b0a8662d0b9c26d4501519ccb"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_kneeR.npz",
+   "dst": "data/robot_final2/poses_kneeR.npz",
+   "bytes": 17611,
+   "sha256": "f6e2047936cfa3dd1b5d88bd62576ac0233002f765dd533776683723665e8ed8"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_shoulderL.npz",
+   "dst": "data/robot_final2/poses_shoulderL.npz",
+   "bytes": 172656,
+   "sha256": "fdd043493643cf16d3ea4386c0fef06e2e48b2d91433f02c5b4d1a4bd392979b"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_shoulderR.npz",
+   "dst": "data/robot_final2/poses_shoulderR.npz",
+   "bytes": 172460,
+   "sha256": "0aca0677b809e80ae77ea8a643a4c65b86c136abbde905077b1413a39371b92a"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_wristL.npz",
+   "dst": "data/robot_final2/poses_wristL.npz",
+   "bytes": 8128,
+   "sha256": "5f6ef844593b1300f963204a24c1f4cd4708671e51a5c504571bedc080053a71"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/robot_final2/poses_wristR.npz",
+   "dst": "data/robot_final2/poses_wristR.npz",
+   "bytes": 8064,
+   "sha256": "818d45efe9a72915b3005424709f77776035724e06fc37a4444d9067aeac23ac"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/hand/hand_A.npz",
+   "dst": "data/hand/hand_A.npz",
+   "bytes": 15173053,
+   "sha256": "17cf1bb55db9e725614e438a0fbcacdba82bda80689065eddaa2618b007292a8"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/hand/hand_B.npz",
+   "dst": "data/hand/hand_B.npz",
+   "bytes": 14920114,
+   "sha256": "834288353ce685cfb73898811d90271c257078f8d769e995b2046bd3717e7f41"
+  },
+  {
+   "group": "robot",
+   "url": "https://huggingface.co/datasets/Hyperspawn/dropbear-cad-data/resolve/main/data/hand/hand_export.json",
+   "dst": "data/hand/hand_export.json",
+   "bytes": 66349,
+   "sha256": "026df6addd97c4de30add25b9bfaf7479c540b8f82c03405c70e76d24c821279"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/AB.stl",
+   "dst": "print/mk16/panels/AB.stl",
+   "bytes": 17500084,
+   "sha256": "bfc77e719aac1d32b1c1a5b5c1c9da7747fb529585b532068528108a6133b190"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/BK-L.stl",
+   "dst": "print/mk16/panels/BK-L.stl",
+   "bytes": 17500084,
+   "sha256": "3fd2c8f0d6e92dd78e4e132a21a7a0dc66fef02c712e2a102102c94bd34d0124"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/BK-R.stl",
+   "dst": "print/mk16/panels/BK-R.stl",
+   "bytes": 17500084,
+   "sha256": "c30b228cfd08876390848d1d3e37d41edb74e7b13f010b65fb90b8175a66ab70"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/BU-L.stl",
+   "dst": "print/mk16/panels/BU-L.stl",
+   "bytes": 17500084,
+   "sha256": "d2b6f012ce34d664fbb92dfbc4a8f265542656c03c1820d741d3ddd5c3e134ef"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/BU-R.stl",
+   "dst": "print/mk16/panels/BU-R.stl",
+   "bytes": 17500084,
+   "sha256": "dd7b779dae9f1b6d934718083fa2f79481f83142f76d630afe5444d317e0e27c"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/CH-L.stl",
+   "dst": "print/mk16/panels/CH-L.stl",
+   "bytes": 17500084,
+   "sha256": "6781a13e2b44ae49b3c156cd8d5909cc67a42ce01dd05e13024d56544e7a7761"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/CH-R.stl",
+   "dst": "print/mk16/panels/CH-R.stl",
+   "bytes": 17500084,
+   "sha256": "881aa8275557aee9a1385e4dc1aaf50fef857b41cdb837ce50aca603eb38f060"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FA-L.stl",
+   "dst": "print/mk16/panels/FA-L.stl",
+   "bytes": 17500084,
+   "sha256": "ba311fa9263449a7a641a9d356f4bc43947c2d5adef38609a41daf9eb8a5d0cf"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FA-R.stl",
+   "dst": "print/mk16/panels/FA-R.stl",
+   "bytes": 17500084,
+   "sha256": "b07a14c9268fa69ffede3c62f3ef494653dbc27d16ee496e3d4db41b43eda748"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FI-L.stl",
+   "dst": "print/mk16/panels/FI-L.stl",
+   "bytes": 6161084,
+   "sha256": "8e4a0af53414920eb19d94e4da3a59877c9ff8bf1efb6c438ccf0618537f0031"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FI-R.stl",
+   "dst": "print/mk16/panels/FI-R.stl",
+   "bytes": 6161084,
+   "sha256": "e351862d4433a0407ed06b7654f50be5e55607acde9e6e5f9cc1a58b645c38aa"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FL-L.stl",
+   "dst": "print/mk16/panels/FL-L.stl",
+   "bytes": 17500084,
+   "sha256": "c4da72e9fe1a0b4e7edf45500dec12b9339df82d70117dcbd505f567b140c557"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FL-R.stl",
+   "dst": "print/mk16/panels/FL-R.stl",
+   "bytes": 17500084,
+   "sha256": "57dcb6a486cc6f4ac8783f72ed06cd132dafdb26e90e730d36c026c4d31ad5c5"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FT-L.stl",
+   "dst": "print/mk16/panels/FT-L.stl",
+   "bytes": 17499984,
+   "sha256": "40fd63baded91ace13b0b61ae64c5de75f919728c7e031ef9b42006887e75453"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/FT-R.stl",
+   "dst": "print/mk16/panels/FT-R.stl",
+   "bytes": 17499984,
+   "sha256": "68df312ac28928db237a90fe770846c89c782280e77e1ff197f43bc7663fbc81"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/HP-L.stl",
+   "dst": "print/mk16/panels/HP-L.stl",
+   "bytes": 17500084,
+   "sha256": "c88a2db28c61d0a0d11608387577eee82e5949fb2b0cfacd095023d4ff843b16"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/HP-R.stl",
+   "dst": "print/mk16/panels/HP-R.stl",
+   "bytes": 17500084,
+   "sha256": "71a042a3b98ba47e39d036fb7e317ef0a24484a5dbcdb603177c4bc6a6a38b86"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/LB.stl",
+   "dst": "print/mk16/panels/LB.stl",
+   "bytes": 17500084,
+   "sha256": "b21a2e2734ae401a2813888620034638e3620929c7b752ae696d4da447e65c3e"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/PB.stl",
+   "dst": "print/mk16/panels/PB.stl",
+   "bytes": 17499984,
+   "sha256": "c6db8c4d6cd6bda6a0f037007c322d72c109488c4f89385448b2fb57ca28d2d7"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/PF.stl",
+   "dst": "print/mk16/panels/PF.stl",
+   "bytes": 17500084,
+   "sha256": "3847ccc243b7e68b7463f8a1ca2967789f46f009cd725429dc96b4b55260b11c"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/RL-L.stl",
+   "dst": "print/mk16/panels/RL-L.stl",
+   "bytes": 17500084,
+   "sha256": "c69fb578901a60a9d14aa40b2d2fd821508d84135c33853d1c2845ed68144a76"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/RL-R.stl",
+   "dst": "print/mk16/panels/RL-R.stl",
+   "bytes": 17500084,
+   "sha256": "e86d64c8f5ca8019bdcf378377e8933042fddab190c0fb833b38230b840edd1e"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SFL-L.stl",
+   "dst": "print/mk16/panels/SFL-L.stl",
+   "bytes": 17500084,
+   "sha256": "bf60f8c00589f0b88a17d4ddc506b7802b51e9172038cff78981d5ea472ae335"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SFL-R.stl",
+   "dst": "print/mk16/panels/SFL-R.stl",
+   "bytes": 17500084,
+   "sha256": "26f1256404c5f623ad49058370749ae95cfe5a3046a092c9ce10212f3493ac36"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SFU-L.stl",
+   "dst": "print/mk16/panels/SFU-L.stl",
+   "bytes": 17500084,
+   "sha256": "da071e768b5233d0433725632e94914ea9683cc44a9a0cd4de2075dfaf82cee9"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SFU-R.stl",
+   "dst": "print/mk16/panels/SFU-R.stl",
+   "bytes": 17500084,
+   "sha256": "e780381450671970b45d4406c075bd9d35863d529a1a01708318083830b2b1fb"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SH-L.stl",
+   "dst": "print/mk16/panels/SH-L.stl",
+   "bytes": 17499984,
+   "sha256": "cbd625b2bdda482912fa5cc22d3ac163c5a574bea7a8281c8e9f5afe75c7a465"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SH-R.stl",
+   "dst": "print/mk16/panels/SH-R.stl",
+   "bytes": 17499984,
+   "sha256": "c43ea8e9d207b3d42421f1de487dd9d19f8a6694402059365d88c8a1a12df1f8"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SR-L.stl",
+   "dst": "print/mk16/panels/SR-L.stl",
+   "bytes": 17500084,
+   "sha256": "333cb2ff564b28624822f9315c45d2c10ce8beedd7464782d4255138d563d9d1"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/SR-R.stl",
+   "dst": "print/mk16/panels/SR-R.stl",
+   "bytes": 17500084,
+   "sha256": "909228c8af976d006cb7d7b74050d7ddcaa681234111a9ada3562ad4232cdba8"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/TF-L.stl",
+   "dst": "print/mk16/panels/TF-L.stl",
+   "bytes": 17500084,
+   "sha256": "5be6f165a3727ec9acd49288275100db860c4ba18317c82d2909bf812312069b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/TF-R.stl",
+   "dst": "print/mk16/panels/TF-R.stl",
+   "bytes": 17500084,
+   "sha256": "c0b5e845c90df3f34d438e33a7bb28b99516641827b465761af99781c1429ddd"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/TR-L.stl",
+   "dst": "print/mk16/panels/TR-L.stl",
+   "bytes": 17500084,
+   "sha256": "ce8f64da92b836ad5b2ad7e2cf6e490f1655cab160d3087cec0b6967b035e1aa"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/TR-R.stl",
+   "dst": "print/mk16/panels/TR-R.stl",
+   "bytes": 17500084,
+   "sha256": "bafdc3d4b288d181cfd133003b3f066469d5f2c654dab2dcbcdb8f59c6a40b8d"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/UA-L.stl",
+   "dst": "print/mk16/panels/UA-L.stl",
+   "bytes": 17500084,
+   "sha256": "8be29d7653109a551c96e87db0c4538d69ee23e454500fbc7a23ed637215d61f"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/UA-R.stl",
+   "dst": "print/mk16/panels/UA-R.stl",
+   "bytes": 17500084,
+   "sha256": "edff2e503e4d4f474d1ad9649dc16f5a42925510226a2f44e16aba384f86ff2e"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/UI-L.stl",
+   "dst": "print/mk16/panels/UI-L.stl",
+   "bytes": 14361684,
+   "sha256": "ae9f5e33d11bbbfbb92c1e550869c779aad201b0ddbee48f274238cc74c8a716"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/panels/UI-R.stl",
+   "dst": "print/mk16/panels/UI-R.stl",
+   "bytes": 14361684,
+   "sha256": "07e36ec6dfe2929f20358cf84112f06bb24a4a07da1fa6e823f3ffb089800d9b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BK-L_seat1.stl",
+   "dst": "print/mk16/saddles/BK-L_seat1.stl",
+   "bytes": 1911184,
+   "sha256": "2b83e86639a288bf7209a953c98d5dc0007e59a6849362bc2e512e970ae3ac15"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BK-L_seat2.stl",
+   "dst": "print/mk16/saddles/BK-L_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "0afef2061af06d9200841151492ed4b53ed869e01a392537de269585d5de320b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BK-L_seat3.stl",
+   "dst": "print/mk16/saddles/BK-L_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "f5e189ca9303a8f9f2808c3ad05ed0d694c7875e173e9154f68acdd689194ba8"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BK-R_seat1.stl",
+   "dst": "print/mk16/saddles/BK-R_seat1.stl",
+   "bytes": 1911184,
+   "sha256": "864d1023a1469fc25d139ad9aaf716f68d34f97b3a61f0e37a6059ba0326479b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BK-R_seat2.stl",
+   "dst": "print/mk16/saddles/BK-R_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "19d274885b79a63dd1f464abcf79c6989a9999a9f8ddc6efcc3459999a19a2db"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BK-R_seat3.stl",
+   "dst": "print/mk16/saddles/BK-R_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "2c5e55d4ca086e8035e9c2976f454a7398a6fff92b684cb331ded789439caa66"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BU-L_seat3.stl",
+   "dst": "print/mk16/saddles/BU-L_seat3.stl",
+   "bytes": 1728284,
+   "sha256": "d4138e77a6fe721c8acbe6beea7e9a89d34924b7cd7ad7607323258813d962e2"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/BU-R_seat3.stl",
+   "dst": "print/mk16/saddles/BU-R_seat3.stl",
+   "bytes": 1728284,
+   "sha256": "886b4c23f0ecbdec61f091a1118be4d42c21dc35f62bb5b05607683f32803dd7"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FA-L_seat1.stl",
+   "dst": "print/mk16/saddles/FA-L_seat1.stl",
+   "bytes": 1807284,
+   "sha256": "83f9609f775cea3fc8a84a26dabbaf692dda6f0f5c0f352fcfff10bb6d3afe42"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FA-L_seat2.stl",
+   "dst": "print/mk16/saddles/FA-L_seat2.stl",
+   "bytes": 1745784,
+   "sha256": "1bf27c006ab10eba394f3411c25bca754d673f7eb889be64eb7cf34362875e2a"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FA-L_seat3.stl",
+   "dst": "print/mk16/saddles/FA-L_seat3.stl",
+   "bytes": 1751884,
+   "sha256": "bde420869729c43d98a3b3abcfe79787ea3e8c7aa295b854a1f3b93486410c7c"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FA-R_seat1.stl",
+   "dst": "print/mk16/saddles/FA-R_seat1.stl",
+   "bytes": 1807284,
+   "sha256": "89c5a002873d8d1daee592d9c4de58df3879aedc63ae5419736072cc63c06c45"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FA-R_seat2.stl",
+   "dst": "print/mk16/saddles/FA-R_seat2.stl",
+   "bytes": 1745784,
+   "sha256": "b29fdd5df54f4eedb978bba2d9c1040665dfe9ff17d1706dd571e4092c2c8bc5"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FA-R_seat3.stl",
+   "dst": "print/mk16/saddles/FA-R_seat3.stl",
+   "bytes": 1751884,
+   "sha256": "6fcfeefb7ee11a9ca1800a41c8a06f8d5f550cf35648aaf380cbb80614020099"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FI-L_seat1.stl",
+   "dst": "print/mk16/saddles/FI-L_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "c9f0e6a1ffa84f25793b259b3a09dec0482f87997e512e0ea0741433549ab63f"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FI-R_seat1.stl",
+   "dst": "print/mk16/saddles/FI-R_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "8f934e791a3dbe2e72dd1b7646376699640177b2c989f97c04e28522f16cd1f1"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FL-L_seat1.stl",
+   "dst": "print/mk16/saddles/FL-L_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "e5977633b9146a2b6ec21ffd167110db19e9268c6bddad87dcbaf844dca54a21"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FL-L_seat2.stl",
+   "dst": "print/mk16/saddles/FL-L_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "4292a5b059450fe1315452c74b90f6445400d256b638cc10c311efada1ac449b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FL-L_seat3.stl",
+   "dst": "print/mk16/saddles/FL-L_seat3.stl",
+   "bytes": 1902084,
+   "sha256": "c29c16ecc1f491853469bc2852ba342d1c8511597ba369478e4cd47e28ca3dbb"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FL-R_seat1.stl",
+   "dst": "print/mk16/saddles/FL-R_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "a860cbcf3ed543426421bb94957c6383510262df4cfd057b38b4af84648afe41"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FL-R_seat2.stl",
+   "dst": "print/mk16/saddles/FL-R_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "8e52f822365f31e4710cdfbfcf1e20a3eeb0877cd9550a580826ef5a6abab766"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FL-R_seat3.stl",
+   "dst": "print/mk16/saddles/FL-R_seat3.stl",
+   "bytes": 1902084,
+   "sha256": "7fd21f91faf666fed26d9bd5fb77c085d17571d88bf0dde76ddeed54656c8030"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FT-L_seat1.stl",
+   "dst": "print/mk16/saddles/FT-L_seat1.stl",
+   "bytes": 1741084,
+   "sha256": "807d6da57b4d64e97533d4e4f4cb25ffe395f4255cca8ac218025f7306bb92fa"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FT-L_seat2.stl",
+   "dst": "print/mk16/saddles/FT-L_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "9379053669d2a3fdd9e206f86a07cfdae5421eafc72764f80d52eac3a7d9ad91"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FT-L_seat3.stl",
+   "dst": "print/mk16/saddles/FT-L_seat3.stl",
+   "bytes": 1556984,
+   "sha256": "bfa4bcd822f96b4192c65d873bf5a20bd5e206b2e1fdbf976603682ff048a95d"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FT-R_seat1.stl",
+   "dst": "print/mk16/saddles/FT-R_seat1.stl",
+   "bytes": 1741084,
+   "sha256": "a847d0e0ae1ac7376d70b98484d35472c91e31e78e457bf7ffd2f4a7de6c4b3e"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FT-R_seat2.stl",
+   "dst": "print/mk16/saddles/FT-R_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "ecdaa3582189cd1762d1d3df7dd0a473044cdd244786e670f6ab10c6b8d26a54"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/FT-R_seat3.stl",
+   "dst": "print/mk16/saddles/FT-R_seat3.stl",
+   "bytes": 1556984,
+   "sha256": "0f74ce02eb89b2e4444c31d262db45c05cacf6a30ec540f0b1fa5d4f88c2d134"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-L_seat1.stl",
+   "dst": "print/mk16/saddles/HP-L_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "d06a4c6ff46fc539272e33376251c018ec2160cea9f98161dabd2f6a54f8b9b0"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-L_seat2.stl",
+   "dst": "print/mk16/saddles/HP-L_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "3f1f2c61fb9746b7e204641a17009a5c6f1c06186e595cdd28edffe60b7a67bb"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-L_seat3.stl",
+   "dst": "print/mk16/saddles/HP-L_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "9aa4a5904ed15c1ae4bbfb51ff27d5886d1eb599cbaa88ad9254c9504c75f661"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-L_seat4.stl",
+   "dst": "print/mk16/saddles/HP-L_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "424d0bc5ba537af04ad9614f6e91c9ce45019a07dc4af94693931b41ce3ebad6"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-R_seat1.stl",
+   "dst": "print/mk16/saddles/HP-R_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "0bec9c9b3ccb71fc38f8eb3ddadaf7beaac448ab7a57ca7995b23229f7e66364"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-R_seat2.stl",
+   "dst": "print/mk16/saddles/HP-R_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "2c1151e90abdfdcd543b1ce23c675d10ec50b28484b6b0b625a6f4ceac3bd171"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-R_seat3.stl",
+   "dst": "print/mk16/saddles/HP-R_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "c9481819aaa25ae464aa49276d63fdd7f99610d1633efe7d1a863a4b9d1f1b63"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/HP-R_seat4.stl",
+   "dst": "print/mk16/saddles/HP-R_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "bf20725d171edfe77c9d073f7ec555ccd572ea13e21a2dfcbd546194618b14af"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/PB_seat1.stl",
+   "dst": "print/mk16/saddles/PB_seat1.stl",
+   "bytes": 1839284,
+   "sha256": "165bfc34a19a36ec55f2495b0dc35612572c753276d5f0cbf14114c9bcbf13bb"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/PB_seat2.stl",
+   "dst": "print/mk16/saddles/PB_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "59b1cb270512811fbbebe662a4f3f7a91e36970a473120e3ac839fac5e7315b4"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/PB_seat3.stl",
+   "dst": "print/mk16/saddles/PB_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "a6d83d84159299b73f3aa4b1ef4a422453b8b7870540bd4a2855c10857e1189b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/PB_seat4.stl",
+   "dst": "print/mk16/saddles/PB_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "8027583dcc490f7b6702cd92bb211553ba539d79b1c712373e57241a97a59c08"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/PF_seat3.stl",
+   "dst": "print/mk16/saddles/PF_seat3.stl",
+   "bytes": 1628284,
+   "sha256": "e82c2411e67ab9016fa04f1a25c89d87897aa0007ab273342144279b5f971d54"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/RL-L_seat1.stl",
+   "dst": "print/mk16/saddles/RL-L_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "9c97f9a414e6c798a8d9adf9448216274d9ca68c2fdf437acd93d1d29952a398"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/RL-L_seat2.stl",
+   "dst": "print/mk16/saddles/RL-L_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "7aedb2cec7dd1481d1025f1522f755e25d6e225e9c47a3d039192f0197a019b4"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/RL-L_seat3.stl",
+   "dst": "print/mk16/saddles/RL-L_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "aab056b996eb5ec3b7e4d8f6c85a9490ebb50dce59acf2cd46d856425fa19291"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/RL-R_seat1.stl",
+   "dst": "print/mk16/saddles/RL-R_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "2378a6db6b53568bea82845c8f8aae581d0fe865a613c6a0aa99ce7809689d7b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/RL-R_seat2.stl",
+   "dst": "print/mk16/saddles/RL-R_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "a71f072412dfbc51cf55e6a4381ba2bef7a86c01a25610ccf36c302d5bd647c3"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/RL-R_seat3.stl",
+   "dst": "print/mk16/saddles/RL-R_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "e66c48956aca5498aeb2728ec1bfe4b5fbfc2b25f8b3bae835010b4e311e08e2"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SFL-L_seat4.stl",
+   "dst": "print/mk16/saddles/SFL-L_seat4.stl",
+   "bytes": 1203784,
+   "sha256": "331dbc7f6ce9dbf192ca2cc080d0d2bb73f942c881b8f91b4916bda9ab3f9811"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SFL-R_seat4.stl",
+   "dst": "print/mk16/saddles/SFL-R_seat4.stl",
+   "bytes": 1203784,
+   "sha256": "bd37064b43faab3134bfb8c78138f523bcc989d3d434a0e145927fad39d02bc9"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-L_seat1.stl",
+   "dst": "print/mk16/saddles/SH-L_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "d169ca3da25b5a4990466168f66e46f9fe818dcc598226c2383987d2321f49e3"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-L_seat2.stl",
+   "dst": "print/mk16/saddles/SH-L_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "2aa943ee4ba9be6867227aac31698e6dd0e9915591754c5a1096a6a7d7bab7bb"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-L_seat3.stl",
+   "dst": "print/mk16/saddles/SH-L_seat3.stl",
+   "bytes": 1539384,
+   "sha256": "aa742cabfa0c1eace4c62ec821da8143a12890d7f4ec4fa7d07caa96d31a2d8c"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-L_seat4.stl",
+   "dst": "print/mk16/saddles/SH-L_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "3bd999ba5b90cb75a41b579e634ad0b3b0b45aa399afad864fa4d10b95832aba"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-R_seat1.stl",
+   "dst": "print/mk16/saddles/SH-R_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "a226c5028a1de1d1ed2e70c5a3a173945d6a07946199027fe3f98f96e1730687"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-R_seat2.stl",
+   "dst": "print/mk16/saddles/SH-R_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "14eb768aec1343a2790f472827c6b80e971b508c5272f22a5ecd82dfd9ccdcc7"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-R_seat3.stl",
+   "dst": "print/mk16/saddles/SH-R_seat3.stl",
+   "bytes": 1539384,
+   "sha256": "c30132bd3b9dd380488f58a47dbde4192a7f636c5b6c0c2e99b583f6735fc388"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SH-R_seat4.stl",
+   "dst": "print/mk16/saddles/SH-R_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "fc7c006b84546d5efd617c15aa06bd9d533224feae415b274d2014385ab0c488"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-L_seat1.stl",
+   "dst": "print/mk16/saddles/SR-L_seat1.stl",
+   "bytes": 1774084,
+   "sha256": "3d9175d546729ea023c019e6bd2c8a1ab1c91bde0adc536ead810adba6e81ed7"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-L_seat2.stl",
+   "dst": "print/mk16/saddles/SR-L_seat2.stl",
+   "bytes": 1704684,
+   "sha256": "2fc110a764f1d74146e0fc3063b6f83f6e3f2f1f0f804dc94b311cdd752534b0"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-L_seat3.stl",
+   "dst": "print/mk16/saddles/SR-L_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "94d8571cbb433e7942c2e4abf5fd005064ba5372c1f3c0e5723d20f5bc619138"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-L_seat4.stl",
+   "dst": "print/mk16/saddles/SR-L_seat4.stl",
+   "bytes": 1351484,
+   "sha256": "95e8448b63537a1fc546840d4d3f0187683ab091db353adf95ffa64c761a3458"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-R_seat1.stl",
+   "dst": "print/mk16/saddles/SR-R_seat1.stl",
+   "bytes": 1774084,
+   "sha256": "cc7059a423e812fd6a783e3a44774a52911953efb17c0b56623ae98ce8726c05"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-R_seat2.stl",
+   "dst": "print/mk16/saddles/SR-R_seat2.stl",
+   "bytes": 1704684,
+   "sha256": "c7c270e9bad0391fb8d6a06c468e534cca51a47af0d42cb0d80b3f2c58a243e7"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-R_seat3.stl",
+   "dst": "print/mk16/saddles/SR-R_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "444f760d0535f8e4aa73d59edea97d7a09109403971d3e7b0cbb5472a5462633"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/SR-R_seat4.stl",
+   "dst": "print/mk16/saddles/SR-R_seat4.stl",
+   "bytes": 1351484,
+   "sha256": "111a9a0e9803a3981d8243e18d49ddf9f5b1864c045f2b8948cf1e4981afc9b8"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/TR-L_seat3.stl",
+   "dst": "print/mk16/saddles/TR-L_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "2eda9aa110d848035973d09967e16896fab17901277b0bf0507bb723b92d5b19"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/TR-L_seat4.stl",
+   "dst": "print/mk16/saddles/TR-L_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "0f08ee7ef48187582ad3c87c2a819cb64c1561524645d9db80287639ed212bc4"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/TR-R_seat3.stl",
+   "dst": "print/mk16/saddles/TR-R_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "da9e960392bc4bb5fb95c91895576c6bfde7ff7b0608865c4f714c26eac73601"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/TR-R_seat4.stl",
+   "dst": "print/mk16/saddles/TR-R_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "c137e4c623ef64c5a90da32facb0f647132527b495df2d38ab1d5a0ebb3a6c7b"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-L_seat1.stl",
+   "dst": "print/mk16/saddles/UA-L_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "076ec612f16fe58909bc2e2e10f9334f297bd0e56cb0a0d84088b195694fca22"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-L_seat2.stl",
+   "dst": "print/mk16/saddles/UA-L_seat2.stl",
+   "bytes": 1976684,
+   "sha256": "3463efa4273f128a0a8769d77fda66f10d4fa5c09f0cec3f5fb8bc6824c1fcff"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-L_seat3.stl",
+   "dst": "print/mk16/saddles/UA-L_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "b9849c204183183c3eb1639146418b4e1216062529f61d7f4f4f9ce56b1c7790"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-L_seat4.stl",
+   "dst": "print/mk16/saddles/UA-L_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "903a868155cce3dd4e48ea976b6be0350d5eb27f89a9c35a8491be00b80c6b6f"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-R_seat1.stl",
+   "dst": "print/mk16/saddles/UA-R_seat1.stl",
+   "bytes": 2000084,
+   "sha256": "5395a370740d4f3d3ec11fcc5ac8d2139099a459ca1aef3a6e8da33f49f8d2e7"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-R_seat2.stl",
+   "dst": "print/mk16/saddles/UA-R_seat2.stl",
+   "bytes": 1976684,
+   "sha256": "ce51a13583e79cdcf775a590db801e6eee6fa3448e8d34834eeda9ae205b6524"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-R_seat3.stl",
+   "dst": "print/mk16/saddles/UA-R_seat3.stl",
+   "bytes": 2000084,
+   "sha256": "c369a557e2160281db9c20af4ff47d1871bcbb63e05ba915bca1f735258ba236"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UA-R_seat4.stl",
+   "dst": "print/mk16/saddles/UA-R_seat4.stl",
+   "bytes": 2000084,
+   "sha256": "9c499625fc2b4c70a3ea58edc78c3c67bd6c7a23de378b12b9db295e8583c5da"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UI-L_seat1.stl",
+   "dst": "print/mk16/saddles/UI-L_seat1.stl",
+   "bytes": 1999984,
+   "sha256": "e4dab1e263f6819db67a9e64bb947e5c3e8dd5ee2605a071ad386892e9861891"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UI-L_seat2.stl",
+   "dst": "print/mk16/saddles/UI-L_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "82f65c00e1d9002142d9338006cd41580929300aa3335f4329a6b02e2bb84100"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UI-R_seat1.stl",
+   "dst": "print/mk16/saddles/UI-R_seat1.stl",
+   "bytes": 1999984,
+   "sha256": "0ef2a73d6e7092c07e540fe9eca27a669675cb0c74459dc20f86bb05eea44691"
+  },
+  {
+   "group": "print",
+   "hf": "print/mk16/saddles/UI-R_seat2.stl",
+   "dst": "print/mk16/saddles/UI-R_seat2.stl",
+   "bytes": 2000084,
+   "sha256": "518d7275ca32a3c3a5bac4ac07bb2577b0e585bff43e00138f409666121c9801"
+  },
+  {
+   "group": "scenes",
+   "hf": "scenes/mk9/Dropbear_Carapace_bone.blend",
+   "dst": "scenes/mk9/Dropbear_Carapace_bone.blend",
+   "bytes": 616166632,
+   "sha256": "b0121577ab4be290c69cc8fa3f6b90faed7a24bc8675517c0ab623d495760659"
+  },
+  {
+   "group": "scenes",
+   "hf": "scenes/mk9/Dropbear_Carapace_rigged.blend",
+   "dst": "scenes/mk9/Dropbear_Carapace_rigged.blend",
+   "bytes": 321837702,
+   "sha256": "be8ceff66b47aaec87f2fc66e9c25c9d503f83d0cea05b21bcb7c27633157ecf"
+  },
+  {
+   "group": "scenes",
+   "hf": "scenes/mk9/Dropbear_Carapace_sim_t2m.blend",
+   "dst": "scenes/mk9/Dropbear_Carapace_sim_t2m.blend",
+   "bytes": 292054253,
+   "sha256": "3578a67951561844fad17b1295139c4729cfea745b1dff2a0acc161f19a75324"
+  },
+  {
+   "group": "scenes",
+   "hf": "scenes/mk9/Dropbear_Carapace_stealth.blend",
+   "dst": "scenes/mk9/Dropbear_Carapace_stealth.blend",
+   "bytes": 616416555,
+   "sha256": "f1505779ca21032ef9167ac670e64f771125586d7f4d7e57ed31472f33cc6e74"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/01_kitchen_walk_in.mp4",
+   "dst": "versions/mk9/teaser/01_kitchen_walk_in.mp4",
+   "bytes": 2075667,
+   "sha256": "ab388e6813277be0b0d9b7633c800ae18532c025e3b1b1fa41933efe6280bdae"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/02_kitchen_pickup.mp4",
+   "dst": "versions/mk9/teaser/02_kitchen_pickup.mp4",
+   "bytes": 1205692,
+   "sha256": "0f86bae07c8a6c76bc13d9f08611533c74c1455ec934271a3736d16686ec3853"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/03_kitchen_put_down.mp4",
+   "dst": "versions/mk9/teaser/03_kitchen_put_down.mp4",
+   "bytes": 280211,
+   "sha256": "063b38a759119f6eac476035d10120781c273723787e1af14f8dbd8b0baddfbd"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/04_kitchen_walk_out.mp4",
+   "dst": "versions/mk9/teaser/04_kitchen_walk_out.mp4",
+   "bytes": 1176235,
+   "sha256": "9b57df08e0834dc7eeef794a8d4e7e17fb52529d137ce9e95b485677bc1e61ff"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/05_living_room.mp4",
+   "dst": "versions/mk9/teaser/05_living_room.mp4",
+   "bytes": 4638879,
+   "sha256": "f2b65a85ed87349c98703deb19d6a06db67f53dbec7f4fa5f85395f06c419ad5"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/06_living_room_idle.mp4",
+   "dst": "versions/mk9/teaser/06_living_room_idle.mp4",
+   "bytes": 1775202,
+   "sha256": "640ac7c296ed9e6c43ffcdea90bbeb2eab0bd29f87bd6d2c4a8b40ff9b20c244"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/07_home_cleaner.mp4",
+   "dst": "versions/mk9/teaser/07_home_cleaner.mp4",
+   "bytes": 4427773,
+   "sha256": "a543ea3703b1f67be16e273646eff07cb08a36cbaa175cfbbc2d7f57e858ecf0"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/08_factory_1.mp4",
+   "dst": "versions/mk9/teaser/08_factory_1.mp4",
+   "bytes": 4611452,
+   "sha256": "596b3183d9bfad0d091d65405f9d1ade64483ac1dacb1ea5e4157d52cdf4cba6"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/09_factory_2.mp4",
+   "dst": "versions/mk9/teaser/09_factory_2.mp4",
+   "bytes": 3026059,
+   "sha256": "fa2b6d1b0f31287ef4d9c211d119056364804bb5a5d1487822836cd455846a5c"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/10_factory_3.mp4",
+   "dst": "versions/mk9/teaser/10_factory_3.mp4",
+   "bytes": 1864750,
+   "sha256": "706146165cc3a168d6963fa67f79fa718a2b464d64f50662590d57e1ecd6f6ae"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/11_factory_4.mp4",
+   "dst": "versions/mk9/teaser/11_factory_4.mp4",
+   "bytes": 198032,
+   "sha256": "f81fa66991426f22f72cdce0b6f34316712ed6b1543cbb44be0c3b63e20f2a64"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/12_loader.mp4",
+   "dst": "versions/mk9/teaser/12_loader.mp4",
+   "bytes": 2511466,
+   "sha256": "7567ed8293ae52f3505acd836afe24266c6b916aaa9e6f3bb01ddf8d09216c8c"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/13_hospital_1.mp4",
+   "dst": "versions/mk9/teaser/13_hospital_1.mp4",
+   "bytes": 1006055,
+   "sha256": "3e8f662420b799592aa5271486d7dadbb387bd175e5c954a1db06eebb7f5f04f"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/14_hospital_2.mp4",
+   "dst": "versions/mk9/teaser/14_hospital_2.mp4",
+   "bytes": 2205103,
+   "sha256": "070bd2c8ec590af6d99befb88d6156c235d803be050b6b017747ff16d0a202df"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/15_functions_1.mp4",
+   "dst": "versions/mk9/teaser/15_functions_1.mp4",
+   "bytes": 529996,
+   "sha256": "840ee15e0258cc05c3c1128708ac620e84be9a724cb363ea63c4f7453763a3cb"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/16_functions_2.mp4",
+   "dst": "versions/mk9/teaser/16_functions_2.mp4",
+   "bytes": 825887,
+   "sha256": "f47a5991324b2fa3987550e158410bcbc77d89ffac00b2d8a2315a6fc57db30f"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/17_functions_3.mp4",
+   "dst": "versions/mk9/teaser/17_functions_3.mp4",
+   "bytes": 1623142,
+   "sha256": "b0843bf47da24ed6521b52f513f77e15b8ca36c1d906425199106205a039c55c"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/18_functions_4.mp4",
+   "dst": "versions/mk9/teaser/18_functions_4.mp4",
+   "bytes": 1169290,
+   "sha256": "474366adf1c05098cab0566b762910131b1f2278edf3f7b4c6639f3305c33a60"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/19_functions_5.mp4",
+   "dst": "versions/mk9/teaser/19_functions_5.mp4",
+   "bytes": 286798,
+   "sha256": "9128b22fedc08ef64ab81141f4758538431525b17fef38a1485d69fa0e08e40f"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/20_functions_6.mp4",
+   "dst": "versions/mk9/teaser/20_functions_6.mp4",
+   "bytes": 573595,
+   "sha256": "e8dc647d05db49f51018ac1b71b93820218f8a9a8ce54a94bf43e0a4e67120ac"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/Dropbear_Carapace_teaser_footage.mp4",
+   "dst": "versions/mk9/teaser/Dropbear_Carapace_teaser_footage.mp4",
+   "bytes": 35995731,
+   "sha256": "a42f8f172f74865cd96475569eea3f0d51cc5dbfd3018c56e235457cd5cf246c"
+  },
+  {
+   "group": "teaser",
+   "hf": "versions/mk9/teaser/Dropbear_Carapace_teaser_footage_small.mp4",
+   "dst": "versions/mk9/teaser/Dropbear_Carapace_teaser_footage_small.mp4",
+   "bytes": 12997081,
+   "sha256": "f13716d891572fa7f5860f40c8071f888998461312a8ad406f2c687cb83b9106"
+  }
+ ]
+}

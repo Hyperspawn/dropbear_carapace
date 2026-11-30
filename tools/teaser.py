@@ -15,11 +15,13 @@ the rig (tools/bl_bind_rig.py), a draft Eevee render with the scene's own camera
 Output: out/teaser/<shot>/f####.jpg, out/teaser/<shot>.mp4 and out/teaser/Dropbear_Carapace_teaser_footage.mp4.
 This is a draft-quality render (Eevee, no shadows, no GI, no ray tracing, no motion blur) of scenes that were lit for Cycles.
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, sys, re, json, subprocess, time, glob
 
-ROOT = r"H:\dropbear\dropbear_panels"
-SRC = r"H:\dropbear\dropbear-blender\DropbearTeaserAnimation_tries\TeaserAnimation"
-BL = r"H:\dropbear\dropbear-blender\.tools\blender-5.2.2-windows-x64\blender.exe"      # the scenes were saved with 5.2
+ROOT = _ROOT
+SRC = _os.environ.get("DROPBEAR_TEASER_SRC", _os.path.join(_ROOT, "..", "dropbear_blender", "teaser"))
+BL = _os.environ.get("BLENDER", "blender")      # the scenes were saved with 5.2
 OUT = os.path.join(ROOT, "out", "teaser")
 PLANTS = ["Obj_IXzb", "Obj_w3UP", "Obj_wZed"]          # kitchen plants that stand between the camera and the robot
 SHOTS = [

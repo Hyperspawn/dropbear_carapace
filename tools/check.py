@@ -4,17 +4,19 @@ Distances are point-sampled (panel vertices vs 2 mm hardware surface samples), s
 Printed saddles are not part of the audit (they sit on the hardware by design).
 usage: python tools/check.py [fast]
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys, os, json, time
 import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.hw import Hardware
 from panelgen.kin import inv
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 hw = Hardware()
 rb = hw.rb
 SRC = os.environ.get("CARAPACE_STAGE") or os.path.join(ROOT, "out")     # CARAPACE_STAGE: audit a staged version (out/stage/<tag>)

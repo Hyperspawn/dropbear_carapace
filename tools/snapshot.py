@@ -8,9 +8,11 @@ Blender scene of the robot wearing the set (out/scene/Dropbear_Carapace_*.blend,
 STLs and assembly meshes are not copied (about 1 GB per set): they come back by running the frozen generator.
 Take the snapshot BEFORE starting on the next version; never edit a folder under versions/ afterwards.
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, sys, shutil, glob
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 
 
 def main():

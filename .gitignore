@@ -1,0 +1,21 @@
+# fetched by tools/fetch_data.py (data_manifest.json)
+data/robot/
+data/robot_final/
+data/robot_final2/
+data/hand/
+print/
+scenes/
+versions/*/teaser/
+versions/*/scene/
+# generator output (out/manifest.json is committed: the Mk.16 mount list)
+out/*
+!out/manifest.json
+*.part
+.tmp/
+.venv*/
+__pycache__/
+*.pyc
+*.blend1
+CLAUDE.local.md
+.bridge/
+.env

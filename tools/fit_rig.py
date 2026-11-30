@@ -7,13 +7,15 @@ The arms, hips and torso of the rig rest in the CAD's zero pose; the legs do not
 differently), so every body that carries a shell gets its own rigid fit:  x_rig = R @ x_cad + t.
 Writes data/rig_fit.json: the torso fit, and per body the bone, R, t and how well it fits.
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import sys, os, json
 import numpy as np
 from scipy.spatial import cKDTree
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.hw import Hardware
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 dump = sys.argv[1]
 out_fn = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "data", "rig_fit.json")
 d = np.load(dump)

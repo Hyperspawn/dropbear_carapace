@@ -1,0 +1,213 @@
+﻿upAxis Z mpu 1.0 default /humanoid
+types {'Xform': 841, 'Scope': 2, 'Material': 24, 'Shader': 24, 'PhysicsRevoluteJoint': 93, 'PhysicsFixedJoint': 14, 'PhysicsPrismaticJoint': 6, 'PhysicsSphericalJoint': 4, '': 4, 'RenderProduct': 1, 'RenderSettings': 1, 'RenderVar': 1}
+bodies 93 joints 117
+  B /humanoid/world                                                        meshes=   0 pts=       0 pos=[0.0, 0.0, 0.0] mass=19.505033493041992
+  B /humanoid/torso_RMD_X10__1_Rotor_1                                     meshes=   0 pts=       0 pos=[-0.0349, 0.1048, 1.6215] mass=0.34392252564430237
+  B /humanoid/LH_RMD_X8_Pro_MIR8_MIR1__1__1                                meshes=   0 pts=       0 pos=[-0.0619, 0.1548, 1.6215] mass=1.2004154920578003
+  B /humanoid/LH_RMD_X8_Pro_MIR8_MIR1__3__1                                meshes=   0 pts=       0 pos=[-0.0349, 0.1688, 1.5145] mass=1.74918794631958
+  B /humanoid/LH_elbow_rear_hanger__1__1                                   meshes=   0 pts=       0 pos=[-0.0336, 0.1963, 1.3376] mass=0.010281646624207497
+  B /humanoid/LH_elbow_rear_hanger_1                                       meshes=   0 pts=       0 pos=[-0.0335, 0.1623, 1.3376] mass=0.010281646624207497
+  B /humanoid/LH_bicep_motor_mate_1                                        meshes=   0 pts=       0 pos=[-0.0349, 0.1598, 1.413] mass=0.03617339953780174
+  B /humanoid/LH_bicep_1                                                   meshes=   0 pts=       0 pos=[0.0174, 0.1673, 1.3836] mass=0.005289691034704447
+  B /humanoid/LH_6mm_bearing__9__1                                         meshes=   0 pts=       0 pos=[0.0111, 0.1623, 1.334] mass=0.047284238040447235
+  B /humanoid/LH_6mm_bearing__4__1                                         meshes=   0 pts=       0 pos=[-0.0541, 0.1963, 1.3024] mass=0.8950967192649841
+  B /humanoid/LH_shoulder_ex_al_interface_1                                meshes=   0 pts=       0 pos=[-0.035, 0.1688, 1.2169] mass=0.6525801420211792
+  B /humanoid/PG_RMD_X10_S2_MIR4__2_Rotor_1                                meshes=   0 pts=       0 pos=[-0.0853, -0.0087, 1.1977] mass=1.8784096240997314
+  B /humanoid/PG_RMD_X10_V3Rotor_1                                         meshes=   0 pts=       0 pos=[0.0262, -0.0033, 1.1764] mass=0.46074891090393066
+  B /humanoid/LL_RMD_X10_S2_MIR4__3_Stator_1                               meshes=   0 pts=       0 pos=[0.0418, 0.0057, 1.1124] mass=3.4599056243896484
+  B /humanoid/LL_bearingstrap_1                                            meshes=   0 pts=       0 pos=[0.0922, 0.0816, 1.0824] mass=0.43394386768341064
+  B /humanoid/LL_skateboard_bearing__11__1                                 meshes=   0 pts=       0 pos=[0.0899, 0.044, 0.7539] mass=0.01812620460987091
+  B /humanoid/LL_skateboard_bearing__20__1                                 meshes=   0 pts=       0 pos=[0.0299, 0.0441, 0.7543] mass=0.2867460250854492
+  B /humanoid/LL_double_bracket_10deg_MIR_MIR_MIR_1                        meshes=   0 pts=       0 pos=[0.0757, 0.0267, 0.6558] mass=2.37115478515625
+  B /humanoid/LL_calf_motor_driver_ext_1                                   meshes=   0 pts=       0 pos=[0.0209, -0.0062, 0.4878] mass=0.045684460550546646
+  B /humanoid/LL_290mm_tie_rod_v1_1                                        meshes=   0 pts=       0 pos=[0.0577, -0.0331, 0.4718] mass=0.3167129456996918
+  B /humanoid/LL_calf_motor_driver_ext_2                                   meshes=   0 pts=       0 pos=[0.023, 0.0338, 0.3899] mass=0.045684460550546646
+  B /humanoid/LL_210mm_tie_rod_v1_1                                        meshes=   0 pts=       0 pos=[0.0629, 0.061, 0.3909] mass=0.08376049250364304
+  B /humanoid/LL_basis_left_1                                              meshes=   0 pts=       0 pos=[0.0866, 0.004, 0.2052] mass=0.1042453721165657
+  B /humanoid/LL_skateboard_bearing_left_2                                 meshes=   0 pts=       0 pos=[0.1089, 0.0141, 0.1664] mass=0.9352174401283264
+  B /humanoid/LL_skateboard_bearing__10__1                                 meshes=   0 pts=       0 pos=[0.0899, 0.0243, 0.7574] mass=0.01812620460987091
+  B /humanoid/LL_skateboard_bearing__16__1                                 meshes=   0 pts=       0 pos=[0.0299, 0.0244, 0.7578] mass=0.07358713448047638
+  B /humanoid/LL_bearingstrap_inner_thigh_1                                meshes=   0 pts=       0 pos=[0.0922, -0.0131, 1.0991] mass=0.4044934809207916
+  B /humanoid/LL_RMD_X10_S2_MIR4Rotor_1                                    meshes=   0 pts=       0 pos=[-0.03, 0.0506, 1.0042] mass=1.0089629888534546
+  B /humanoid/LL_skateboard_bearing__13__1                                 meshes=   0 pts=       0 pos=[-0.0099, 0.0162, 0.7114] mass=0.13708066940307617
+  B /humanoid/LL_skateboard_bearing__14__1                                 meshes=   0 pts=       0 pos=[-0.0099, 0.0359, 0.708] mass=0.1375255435705185
+  B /humanoid/PG_RMD_X10_S2_MIR4__1_Rotor_1                                meshes=   0 pts=       0 pos=[-0.0853, -0.1307, 1.1977] mass=1.8626781702041626
+  B /humanoid/PG_RMD_X10_V3__1_Rotor_1                                     meshes=   0 pts=       0 pos=[0.0262, -0.1361, 1.1764] mass=0.4690443277359009
+  B /humanoid/RL_RMD_X10_S2_MIR4__3_Stator_1                               meshes=   0 pts=       0 pos=[0.0418, -0.1451, 1.1124] mass=3.4599056243896484
+  B /humanoid/RL_bearingstrap_1                                            meshes=   0 pts=       0 pos=[0.0922, -0.2211, 1.0824] mass=0.43394386768341064
+  B /humanoid/RL_skateboard_bearing__11__1                                 meshes=   0 pts=       0 pos=[0.0899, -0.1835, 0.7539] mass=0.01812620460987091
+  B /humanoid/RL_skateboard_bearing__20__1                                 meshes=   0 pts=       0 pos=[0.0299, -0.1835, 0.7543] mass=0.2867460250854492
+  B /humanoid/RL_double_bracket_10deg_MIR_MIR_MIR_1                        meshes=   0 pts=       0 pos=[0.0757, -0.1662, 0.6558] mass=2.37115478515625
+  B /humanoid/RL_calf_motor_driver_ext_1                                   meshes=   0 pts=       0 pos=[0.0209, -0.1332, 0.4878] mass=0.045684460550546646
+  B /humanoid/RL_290mm_tie_rod_v1_1                                        meshes=   0 pts=       0 pos=[0.0577, -0.1064, 0.4718] mass=0.3167129456996918
+  B /humanoid/RL_calf_motor_driver_ext_2                                   meshes=   0 pts=       0 pos=[0.023, -0.1732, 0.3899] mass=0.045684460550546646
+  B /humanoid/RL_210mm_tie_rod_v1_1                                        meshes=   0 pts=       0 pos=[0.0629, -0.2004, 0.3909] mass=0.08376049250364304
+  B /humanoid/RL_basis_left_1                                              meshes=   0 pts=       0 pos=[0.0866, -0.1435, 0.2052] mass=0.1042453721165657
+  B /humanoid/RL_skateboard_bearing_left_2                                 meshes=   0 pts=       0 pos=[0.1089, -0.1536, 0.1664] mass=0.9352174401283264
+  B /humanoid/RL_skateboard_bearing__16__1                                 meshes=   0 pts=       0 pos=[0.0299, -0.1638, 0.7578] mass=0.07358713448047638
+  B /humanoid/RL_bearingstrap_inner_thigh_1                                meshes=   0 pts=       0 pos=[0.0922, -0.1264, 1.0991] mass=0.4044934809207916
+  B /humanoid/RL_RMD_X10_S2_MIR4Rotor_1                                    meshes=   0 pts=       0 pos=[-0.03, -0.19, 1.0042] mass=1.0089629888534546
+  B /humanoid/RL_skateboard_bearing__13__1                                 meshes=   0 pts=       0 pos=[-0.0099, -0.1557, 0.7114] mass=0.13708066940307617
+  B /humanoid/RL_skateboard_bearing__14__1                                 meshes=   0 pts=       0 pos=[-0.0099, -0.1754, 0.708] mass=0.1375255435705185
+  B /humanoid/torso_RMD_X10Rotot_1                                         meshes=   0 pts=       0 pos=[-0.0349, -0.2442, 1.6215] mass=0.34392252564430237
+  B /humanoid/RH_RMD_X8_Pro_MIR8_MIR1__1__1                                meshes=   0 pts=       0 pos=[-0.0619, -0.2942, 1.6215] mass=1.2004154920578003
+  B /humanoid/RH_RMD_X8_Pro_MIR8_MIR1__3__1                                meshes=   0 pts=       0 pos=[-0.0349, -0.3082, 1.5145] mass=1.74918794631958
+  B /humanoid/RH_elbow_rear_hanger__1__1                                   meshes=   0 pts=       0 pos=[-0.0336, -0.3357, 1.3376] mass=0.010281646624207497
+  B /humanoid/RH_elbow_rear_hanger_1                                       meshes=   0 pts=       0 pos=[-0.0335, -0.3017, 1.3376] mass=0.010281646624207497
+  B /humanoid/RH_bicep_motor_mate_1                                        meshes=   0 pts=       0 pos=[-0.0349, -0.2992, 1.413] mass=0.03617339953780174
+  B /humanoid/RH_bicep_1                                                   meshes=   0 pts=       0 pos=[0.0174, -0.3067, 1.3836] mass=0.005289691034704447
+  B /humanoid/RH_6mm_bearing__9__1                                         meshes=   0 pts=       0 pos=[0.0111, -0.3017, 1.334] mass=0.047284238040447235
+  B /humanoid/RH_6mm_bearing__4__1                                         meshes=   0 pts=       0 pos=[-0.0541, -0.3357, 1.3024] mass=0.8950967192649841
+  B /humanoid/RH_shoulder_ex_al_interface_1                                meshes=   0 pts=       0 pos=[-0.035, -0.3082, 1.2169] mass=0.6525801420211792
+  B /humanoid/head_5mm_ujoint_base__5__1                                   meshes=   0 pts=       0 pos=[0.101, -0.0447, 1.6388] mass=0.001903416821733117
+  B /humanoid/head_u_joint_center__6__1                                    meshes=   0 pts=       0 pos=[0.1037, -0.0405, 1.6478] mass=0.0009727380238473415
+  B /humanoid/head_8mm_ujoint_base__1__1                                   meshes=   0 pts=       0 pos=[0.0949, -0.0409, 1.6443] mass=0.041870325803756714
+  B /humanoid/head_screw_reciever_1                                        meshes=   0 pts=       0 pos=[0.0975, -0.0429, 1.6559] mass=0.04298268258571625
+  B /humanoid/head_u_joint_center__8__1                                    meshes=   0 pts=       0 pos=[0.0438, -0.0095, 1.7775] mass=1.8698921203613281
+  B /humanoid/head_5mm_ujoint_base__2__1                                   meshes=   0 pts=       0 pos=[0.101, -0.0947, 1.6388] mass=0.001903416821733117
+  B /humanoid/head_u_joint_center__1__1                                    meshes=   0 pts=       0 pos=[0.1018, -0.0898, 1.6478] mass=0.0009727380238473415
+  B /humanoid/head_8mm_ujoint_base__4__1                                   meshes=   0 pts=       0 pos=[0.1084, -0.096, 1.6507] mass=0.041870325803756714
+  B /humanoid/head_screw_reciever__4__1                                    meshes=   0 pts=       0 pos=[0.0975, -0.0966, 1.6559] mass=0.04298268258571625
+  B /humanoid/head_u_joint_center__11__1                                   meshes=   0 pts=       0 pos=[0.0493, -0.1253, 1.781] mass=0.0009727380238473415
+  B /humanoid/head_10mm_ujoint_base__4__1                                  meshes=   0 pts=       0 pos=[0.0447, -0.1173, 1.779] mass=0.0014232383109629154
+  B /humanoid/head_5mm_ujoint_base__1__1                                   meshes=   0 pts=       0 pos=[-0.0274, 0.0294, 1.6388] mass=0.001903416821733117
+  B /humanoid/head_u_joint_center__3__1                                    meshes=   0 pts=       0 pos=[-0.0278, 0.0343, 1.6478] mass=0.0009727380238473415
+  B /humanoid/head_8mm_ujoint_base__5__1                                   meshes=   0 pts=       0 pos=[-0.0348, 0.0287, 1.6507] mass=0.041870325803756714
+  B /humanoid/head_screw_reciever__1__1                                    meshes=   0 pts=       0 pos=[-0.024, 0.0273, 1.6559] mass=0.04298268258571625
+  B /humanoid/head_u_joint_center__7__1                                    meshes=   0 pts=       0 pos=[0.023, -0.0028, 1.7811] mass=0.0009727380238473415
+  B /humanoid/head_10mm_ujoint_base__2__1                                  meshes=   0 pts=       0 pos=[0.0294, 0.0037, 1.779] mass=0.0014232383109629154
+  B /humanoid/head_5mm_ujoint_base_1                                       meshes=   0 pts=       0 pos=[-0.0707, 0.0044, 1.6388] mass=0.001903416821733117
+  B /humanoid/head_u_joint_center__2__1                                    meshes=   0 pts=       0 pos=[-0.0753, 0.0025, 1.6478] mass=0.0009727380238473415
+  B /humanoid/head_8mm_ujoint_base__6__1                                   meshes=   0 pts=       0 pos=[-0.0733, 0.0111, 1.6511] mass=0.041870325803756714
+  B /humanoid/head_screw_reciever__2__1                                    meshes=   0 pts=       0 pos=[-0.0705, 0.0004, 1.6559] mass=0.04298268258571625
+  B /humanoid/head_u_joint_center__9__1                                    meshes=   0 pts=       0 pos=[-0.0732, -0.0622, 1.7778] mass=0.0009727380238473415
+  B /humanoid/head_10mm_ujoint_base__1__1                                  meshes=   0 pts=       0 pos=[-0.0729, -0.0529, 1.7789] mass=0.0014232383109629154
+  B /humanoid/head_5mm_ujoint_base__3__1                                   meshes=   0 pts=       0 pos=[-0.0707, -0.1439, 1.6388] mass=0.001903416821733117
+  B /humanoid/head_u_joint_center__4__1                                    meshes=   0 pts=       0 pos=[-0.0682, -0.1482, 1.6478] mass=0.0009727380238473415
+  B /humanoid/head_8mm_ujoint_base__3__1                                   meshes=   0 pts=       0 pos=[-0.0774, -0.1477, 1.6497] mass=0.041870325803756714
+  B /humanoid/head_screw_reciever__3__1                                    meshes=   0 pts=       0 pos=[-0.0705, -0.1399, 1.6559] mass=0.04298268258571625
+  B /humanoid/head_u_joint_center_1                                        meshes=   0 pts=       0 pos=[-0.073, -0.0772, 1.7778] mass=0.0009727380238473415
+  B /humanoid/head_10mm_ujoint_base_1                                      meshes=   0 pts=       0 pos=[-0.0733, -0.0865, 1.779] mass=0.0014232383109629154
+  B /humanoid/head_5mm_ujoint_base__4__1                                   meshes=   0 pts=       0 pos=[-0.0273, -0.1689, 1.6388] mass=0.001903416821733117
+  B /humanoid/head_u_joint_center__5__1                                    meshes=   0 pts=       0 pos=[-0.0277, -0.1738, 1.6478] mass=0.0009727380238473415
+  B /humanoid/head_8mm_ujoint_base__2__1                                   meshes=   0 pts=       0 pos=[-0.0348, -0.1683, 1.6507] mass=0.041870325803756714
+  B /humanoid/head_screw_reciever__5__1                                    meshes=   0 pts=       0 pos=[-0.024, -0.1668, 1.6559] mass=0.04298268258571625
+  B /humanoid/head_u_joint_center__10__1                                   meshes=   0 pts=       0 pos=[0.0231, -0.137, 1.7811] mass=0.0009727380238473415
+  B /humanoid/head_10mm_ujoint_base__5__1                                  meshes=   0 pts=       0 pos=[0.0301, -0.1429, 1.779] mass=0.0014232383109629154
+  J RevoluteJoint LH_yaw                       world                       -> torso_RMD_X10__1_Rotor_1     ax=Z lim=[-180.0,180.0] excl=False
+  J RevoluteJoint LH_pitch                     torso_RMD_X10__1_Rotor_1    -> LH_RMD_X8_Pro_MIR8_MIR1__1__1 ax=X lim=[-180.0,10.0] excl=False
+  J RevoluteJoint LH_roll                      LH_RMD_X8_Pro_MIR8_MIR1__1__1-> LH_RMD_X8_Pro_MIR8_MIR1__3__1 ax=Y lim=[-180.0,180.0] excl=False
+  J RevoluteJoint LH_Revolute41                LH_RMD_X8_Pro_MIR8_MIR1__3__1-> LH_elbow_rear_hanger__1__1   ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LH_Revolute42                LH_RMD_X8_Pro_MIR8_MIR1__3__1-> LH_elbow_rear_hanger_1       ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LH_elbow_joint               LH_RMD_X8_Pro_MIR8_MIR1__3__1-> LH_bicep_motor_mate_1        ax=Z lim=[0.0,30.0] excl=False
+  J RevoluteJoint LH_Revolute32                LH_bicep_motor_mate_1       -> LH_bicep_1                   ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LH_Revolute33                LH_bicep_1                  -> LH_6mm_bearing__9__1         ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint LH_Revolute44                LH_6mm_bearing__9__1        -> LH_6mm_bearing__4__1         ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LH_wrist_roll                LH_6mm_bearing__4__1        -> LH_shoulder_ex_al_interface_1 ax=Y lim=[-180.0,180.0] excl=False
+  J RevoluteJoint PG_left_leg_pitch            world                       -> PG_RMD_X10_S2_MIR4__2_Rotor_1 ax=X lim=[-15.0,30.0] excl=False
+  J RevoluteJoint PG_left_leg_roll             PG_RMD_X10_S2_MIR4__2_Rotor_1-> PG_RMD_X10_V3Rotor_1         ax=X lim=[-30.0,30.0] excl=False
+  J RevoluteJoint LL_hip_joint                 PG_RMD_X10_V3Rotor_1        -> LL_RMD_X10_S2_MIR4__3_Stator_1 ax=Z lim=[-50.0,30.0] excl=False
+  J RevoluteJoint LL_Revolute33                LL_RMD_X10_S2_MIR4__3_Stator_1-> LL_bearingstrap_1            ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LL_Revolute46                LL_bearingstrap_1           -> LL_skateboard_bearing__14__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint LL_Revolute47                LL_bearingstrap_1           -> LL_skateboard_bearing__20__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LL_Revolute57                LL_skateboard_bearing__20__1-> LL_double_bracket_10deg_MIR_MIR_MIR_1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint LL_Revolute67                LL_double_bracket_10deg_MIR_MIR_MIR_1-> LL_calf_motor_driver_ext_1   ax=Z lim=[-50.0,60.0] excl=False
+  J RevoluteJoint LL_Revolute112               LL_calf_motor_driver_ext_1  -> LL_290mm_tie_rod_v1_1        ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint LL_Revolute81                LL_double_bracket_10deg_MIR_MIR_MIR_1-> LL_calf_motor_driver_ext_2   ax=Z lim=[-50.0,60.0] excl=False
+  J RevoluteJoint LL_Revolute111               LL_calf_motor_driver_ext_2  -> LL_210mm_tie_rod_v1_1        ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint LL_Revolute87                LL_double_bracket_10deg_MIR_MIR_MIR_1-> LL_basis_left_1              ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LL_Revolute88                LL_basis_left_1             -> LL_skateboard_bearing_left_2 ax=X lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LL_Revolute48                LL_bearingstrap_1           -> LL_skateboard_bearing__13__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint LL_Revolute49                LL_bearingstrap_1           -> LL_skateboard_bearing__16__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LL_Revolute37                LL_RMD_X10_S2_MIR4__3_Stator_1-> LL_bearingstrap_inner_thigh_1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LL_knee_actuator_joint       LL_RMD_X10_S2_MIR4__3_Stator_1-> LL_RMD_X10_S2_MIR4Rotor_1    ax=Z lim=[0.0,30.0] excl=False
+  J RevoluteJoint LL_Revolute28                LL_RMD_X10_S2_MIR4Rotor_1   -> LL_skateboard_bearing__13__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint LL_Revolute29                LL_RMD_X10_S2_MIR4Rotor_1   -> LL_skateboard_bearing__14__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint PG_right_leg_pitch           world                       -> PG_RMD_X10_S2_MIR4__1_Rotor_1 ax=X lim=[-30.0,15.0] excl=False
+  J RevoluteJoint PG_right_leg_roll            PG_RMD_X10_S2_MIR4__1_Rotor_1-> PG_RMD_X10_V3__1_Rotor_1     ax=X lim=[-30.0,30.0] excl=False
+  J RevoluteJoint RL_hip_joint                 PG_RMD_X10_V3__1_Rotor_1    -> RL_RMD_X10_S2_MIR4__3_Stator_1 ax=Z lim=[-50.0,30.0] excl=False
+  J RevoluteJoint RL_Revolute33                RL_RMD_X10_S2_MIR4__3_Stator_1-> RL_bearingstrap_1            ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RL_Revolute46                RL_bearingstrap_1           -> RL_skateboard_bearing__14__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint RL_Revolute47                RL_bearingstrap_1           -> RL_skateboard_bearing__20__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RL_Revolute57                RL_skateboard_bearing__20__1-> RL_double_bracket_10deg_MIR_MIR_MIR_1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint RL_Revolute67                RL_double_bracket_10deg_MIR_MIR_MIR_1-> RL_calf_motor_driver_ext_1   ax=Z lim=[-50.0,60.0] excl=False
+  J RevoluteJoint RL_Revolute112               RL_calf_motor_driver_ext_1  -> RL_290mm_tie_rod_v1_1        ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint RL_Revolute81                RL_double_bracket_10deg_MIR_MIR_MIR_1-> RL_calf_motor_driver_ext_2   ax=Z lim=[-60.0,50.0] excl=False
+  J RevoluteJoint RL_Revolute111               RL_calf_motor_driver_ext_2  -> RL_210mm_tie_rod_v1_1        ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint RL_Revolute87                RL_double_bracket_10deg_MIR_MIR_MIR_1-> RL_basis_left_1              ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RL_Revolute88                RL_basis_left_1             -> RL_skateboard_bearing_left_2 ax=X lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RL_Revolute48                RL_bearingstrap_1           -> RL_skateboard_bearing__13__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint RL_Revolute49                RL_bearingstrap_1           -> RL_skateboard_bearing__16__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RL_Revolute37                RL_RMD_X10_S2_MIR4__3_Stator_1-> RL_bearingstrap_inner_thigh_1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RL_knee_actuator_joint       RL_RMD_X10_S2_MIR4__3_Stator_1-> RL_RMD_X10_S2_MIR4Rotor_1    ax=Z lim=[0.0,30.0] excl=False
+  J RevoluteJoint RL_Revolute28                RL_RMD_X10_S2_MIR4Rotor_1   -> RL_skateboard_bearing__13__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RL_Revolute29                RL_RMD_X10_S2_MIR4Rotor_1   -> RL_skateboard_bearing__14__1 ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RH_yaw                       world                       -> torso_RMD_X10Rotot_1         ax=Z lim=[-180.0,180.0] excl=False
+  J RevoluteJoint RH_pitch                     torso_RMD_X10Rotot_1        -> RH_RMD_X8_Pro_MIR8_MIR1__1__1 ax=X lim=[-180.0,10.0] excl=False
+  J RevoluteJoint RH_roll                      RH_RMD_X8_Pro_MIR8_MIR1__1__1-> RH_RMD_X8_Pro_MIR8_MIR1__3__1 ax=Y lim=[-180.0,180.0] excl=False
+  J RevoluteJoint RH_Revolute41                RH_RMD_X8_Pro_MIR8_MIR1__3__1-> RH_elbow_rear_hanger__1__1   ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RH_Revolute42                RH_RMD_X8_Pro_MIR8_MIR1__3__1-> RH_elbow_rear_hanger_1       ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RH_elbow_joint               RH_RMD_X8_Pro_MIR8_MIR1__3__1-> RH_bicep_motor_mate_1        ax=Z lim=[0.0,30.0] excl=False
+  J RevoluteJoint RH_Revolute32                RH_bicep_motor_mate_1       -> RH_bicep_1                   ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RH_Revolute33                RH_bicep_1                  -> RH_6mm_bearing__9__1         ax=Z lim=[-180.00001525878906,180.00001525878906] excl=True
+  J RevoluteJoint RH_Revolute44                RH_6mm_bearing__9__1        -> RH_6mm_bearing__4__1         ax=Z lim=[-180.00001525878906,180.00001525878906] excl=False
+  J RevoluteJoint RH_wrist_roll                RH_6mm_bearing__4__1        -> RH_shoulder_ex_al_interface_1 ax=Y lim=[-180.0,180.0] excl=False
+  J FixedJoint head_Platform_Base_Joint1    world                       -> head_5mm_ujoint_base__5__1   ax=None lim=[None,None] excl=False
+  J RevoluteJoint head_Revolute_26             head_5mm_ujoint_base__5__1  -> head_u_joint_center__6__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_27             head_u_joint_center__6__1   -> head_8mm_ujoint_base__1__1   ax=X lim=[-180.0,180.0] excl=False
+  J PrismaticJoint head_LeadScrew1              head_8mm_ujoint_base__1__1  -> head_screw_reciever_1        ax= lim=[-0.05000000074505806,0.0] excl=False
+  J RevoluteJoint head_Revolute_34             head_screw_reciever_1       -> head_u_joint_center__8__1    ax=X lim=[-180.0,180.0] excl=False
+  J FixedJoint head_Platform_Base_Joint2    world                       -> head_5mm_ujoint_base__2__1   ax=None lim=[None,None] excl=False
+  J RevoluteJoint head_Revolute_37             head_5mm_ujoint_base__2__1  -> head_u_joint_center__1__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_38             head_u_joint_center__1__1   -> head_8mm_ujoint_base__4__1   ax=X lim=[-180.0,180.0] excl=False
+  J PrismaticJoint head_LeadScrew2              head_8mm_ujoint_base__4__1  -> head_screw_reciever__4__1    ax= lim=[-0.05000000074505806,0.0] excl=False
+  J RevoluteJoint head_Revolute_44             head_screw_reciever__4__1   -> head_u_joint_center__11__1   ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_45             head_u_joint_center__11__1  -> head_10mm_ujoint_base__4__1  ax=X lim=[-180.0,180.0] excl=False
+  J FixedJoint head_Platform_Base_Joint3    world                       -> head_5mm_ujoint_base__1__1   ax=None lim=[None,None] excl=False
+  J RevoluteJoint head_Revolute_47             head_5mm_ujoint_base__1__1  -> head_u_joint_center__3__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_48             head_u_joint_center__3__1   -> head_8mm_ujoint_base__5__1   ax=X lim=[-180.0,180.0] excl=False
+  J PrismaticJoint head_LeadScrew3              head_8mm_ujoint_base__5__1  -> head_screw_reciever__1__1    ax= lim=[-0.05000000074505806,0.0] excl=False
+  J RevoluteJoint head_Revolute_54             head_screw_reciever__1__1   -> head_u_joint_center__7__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_55             head_u_joint_center__7__1   -> head_10mm_ujoint_base__2__1  ax=X lim=[-180.0,180.0] excl=False
+  J FixedJoint head_Platform_Base_Joint4    world                       -> head_5mm_ujoint_base_1       ax=None lim=[None,None] excl=False
+  J RevoluteJoint head_Revolute_57             head_5mm_ujoint_base_1      -> head_u_joint_center__2__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_58             head_u_joint_center__2__1   -> head_8mm_ujoint_base__6__1   ax=X lim=[-180.0,180.0] excl=False
+  J PrismaticJoint head_LeadScrew4              head_8mm_ujoint_base__6__1  -> head_screw_reciever__2__1    ax= lim=[-0.05000000074505806,0.0] excl=False
+  J RevoluteJoint head_Revolute_64             head_screw_reciever__2__1   -> head_u_joint_center__9__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_65             head_u_joint_center__9__1   -> head_10mm_ujoint_base__1__1  ax=X lim=[-180.0,180.0] excl=False
+  J FixedJoint head_Platform_Base_Joint5    world                       -> head_5mm_ujoint_base__3__1   ax=None lim=[None,None] excl=False
+  J RevoluteJoint head_Revolute_67             head_5mm_ujoint_base__3__1  -> head_u_joint_center__4__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_68             head_u_joint_center__4__1   -> head_8mm_ujoint_base__3__1   ax=X lim=[-180.0,180.0] excl=False
+  J PrismaticJoint head_LeadScrew5              head_8mm_ujoint_base__3__1  -> head_screw_reciever__3__1    ax= lim=[-0.05000000074505806,0.0] excl=False
+  J RevoluteJoint head_Revolute_74             head_screw_reciever__3__1   -> head_u_joint_center_1        ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_75             head_u_joint_center_1       -> head_10mm_ujoint_base_1      ax=X lim=[-180.0,180.0] excl=False
+  J FixedJoint head_Platform_Base_Joint6    world                       -> head_5mm_ujoint_base__4__1   ax=None lim=[None,None] excl=False
+  J RevoluteJoint head_Revolute_77             head_5mm_ujoint_base__4__1  -> head_u_joint_center__5__1    ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_78             head_u_joint_center__5__1   -> head_8mm_ujoint_base__2__1   ax=X lim=[-180.0,180.0] excl=False
+  J PrismaticJoint head_LeadScrew6              head_8mm_ujoint_base__2__1  -> head_screw_reciever__5__1    ax= lim=[-0.05000000074505806,0.0] excl=False
+  J RevoluteJoint head_Revolute_84             head_screw_reciever__5__1   -> head_u_joint_center__10__1   ax=X lim=[-180.0,180.0] excl=False
+  J RevoluteJoint head_Revolute_85             head_u_joint_center__10__1  -> head_10mm_ujoint_base__5__1  ax=X lim=[-180.0,180.0] excl=False
+  J SphericalJoint RL_Revolute117               RL_290mm_tie_rod_v1_1       -> RL_skateboard_bearing_left_2 ax=None lim=[None,None] excl=False
+  J SphericalJoint RL_Revolute115               RL_210mm_tie_rod_v1_1       -> RL_skateboard_bearing_left_2 ax=None lim=[None,None] excl=False
+  J SphericalJoint LL_Revolute115               LL_210mm_tie_rod_v1_1       -> LL_skateboard_bearing_left_2 ax=None lim=[None,None] excl=False
+  J SphericalJoint LL_Revolute117               LL_290mm_tie_rod_v1_1       -> LL_skateboard_bearing_left_2 ax=None lim=[None,None] excl=False
+  J RevoluteJoint LH_Revolute123               LH_RMD_X8_Pro_MIR8_MIR1__3__1-> LH_6mm_bearing__9__1         ax=Z lim=[-inf,inf] excl=False
+  J RevoluteJoint LH_Revolute125               LH_elbow_rear_hanger__1__1  -> LH_6mm_bearing__4__1         ax=Z lim=[-inf,inf] excl=True
+  J RevoluteJoint LH_Revolute127               LH_elbow_rear_hanger_1      -> LH_6mm_bearing__4__1         ax=Z lim=[-inf,inf] excl=True
+  J FixedJoint LL_Fixed_Thigh               LL_bearingstrap_inner_thigh_1-> LL_bearingstrap_1            ax=None lim=[None,None] excl=True
+  J RevoluteJoint LL_Revolute58                LL_skateboard_bearing__16__1-> LL_double_bracket_10deg_MIR_MIR_MIR_1 ax=Z lim=[-inf,inf] excl=True
+  J RevoluteJoint LL_Revolute119               LL_skateboard_bearing__14__1-> LL_double_bracket_10deg_MIR_MIR_MIR_1 ax=Z lim=[-inf,inf] excl=False
+  J RevoluteJoint LL_Revolute121               LL_skateboard_bearing__13__1-> LL_double_bracket_10deg_MIR_MIR_MIR_1 ax=X lim=[-inf,inf] excl=True
+  J FixedJoint RL_Fixed_Thigh               RL_bearingstrap_inner_thigh_1-> RL_bearingstrap_1            ax=None lim=[None,None] excl=True
+  J RevoluteJoint RL_Revolute58                RL_skateboard_bearing__16__1-> RL_double_bracket_10deg_MIR_MIR_MIR_1 ax=Z lim=[-inf,inf] excl=True
+  J RevoluteJoint RL_Revolute119               RL_skateboard_bearing__14__1-> RL_double_bracket_10deg_MIR_MIR_MIR_1 ax=Z lim=[-inf,inf] excl=False
+  J RevoluteJoint RL_Revolute121               RL_skateboard_bearing__13__1-> RL_double_bracket_10deg_MIR_MIR_MIR_1 ax=Z lim=[-inf,inf] excl=True
+  J RevoluteJoint RH_Revolute123               RH_RMD_X8_Pro_MIR8_MIR1__3__1-> RH_6mm_bearing__9__1         ax=Z lim=[-inf,inf] excl=False
+  J RevoluteJoint RH_Revolute125               RH_elbow_rear_hanger__1__1  -> RH_6mm_bearing__4__1         ax=Z lim=[-inf,inf] excl=True
+  J RevoluteJoint RH_Revolute127               RH_elbow_rear_hanger_1      -> RH_6mm_bearing__4__1         ax=Z lim=[-inf,inf] excl=True
+  J FixedJoint head_joint2                  head_10mm_ujoint_base__4__1 -> head_u_joint_center__8__1    ax=None lim=[None,None] excl=True
+  J FixedJoint head_joint6                  head_10mm_ujoint_base__5__1 -> head_u_joint_center__8__1    ax=None lim=[None,None] excl=True
+  J FixedJoint head_joint5                  head_10mm_ujoint_base_1     -> head_u_joint_center__8__1    ax=None lim=[None,None] excl=True
+  J FixedJoint head_joint4                  head_10mm_ujoint_base__1__1 -> head_u_joint_center__8__1    ax=None lim=[None,None] excl=True
+  J FixedJoint head_joint3                  head_10mm_ujoint_base__2__1 -> head_u_joint_center__8__1    ax=None lim=[None,None] excl=True
+  J FixedJoint debugging_joint              -                           -> world                        ax=None lim=[None,None] excl=True

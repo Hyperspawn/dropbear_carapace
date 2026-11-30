@@ -3,10 +3,12 @@
 usage: python tools/lineup.py [view] [tag ...]      default: view "hero", tags mk10 mk11 mk12 mk13
 Reads out/renders/<tag>/<view>.png and out/stage/<tag>/numbers.json, writes versions/lineup_<view>.jpg
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, sys, json
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 args = sys.argv[1:]
 view = args[0] if args else "hero"
 tags = args[1:] or ["mk10", "mk11", "mk12", "mk13"]
@@ -16,7 +18,7 @@ H = 1800
 def font(size, bold=False):
     for f in (("segoeuib.ttf" if bold else "segoeui.ttf"), "arial.ttf"):
         try:
-            return ImageFont.truetype(os.path.join(r"C:\Windows\Fonts", f), size)
+            return ImageFont.truetype(f, size)
         except OSError:
             pass
     return ImageFont.load_default()

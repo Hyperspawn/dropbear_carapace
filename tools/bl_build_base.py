@@ -110,10 +110,10 @@ for name, b in bodies.items():
     me.polygons.foreach_set("material_index", cls[PID])
     me.update()
     me.validate()
-    try:
-        me.shade_auto_smooth(angle=0.6)
-    except Exception:
-        me.polygons.foreach_set("use_smooth", np.ones(len(F), dtype=bool))
+    # smooth, with sharp edges above 34 deg: machined faces stay flat and crisp. (Mesh.shade_auto_smooth does not exist
+    # in Blender 4.1+; the old fallback smoothed every edge, which streaked flat faces next to sharp ones in renders.)
+    me.shade_smooth()
+    me.set_sharp_from_angle(angle=0.6)
     ob = bpy.data.objects.new(name, me)
     ob.matrix_world = Matrix(np.array(b["T_world"]).tolist())
     ob["body"] = name

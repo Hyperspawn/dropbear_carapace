@@ -5,12 +5,14 @@ Output (data/robot/):
   joints.json          joints with body names, local frames, axis, limits, articulation flag
   mesh/<body>.npz      verts (N,3 float32, body-local metres), faces (M,3 int32), part_id (M int16), part names
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import sys, json, os
 import numpy as np
 from pxr import Usd, UsdGeom, UsdPhysics  # type: ignore
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else r"H:\dropbear\dropbear_teleop\assets\dropbear.usd"
-OUT = sys.argv[2] if len(sys.argv) > 2 else r"H:\dropbear\dropbear_panels\data\robot"
+SRC = sys.argv[1] if len(sys.argv) > 1 else _os.path.join(_ROOT, "..", "dropbear-wbc", "assets", "dropbear.usd")
+OUT = sys.argv[2] if len(sys.argv) > 2 else _os.path.join(_ROOT, "data", "robot")
 os.makedirs(os.path.join(OUT, "mesh"), exist_ok=True)
 
 

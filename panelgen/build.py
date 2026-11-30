@@ -3,6 +3,8 @@
 Regions are built in priority order (design.ORDER).  A region's shells are trimmed around the finished shells of the
 regions before it, swept through the joint motion between them, so shells never meet however the robot moves.
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, json, time, re, gc
 import numpy as np
 import trimesh
@@ -12,7 +14,7 @@ from .kin import inv
 from .panel import Panel
 from .mounts import build_saddle, POT_D, POT_H
 
-OUT = os.environ.get("CARAPACE_OUT") or r"H:\dropbear\dropbear_panels\out"     # CARAPACE_OUT: a scratch folder for trial builds
+OUT = os.environ.get("CARAPACE_OUT") or _os.path.join(_ROOT, "out")     # CARAPACE_OUT: a scratch folder for trial builds
 DENSITY = {"PLA": 1.24, "PETG": 1.27, "PLA-CF": 1.29, "ASA": 1.07}
 DRAFT = dict(res=1.0, wres=0.5)
 

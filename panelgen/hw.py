@@ -1,11 +1,13 @@
 """Hardware access: per-body meshes (body-local metres), part filtering, ray casting, surface sampling, poses."""
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, re, json, itertools
 import numpy as np
 import trimesh
 from .kin import Robot, inv
 
 # CARAPACE_ROBOT_DATA picks another hardware set: data\robot_final has the final actuators (tools/swap_actuators.py)
-DATA = os.environ.get("CARAPACE_ROBOT_DATA", r"H:\dropbear\dropbear_panels\data\robot")
+DATA = os.environ.get("CARAPACE_ROBOT_DATA", _os.path.join(_ROOT, "data", "robot"))
 MIRROR_Y = -0.0697          # sagittal plane of the robot in world coordinates (y = const)
 
 # Parts of the CAD that come off the robot before the shells go on (not treated as keep-out hardware): the old

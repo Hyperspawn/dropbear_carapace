@@ -4,6 +4,8 @@ Tree joints (excludeFromArticulation = False) define forward kinematics from the
 excluded joints are loop closures enforced numerically (least squares) on the passive joint coordinates.
 Rest pose (USD authored transforms) is reproduced exactly at q = q_rest.
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import json, os
 import numpy as np
 from scipy.optimize import least_squares
@@ -187,7 +189,7 @@ class Robot:
 
 
 if __name__ == "__main__":
-    rb = Robot(r"H:\dropbear\dropbear_panels\data\robot")
+    rb = Robot(_os.path.join(_ROOT, "data", "robot"))
     T = rb.fk({})
     err = max(np.abs(T[b] - rb.T_rest[b]).max() for b in rb.order)
     print("bodies in tree", len(rb.order), "of", len(rb.bodies), "rest FK err", err)

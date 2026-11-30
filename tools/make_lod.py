@@ -2,6 +2,8 @@
 fits in laptop GPU memory.  The print STLs are untouched.
 usage: python tools/make_lod.py                      -> out/assembly_lod, 360k triangles (stills)
        python tools/make_lod.py assembly_anim 30000  -> a light set for animation"""
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import os, sys, json, glob
@@ -9,7 +11,7 @@ import numpy as np
 import trimesh
 import fast_simplification
 
-ROOT = "H:/dropbear/dropbear_panels"
+ROOT = _ROOT
 man = json.load(open(ROOT + "/out/manifest.json"))["parts"]
 dst = ROOT + "/out/" + (sys.argv[1] if len(sys.argv) > 1 else "assembly_lod")
 MAXT = int(sys.argv[2]) if len(sys.argv) > 2 else 360000

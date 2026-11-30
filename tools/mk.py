@@ -8,12 +8,14 @@ are ready), clean rebuild of every shell, copy the shells to out/stage/<tag>/ (s
 later without rebuilding), numbers from the manifest, path-traced stills in the garage (small tiles, temperature
 guard), freeze to versions/<tag>/.  Log: out/stage/mk.log
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, sys, time, json, glob, re, shutil, subprocess
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 # CARAPACE_PY: another interpreter (the generator needs numpy 1.x for shapely 2.0.4; see .venv-panels)
-PY = os.environ.get("CARAPACE_PY") or os.path.join(ROOT, ".venv", "Scripts", "python.exe")
-BL = r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
+PY = os.environ.get("CARAPACE_PY") or sys.executable
+BL = _os.environ.get("BLENDER", "blender")
 YC = -0.0697
 STAGE = os.path.join(ROOT, "out", "stage")
 os.makedirs(STAGE, exist_ok=True)

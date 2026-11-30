@@ -7,14 +7,16 @@ A strip of shell skin with three MagNut bosses exactly as the shells carry them,
 magnet screwed to a T-nut: the cup should drop over the magnet without force and without rattle.  If 12.4 is not the
 one that fits your printer, set CUP_R in panelgen/mounts.py to half the bore that does and rebuild.
 """
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os, sys
 import numpy as np
 from skimage import measure
 import trimesh
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.mounts import BOSS_R, TIP, SEAT, POT_D
 
-ROOT = r"H:\dropbear\dropbear_panels"
+ROOT = _ROOT
 res = 0.1
 SKIN0, SKIN1 = SEAT + 1.2, SEAT + 2.2          # 1 mm skin, its inner face 1.2 mm above the disc seat
 # the grid is offset a little so no designed face falls exactly on a node (that makes degenerate triangles)

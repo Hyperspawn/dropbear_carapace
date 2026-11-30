@@ -1,11 +1,13 @@
+import os as _os  # noqa: E402
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # this repository
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")   # numpy otherwise reserves about 1.5 GB of thread buffers per process
 import sys
 import numpy as np
-sys.path.insert(0, r"H:\dropbear\dropbear_panels")
+sys.path.insert(0, _ROOT)
 from panelgen.kin import Robot
 
-rb = Robot(r"H:\dropbear\dropbear_panels\data\robot")
+rb = Robot(_os.path.join(_ROOT, "data", "robot"))
 pref = sys.argv[1] if len(sys.argv) > 1 else "LL_"
 for jn, j in rb.joints.items():
     if not jn.startswith(pref) or j["body0"] is None:

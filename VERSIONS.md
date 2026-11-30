@@ -56,7 +56,7 @@ regenerated. Robot data: `data/robot_final2` (after both steps); base scene `out
 audit: 0.5 mm at rest, 0.8 mm moving, 0.1 mm between shells. Under three mounts: FI-L, FI-R, UI-L, UI-R.
 Built in 517 s.
 
-**Pictures.** `out/renders/mk16/` (hero, back).
+**Pictures.** `out/renders/mk16/` (hero, back), re-rendered 2026-11-30 after a scene-builder fix: `tools/bl_build_base.py` had smoothed every edge of the hardware (a Blender 4.1 API change), which streaked flat faces. The frozen copies in `versions/mk16/renders/` keep the old shading.
 
 ## Mk.15 "APEX / final hardware" (2026-11-29)
 

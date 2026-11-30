@@ -1,0 +1,14 @@
+# The generator needs numpy 1.x (shapely 2.0.4). Versions are the ones Mk.16 was built with.
+numpy==1.26.4
+scipy==1.12.0
+shapely==2.0.4
+trimesh==4.6.5
+embreex==4.4.0.post1      # fast ray casts; without it trimesh's numpy fallback needs tens of GB per region
+manifold3d==3.5.5
+rtree>=1.3
+networkx>=3.2
+scikit-image>=0.22
+fast_simplification==0.2.0
+matplotlib>=3.8
+pillow>=10
+# renders: Blender 5.x on PATH, or set BLENDER

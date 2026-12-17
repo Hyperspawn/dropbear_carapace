@@ -43,7 +43,7 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 ## Mk.16 "APEX / ankle B out" (2026-11-30)
 
 **What it is.** Mk.15 regenerated after two hardware changes in the CAD
-([docs/CAD_FINAL_HARDWARE.md](docs/CAD_FINAL_HARDWARE.md)): ankle motor B (the X6-60 at Revolute81), its 7075 crank,
+([docs/CAD_FINAL_HARDWARE.md](https://github.com/Hyperspawn/dropbear_cad/blob/main/docs/CAD_FINAL_HARDWARE.md)): ankle motor B (the X6-60 at Revolute81), its 7075 crank,
 the sensor arm on its axis and the 210 mm tie rod's top end moved 10 mm outboard (`tools/ankle_b_offset.py`; the
 290 mm rod ran into the X6-60's back while walking), and the elbow cuff's leftover fins trimmed
 (`tools/trim_fins.py`). Audited against the moved hardware, Mk.15's shin shells kept no overlap but came within
@@ -61,7 +61,7 @@ Built in 517 s.
 ## Mk.15 "APEX / final hardware" (2026-11-29)
 
 **What it is.** Mk.13's APEX design on the final hardware as it is now modelled in the CAD
-([docs/CAD_FINAL_HARDWARE.md](docs/CAD_FINAL_HARDWARE.md)): MyActuator's own 3D models of the X8-120, X10-200 and X6-60,
+([docs/CAD_FINAL_HARDWARE.md](https://github.com/Hyperspawn/dropbear_cad/blob/main/docs/CAD_FINAL_HARDWARE.md)): MyActuator's own 3D models of the X8-120, X10-200 and X6-60,
 the brackets around them re-made as solids, the elbow an X8-120 (the X10-200 does not fit the upper arm), and each arm
 15.7 mm further out with the shoulder-pitch X10-200. Robot data: `data/robot_final2`.
 

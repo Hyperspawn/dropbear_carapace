@@ -42,7 +42,7 @@ ray-cast from 36 outside viewpoints (`tools/coverage.py`).
 ## Mk.15 "APEX / final hardware" (2026-11-29)
 
 **What it is.** Mk.13's APEX design on the final hardware as it is now modelled in the CAD
-([docs/CAD_FINAL_HARDWARE.md](docs/CAD_FINAL_HARDWARE.md)): MyActuator's own 3D models of the X8-120, X10-200 and X6-60,
+([docs/CAD_FINAL_HARDWARE.md](https://github.com/Hyperspawn/dropbear_cad/blob/main/docs/CAD_FINAL_HARDWARE.md)): MyActuator's own 3D models of the X8-120, X10-200 and X6-60,
 the brackets around them re-made as solids, the elbow an X8-120 (the X10-200 does not fit the upper arm), and each arm
 15.7 mm further out with the shoulder-pitch X10-200. Robot data: `data/robot_final2`.
 

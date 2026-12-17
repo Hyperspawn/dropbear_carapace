@@ -25,7 +25,7 @@ place of the CAD's motors; dropbear-wbc `docs/ACTUATORS.md`). `tools/actuator_fi
 actuators page; `tools/render_final_bare.py` renders the robot without shells, new motors coloured by type.
 
 **Mk.15 (2026-11-29) is the same design on the final hardware done properly in the CAD**
-([`docs/CAD_FINAL_HARDWARE.md`](docs/CAD_FINAL_HARDWARE.md)): MyActuator's official 3D models of the motors
+([`docs/CAD_FINAL_HARDWARE.md`](https://github.com/Hyperspawn/dropbear_cad/blob/main/docs/CAD_FINAL_HARDWARE.md)): MyActuator's official 3D models of the motors
 (`tools/vendor_motors.py`, `data/vendor/myactuator/`), every bracket they touch re-made as a solid
 (`tools/cad_redesign.py` -> `data/robot_final2`, printable STLs in `out/cad/parts/`), the printed parts checked with
 finite elements (`tools/fea_parts.py`), the moving robot checked through 17 recorded motions (`tools/cad_sweep.py`),
